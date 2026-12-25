@@ -10,42 +10,44 @@
 <title>개오 상품 추천</title>
 <style>
 /* THEME:BEGIN */
-/* ── 순백 + 애플 톤 (2026-12-17 · 2026-12-21 3차 디벨롭) ───────────
-     바탕 #FFFFFF · 서피스 #F5F5F7 · 헤어라인 rgba(0,0,0,.06)
-     글자 #1D1D1F / #6E6E73 / #86868B · 포인트 애플 블루 #0071E3
-     점(.dot) 없음, 넉넉한 여백, 16~20px 라운드, 터치 타깃 44px, 누르면 scale(.97) */
+/* ── 순백 + 애플 톤 (2026-12-17 · 2026-12-21 3차 · 2026-12-26 4차) ───────────
+     바탕 #FFFFFF · 헤어라인 0.5px rgba(60,60,67,.14) · 글자 #1D1D1F / #4A4A4F / #636366
+     포인트 애플 블루 #0071E3 · 회색 면은 검색창·정렬 세그먼트 두 곳만
+     점(.dot) 없음 · 넉넉한 여백 · 16~20px 라운드 · 터치 타깃 44px · 누르면 scale(.97) */
   :root{
     --paper:#FFFFFF;
     --surface:#F5F5F7;
     --surface-2:#E8E8ED;
     --thumb:#FFFFFF;
     --ink:#1D1D1F;
-    --sub:#6E6E73;
-    --faint:#86868B;
-    --hairline:rgba(0,0,0,.06);
-    --hairline-strong:rgba(0,0,0,.10);
+    --sub:#4A4A4F;
+    --faint:#636366;
+    --hairline:rgba(60,60,67,.14);
+    --hairline-strong:rgba(60,60,67,.24);
     --accent:#0071E3;
     --accent-hover:#0077ED;
+    --on-accent:#FFFFFF;
     --accent-weak:rgba(0,113,227,.10);
-    --nav:rgba(255,255,255,.78);
+    --nav:rgba(255,255,255,.82);
     --gutter:20px;
     --shadow-lift:0 2px 6px rgba(0,0,0,.05),0 18px 40px rgba(0,0,0,.10);
   }
   @media (prefers-color-scheme: dark){
     :root{
       --paper:#000000;
-      --surface:#1D1D1F;
-      --surface-2:#3A3A3C;
-      --thumb:#1D1D1F;
+      --surface:#1C1C1E;
+      --surface-2:#2C2C2E;
+      --thumb:#1C1C1E;
       --ink:#F5F5F7;
-      --sub:#A1A1A6;
-      --faint:#86868B;
-      --hairline:rgba(255,255,255,.12);
-      --hairline-strong:rgba(255,255,255,.20);
+      --sub:#D1D1D6;
+      --faint:#9A9AA0;
+      --hairline:rgba(255,255,255,.16);
+      --hairline-strong:rgba(255,255,255,.28);
       --accent:#0A84FF;
       --accent-hover:#409CFF;
+      --on-accent:#000000;
       --accent-weak:rgba(10,132,255,.16);
-      --nav:rgba(0,0,0,.76);
+      --nav:rgba(0,0,0,.80);
       --shadow-lift:0 2px 6px rgba(0,0,0,.6),0 18px 40px rgba(0,0,0,.55);
     }
   }
@@ -68,18 +70,19 @@
 
   /* 상단 마스트헤드 */
   .topbar{background:var(--paper)}
-  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;
+    border-bottom:0.5px solid var(--hairline)}
   .brand{display:inline-flex;align-items:center;gap:9px;min-width:0}
   .mark{width:26px;height:26px;flex:0 0 auto;display:block}
   .mark rect{fill:var(--ink)}
   .mark path{fill:none;stroke:var(--paper);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
   .wordmark{font-size:14.5px;font-weight:600;letter-spacing:-0.025em;color:var(--ink);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .stamp{flex:0 0 auto;display:inline-flex;align-items:center;height:27px;padding:0 11px;border-radius:999px;
-    background:var(--surface);color:var(--sub);font-size:11.5px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap}
+  .stamp{flex:0 0 auto;display:inline-flex;align-items:center;height:27px;
+    color:var(--faint);font-size:12px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap}
 
   /* 히어로 — 킥커 · 두 톤 헤드라인 · 요약 스트립 */
-  .head{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:end;padding:20px 0 0}
+  .head{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:end;padding:22px 0 0}
   .kicker{display:flex;align-items:center;gap:8px;margin:0 0 11px;
     font-size:12px;font-weight:600;letter-spacing:-0.005em;color:var(--accent)}
   .kicker::before{content:"";flex:0 0 auto;width:16px;height:1.5px;border-radius:2px;background:currentColor}
@@ -90,10 +93,10 @@
   .lede b{color:var(--ink);font-weight:600}
   .brief{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0;padding:0}
   .brief .cell{display:flex;flex-direction:column;gap:3px;padding:12px 12px 11px;min-width:0;
-    background:var(--surface);border-radius:14px}
-  .brief .v{font-size:18px;font-weight:600;letter-spacing:-0.035em;line-height:1.1;color:var(--ink);white-space:nowrap}
+    background:var(--paper);border:0.5px solid var(--hairline);border-radius:14px}
+  .brief .v{font-size:18px;font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--ink);white-space:nowrap}
   .brief .v b{font:inherit}
-  .brief .v .u{font-size:11.5px;font-weight:500;color:var(--sub);margin-left:1px;letter-spacing:-0.01em}
+  .brief .v .u{font-size:11.5px;font-weight:500;color:var(--faint);margin-left:1px;letter-spacing:-0.01em}
   .brief .k{font-size:11px;font-weight:500;color:var(--faint);letter-spacing:-0.01em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .paid{margin:14px 0 0;font-size:10.5px;line-height:1.6;color:var(--faint);max-width:44em}
@@ -103,12 +106,12 @@
     grid-template-areas:"search" "picks" "tabs" "price" "sort" "result" "grid" "empty" "trend"}
   .searchbar{grid-area:search;position:sticky;top:0;z-index:20;margin:20px calc(-1 * var(--gutter)) 0;padding:10px var(--gutter) 12px;
     background:var(--nav);
-    background:color-mix(in srgb, var(--paper) 82%, transparent);
-    border-bottom:1px solid var(--hairline);
+    background:color-mix(in srgb, var(--paper) 84%, transparent);
+    border-bottom:0.5px solid var(--hairline);
     backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
   .picks{grid-area:picks}
   .trend{grid-area:trend}
-  .cat-tabs{grid-area:tabs}
+  .cat-chips{grid-area:tabs}
   .chips{grid-area:price}
   .sort-row{grid-area:sort}
   .result-row{grid-area:result}
@@ -119,7 +122,7 @@
   .search{position:relative;display:flex;align-items:center}
   .search .ico{position:absolute;left:14px;width:16px;height:16px;color:var(--faint);pointer-events:none}
   .search .ico circle,.search .ico path{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
-  #q{width:100%;height:46px;padding:0 48px 0 38px;border:1px solid transparent;border-radius:14px;
+  #q{width:100%;height:46px;padding:0 48px 0 38px;border:0.5px solid transparent;border-radius:14px;
     background:var(--surface);color:var(--ink);font:inherit;font-size:15px;font-weight:400;letter-spacing:-0.01em;
     -webkit-appearance:none;appearance:none;
     transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
@@ -131,69 +134,68 @@
     cursor:pointer;display:grid;place-items:center;transition:transform .12s ease-out}
   .clear:active{transform:scale(.94)}
 
-  /* 하이라이트(골드박스·트렌드) */
+  /* 하이라이트(골드박스·트렌드) — 제목 줄 + 0.5px 헤어라인 + 다음 문단 */
   .picks{margin:26px 0 0}
-  .trend{margin:48px 0 0;padding:0}
-  .picks-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;min-height:44px}
-  .picks-head h2{margin:0;font-size:21px;font-weight:600;letter-spacing:-0.03em;text-wrap:balance}
-  .stats{margin:-4px 0 12px;font-size:12.5px;font-weight:400;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trend{margin:44px 0 0;padding:22px 0 0;border-top:0.5px solid var(--hairline)}
+  .picks-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;padding:0 0 4px;
+    border-bottom:0.5px solid var(--hairline);min-height:44px}
+  .picks-head h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-0.03em;text-wrap:balance}
+  .stats{margin:10px 0 12px;font-size:12.5px;font-weight:400;color:var(--faint)}
   .more{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;color:var(--accent);
     font-size:13px;font-weight:500;letter-spacing:-0.01em;padding:0 2px;cursor:pointer;white-space:nowrap;
     transition:transform .12s ease-out}
   .more:hover{color:var(--accent-hover)}
   .more:active{transform:scale(.97)}
   .rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;min-width:0;
-    margin:0 calc(-1 * var(--gutter));padding:2px var(--gutter) 6px;scroll-snap-type:x proximity;
+    margin:0 calc(-1 * var(--gutter));padding:14px var(--gutter) 6px;scroll-snap-type:x proximity;
     scroll-padding-left:var(--gutter)}
   .rail::-webkit-scrollbar{display:none}
   .pick{flex:0 0 132px;display:flex;flex-direction:column;min-width:0;text-decoration:none;color:inherit;
     scroll-snap-align:start;transition:transform .12s ease-out}
   .pick:active{transform:scale(.97)}
-  .pimg{position:relative;display:block;aspect-ratio:1/1;border:1px solid var(--hairline);border-radius:18px;overflow:hidden;background:var(--surface)}
+  .pimg{position:relative;display:block;aspect-ratio:1/1;border:0.5px solid var(--hairline);border-radius:18px;overflow:hidden;background:var(--surface)}
   .pimg img{width:100%;height:100%;object-fit:cover;display:block}
   .rank{position:absolute;left:10px;top:10px;display:grid;place-items:center;min-width:22px;height:22px;padding:0 7px;
     border-radius:999px;background:rgba(245,245,247,.94);color:#1D1D1F;font-size:10.5px;font-weight:600;letter-spacing:0;
-    border:1px solid rgba(0,0,0,.10);box-shadow:0 1px 4px rgba(0,0,0,.10);
+    border:0.5px solid rgba(0,0,0,.10);box-shadow:0 1px 4px rgba(0,0,0,.10);
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .pname{margin:10px 0 0;font-size:13px;line-height:1.42;font-weight:500;letter-spacing:-0.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.84em;max-height:2.84em}
-  .pprice{margin:6px 0 0;font-size:16px;font-weight:600;letter-spacing:-0.03em;line-height:1.15;white-space:nowrap;color:var(--accent)}
-  .pprice .u{font-size:11px;font-weight:500;color:var(--sub);margin-left:1px}
+  .pprice{margin:6px 0 0;font-size:16px;font-weight:700;letter-spacing:-0.03em;line-height:1.15;white-space:nowrap;color:var(--accent)}
+  .pprice .u{font-size:11px;font-weight:500;color:var(--faint);margin-left:1px}
   .pgo{align-self:flex-start;display:inline-flex;align-items:center;gap:3px;margin:5px 0 0;
     color:var(--accent);font-size:12px;font-weight:500;letter-spacing:-0.01em;white-space:nowrap}
 
-  /* 카테고리 탭 — 46px 터치 타깃 */
-  .cat-tabs{display:flex;align-items:stretch;gap:22px;overflow-x:auto;scrollbar-width:none;min-width:0;
-    margin:36px calc(-1 * var(--gutter)) 0;padding:0 var(--gutter);border-bottom:1px solid var(--hairline)}
-  .cat-tabs::-webkit-scrollbar{display:none}
-  .tab{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:46px;border:0;background:none;color:var(--sub);
-    font-size:14px;font-weight:500;letter-spacing:-0.01em;padding:0;cursor:pointer;white-space:nowrap;
-    transition:color .18s ease,transform .12s ease-out}
-  .tab .c{font-size:11px;font-weight:500;color:var(--faint);margin-left:0;vertical-align:0}
-  .tab.on{color:var(--accent);font-weight:600}
-  .tab.on .c{color:var(--accent);opacity:.7}
-  .tab.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:2px;background:var(--accent)}
+  /* 카테고리 칩 — 좁은 화면에서 잘리지 않게 줄바꿈 (44px 터치 타깃) */
+  .cat-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;
+    margin:26px 0 0;padding:14px 0 0;border-top:0.5px solid var(--hairline)}
+  .tab{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:44px;min-height:44px;
+    border:0.5px solid var(--hairline);border-radius:999px;background:var(--paper);color:var(--ink);
+    font-size:13.5px;font-weight:500;letter-spacing:-0.01em;padding:0 13px;cursor:pointer;white-space:nowrap;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease-out}
+  .tab .c{font-size:11.5px;font-weight:600;color:var(--faint)}
+  .tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .tab.on .c{color:var(--on-accent);opacity:.78}
   .tab:active{transform:scale(.97)}
 
-  /* 가격대 칩 — 44px 터치 타깃 */
-  .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:16px 0 0}
-  .chips::-webkit-scrollbar{display:none}
-  .pchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;border:1px solid transparent;background:var(--surface);
+  /* 가격대 칩 — 줄바꿈, 44px 터치 타깃, 흰 면 + 헤어라인 */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;padding:14px 0 0}
+  .pchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;border:0.5px solid var(--hairline);background:var(--paper);
     color:var(--ink);font-size:13px;font-weight:500;letter-spacing:-0.01em;padding:0 15px;border-radius:999px;cursor:pointer;white-space:nowrap;
-    transition:background .18s ease,color .18s ease,transform .12s ease-out}
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .12s ease-out}
   .pchip:active{transform:scale(.97)}
-  .pchip.on{background:var(--accent);color:#FFFFFF;font-weight:500}
-  .pchip .n{font-size:11px;font-weight:600;opacity:.62;margin-left:1px}
-  .savechip{background:var(--paper);border-color:var(--hairline-strong)}
+  .pchip.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+  .pchip .n{font-size:11px;font-weight:600;opacity:.66;margin-left:1px}
+  .savechip{border-color:var(--hairline-strong)}
   .savechip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .savechip.on .n{opacity:.7}
+  .savechip.on .n{opacity:.72}
   @media (prefers-color-scheme: dark){
     .savechip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   }
 
   /* 정렬 (iOS 세그먼트) — 44px 터치 타깃 */
   .sort-row{display:flex;align-items:center;gap:12px;margin:18px 0 0}
-  .sort-row .lb{flex:0 0 auto;font-size:12px;font-weight:400;color:var(--faint);white-space:nowrap}
+  .sort-row .lb{flex:0 0 auto;font-size:12px;font-weight:500;color:var(--faint);white-space:nowrap}
   .seg{display:flex;flex:1;gap:0;background:var(--surface);border-radius:14px;padding:3px;min-width:0}
   .seg button{flex:1 1 0;min-width:0;height:44px;border:0;background:transparent;border-radius:11px;
     color:var(--sub);font-size:12.5px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;padding:0 2px;
@@ -209,7 +211,7 @@
   /* 결과 줄 */
   .result-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 12px;min-height:44px}
   .result{margin:0;font-size:13px;font-weight:400;color:var(--sub);min-width:0}
-  .result b{color:var(--ink);font-weight:600}
+  .result b{color:var(--ink);font-weight:700}
   .reset{flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;border:0;background:none;color:var(--accent);
     font-size:13px;font-weight:500;padding:0 4px;cursor:pointer;transition:transform .12s ease-out}
   .reset:active{transform:scale(.97)}
@@ -219,8 +221,8 @@
   @media (min-width:620px){ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px} }
   @media (min-width:920px){ .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px} }
 
-  .card{display:flex;flex-direction:column;min-width:0;height:100%;background:var(--surface);
-    border:1px solid var(--hairline);border-radius:20px;overflow:hidden;
+  .card{display:flex;flex-direction:column;min-width:0;height:100%;background:var(--paper);
+    border:0.5px solid var(--hairline);border-radius:20px;overflow:hidden;
     transition:box-shadow .2s ease,transform .2s ease}
   @media (hover:hover){
     .card:hover{box-shadow:var(--shadow-lift);transform:translateY(-2px)}
@@ -228,7 +230,7 @@
   .card:active{transform:scale(.985)}
   .media{position:relative}
   .thumb{position:relative;display:block;aspect-ratio:1/1;background:var(--thumb);overflow:hidden;
-    border-bottom:1px solid var(--hairline)}
+    border-bottom:0.5px solid var(--hairline)}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block}
   .ph{position:absolute;inset:0;display:grid;place-items:center;padding:0 12px;text-align:center;
     font-size:12px;font-weight:500;color:var(--faint);background:var(--surface-2)}
@@ -237,8 +239,8 @@
     overflow:hidden;text-overflow:ellipsis;
     backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
   .bdg.gold{background:rgba(29,29,31,.88);color:#FFFFFF}
-  .bdg.rocket{background:rgba(255,255,255,.92);color:#1D1D1F;border:1px solid rgba(0,0,0,.05)}
-  .bdg.gray{background:rgba(255,255,255,.92);color:#6E6E73;border:1px solid rgba(0,0,0,.05)}
+  .bdg.rocket{background:rgba(255,255,255,.92);color:#1D1D1F;border:0.5px solid rgba(0,0,0,.05)}
+  .bdg.gray{background:rgba(255,255,255,.92);color:#4A4A4F;border:0.5px solid rgba(0,0,0,.05)}
 
   /* 담기(책갈피) — 44px 터치 타깃, 누르면 검정으로 채워진다 */
   .save{position:absolute;top:8px;right:8px;width:44px;height:44px;padding:0;border:0;border-radius:50%;
@@ -256,16 +258,16 @@
   }
 
   .body{display:flex;flex-direction:column;flex:1;padding:12px 13px 14px;min-width:0}
-  .cat{margin:0 0 5px;font-size:11px;font-weight:500;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cat{margin:0 0 5px;font-size:11px;font-weight:600;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .name{margin:0;font-size:13.5px;line-height:1.42;font-weight:500;letter-spacing:-0.015em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
     min-height:2.84em;max-height:2.84em}
   .price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin:9px 0 0}
-  .price{font-size:19px;font-weight:600;letter-spacing:-0.035em;line-height:1.1;color:var(--ink);white-space:nowrap}
-  .price .u{font-size:11px;font-weight:500;color:var(--sub);margin-left:1px}
+  .price{font-size:19px;font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--ink);white-space:nowrap}
+  .price .u{font-size:11px;font-weight:500;color:var(--faint);margin-left:1px}
   .ship{margin:5px 0 13px;font-size:11px;font-weight:400;color:var(--faint)}
   .cta{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;margin-top:auto;padding:0 8px;
-    border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;
+    border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);
     font-size:12.5px;font-weight:500;letter-spacing:-0.02em;text-decoration:none;white-space:nowrap;
     transition:background .18s ease,transform .12s ease-out}
   .cta:hover{background:var(--accent-hover)}
@@ -273,17 +275,17 @@
   .cta .ar{font-size:11px;line-height:1}
 
   /* 빈 결과 */
-  .empty{padding:48px 24px;border:1px solid var(--hairline);border-radius:20px;background:var(--surface);text-align:center}
-  .empty h2{margin:0 0 8px;font-size:18px;font-weight:600;letter-spacing:-0.02em;text-wrap:balance}
+  .empty{padding:44px 24px;border:0.5px solid var(--hairline);border-radius:20px;background:var(--paper);text-align:center}
+  .empty h2{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-0.02em;text-wrap:balance}
   .empty p{margin:0 0 20px;font-size:13.5px;line-height:1.6;color:var(--sub)}
-  .empty button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:#FFFFFF;
+  .empty button{height:44px;padding:0 20px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);
     font-size:13px;font-weight:500;cursor:pointer;transition:transform .12s ease-out}
   .empty button:hover{background:var(--accent-hover)}
   .empty button:active{transform:scale(.97)}
 
   /* 맨 위로 (스크롤 후에만 보인다) */
   .topbtn{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:44px;height:44px;
-    border:1px solid var(--hairline);border-radius:50%;background:var(--paper);color:var(--ink);
+    border:0.5px solid var(--hairline);border-radius:50%;background:var(--paper);color:var(--ink);
     display:grid;place-items:center;cursor:pointer;z-index:30;box-shadow:0 2px 10px rgba(0,0,0,.12);
     transition:transform .12s ease-out,opacity .16s ease}
   .topbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
@@ -301,15 +303,15 @@
       backdrop-filter:none;-webkit-backdrop-filter:none}
     .sort-row{margin:26px 0 0;align-self:center}
     .picks{margin-top:24px}
-    .trend{margin-top:56px}
+    .trend{margin-top:52px}
     .picks-head h2{font-size:23px}
-    .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:0;padding:0;overflow:visible}
+    .rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin:0;padding:16px 0 0;overflow:visible}
     .pick{flex:none}
     .pimg{border-radius:20px}
     .pname{font-size:13.5px}
     .pprice{font-size:17px}
-    .cat-tabs{margin-top:40px;gap:28px}
-    .chips{padding-top:18px}
+    .cat-chips{margin-top:30px}
+    .chips{padding-top:16px}
     .result-row{margin:26px 0 14px}
     .body{padding:14px 15px 16px}
     .cta{font-size:13px}
@@ -330,7 +332,7 @@
     .paid{font-size:11px;margin-top:16px}
   }
 
-  footer{margin:56px 0 0;padding:0}
+  footer{margin:48px 0 0;padding:20px 0 0;border-top:0.5px solid var(--hairline)}
   footer p{margin:0 0 6px;font-size:11.5px;line-height:1.65;color:var(--faint)}
   footer p:last-child{margin-bottom:0}
   /* THEME:END */
@@ -356,8 +358,8 @@
   <section class="head">
     <div class="head-text">
       <p class="kicker">오늘의 큐레이션</p>
-      <h1>오늘 살 만한 것,<br><span class="dim">여기에 다 모았어.</span></h1>
-      <p class="lede">골드박스부터 베스트 인기 상품까지,<br><b>매일 아침</b> 새로 골라 담아요.</p>
+      <h1>오늘 살 만한 것,<br><span class="dim">여기에 다 모았어</span></h1>
+      <p class="lede">골드박스부터 베스트 인기 상품까지,<br><b>매일 아침</b> 새로 골라 담아요</p>
     </div>
     <div class="brief" role="group" aria-label="오늘의 큐레이션 요약">
       <div class="cell"><span class="v"><b id="heroCount">–</b><span class="u">개</span></span><span class="k">오늘 선정</span></div>
@@ -365,7 +367,7 @@
       <div class="cell"><span class="v"><b id="heroLow">–</b><span class="u">원</span></span><span class="k">최저가</span></div>
     </div>
   </section>
-  <p class="paid">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 받습니다.</p>
+  <p class="paid">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 받습니다</p>
 
   <section class="content">
     <div class="searchbar">
@@ -386,50 +388,58 @@
         <!-- PICKS:BEGIN -->
     <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9831242547&amp;itemId=29589282375&amp;vendorItemId=3414447349&amp;traceid=V0-143-ee5a0495bc3b8283&amp;pt=0&amp;slot=1" rel="nofollow">
           <span class="pimg"><img src="img/9831242547.jpg" alt="충성 포켓용 핫팩 대형 160g" loading="lazy"><span class="rank">1</span></span>
-          <span class="pname">충성 포켓용 핫팩 대형 160g</span>
+          <span class="pname">충성 포켓용 핫팩 대형 <span class="nowrap">160g</span></span>
           <span class="pprice">16,310<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8609383737&amp;itemId=24969418996&amp;vendorItemId=91587649353&amp;traceid=V0-143-4883e62992b88f9c&amp;pt=0&amp;slot=2" rel="nofollow">
-          <span class="pimg"><img src="img/8609383737.jpg" alt="씨그램 레몬 무라벨" loading="lazy"><span class="rank">2</span></span>
-          <span class="pname">씨그램 레몬 무라벨</span>
-          <span class="pprice">13,350<span class="u">원</span></span>
-          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7063269003&amp;itemId=17519620759&amp;vendorItemId=84686774647&amp;traceid=V0-143-7557186e19f95a3b&amp;pt=0&amp;slot=3" rel="nofollow">
-          <span class="pimg"><img src="img/7063269003.jpg" alt="[로켓프레시] 흰다리 새우살 (냉동)" loading="lazy"><span class="rank">3</span></span>
-          <span class="pname">[로켓프레시] 흰다리 새우살 (냉동)</span>
-          <span class="pprice">9,490<span class="u">원</span></span>
-          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=4" rel="nofollow">
-          <span class="pimg"><img src="img/7854091711.jpg" alt="블랑카우 보습지속 모이스처 리페어 바디로션" loading="lazy"><span class="rank">4</span></span>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=2" rel="nofollow">
+          <span class="pimg"><img src="img/7854091711.jpg" alt="블랑카우 보습지속 모이스처 리페어 바디로션" loading="lazy"><span class="rank">2</span></span>
           <span class="pname">블랑카우 보습지속 모이스처 리페어 바디로션</span>
           <span class="pprice">15,470<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=5" rel="nofollow">
-          <span class="pimg"><img src="img/1650352.jpg" alt="스프라이트 사이다" loading="lazy"><span class="rank">5</span></span>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=3" rel="nofollow">
+          <span class="pimg"><img src="img/1650352.jpg" alt="스프라이트 사이다" loading="lazy"><span class="rank">3</span></span>
           <span class="pname">스프라이트 사이다</span>
           <span class="pprice">17,850<span class="u">원</span></span>
+          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8440518678&amp;itemId=24414921385&amp;vendorItemId=91429433866&amp;traceid=V0-143-d82e0a301d58551e&amp;pt=0&amp;slot=4" rel="nofollow">
+          <span class="pimg"><img src="img/8440518678.jpg" alt="신일 2단 석영관히터" loading="lazy"><span class="rank">4</span></span>
+          <span class="pname">신일 2단 석영관히터</span>
+          <span class="pprice">23,900<span class="u">원</span></span>
+          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9388024875&amp;itemId=28592636973&amp;vendorItemId=95536493545&amp;traceid=V0-143-4cb32630e9aa7965&amp;pt=0&amp;slot=5" rel="nofollow">
+          <span class="pimg"><img src="img/9388024875.jpg" alt="[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입" loading="lazy"><span class="rank">5</span></span>
+          <span class="pname">[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입</span>
+          <span class="pprice">7,490<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
     <!-- PICKS:END -->
       </div>
     </section>
 
-    <div class="cat-tabs" id="chips" role="tablist" aria-label="카테고리">
+    <div class="cat-chips" id="chips" role="tablist" aria-label="카테고리">
       <button type="button" role="tab" class="tab on" data-cat="all">전체<span class="c">0</span></button>
       <button type="button" role="tab" class="tab" data-cat="goldbox">골드박스<span class="c">0</span></button>
-      <button type="button" role="tab" class="tab" data-cat="digital">가전·디지털<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="food">신선식품<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="snack">간식·음료<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="meal">밀키트·간편식<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="beauty">뷰티<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="kitchen">주방<span class="c">0</span></button>
       <button type="button" role="tab" class="tab" data-cat="living">생활<span class="c">0</span></button>
-      <button type="button" role="tab" class="tab" data-cat="food">식품<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="baby">유아동<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="digital">디지털·가전<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="pet">반려동물<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="fashion">패션·잡화<span class="c">0</span></button>
+      <button type="button" role="tab" class="tab" data-cat="leisure">여가·티켓<span class="c">0</span></button>
     </div>
 
     <div class="chips" id="priceChips" role="group" aria-label="가격대·담은 상품">
       <button type="button" class="pchip savechip" id="savedChip" aria-pressed="false">담은 것 <span class="n" id="savedCount">0</span></button>
       <button type="button" class="pchip on" data-price="all">전체 가격</button>
-      <button type="button" class="pchip" data-price="low">~1만원대</button>
+      <button type="button" class="pchip" data-price="low">2만원 이하</button>
       <button type="button" class="pchip" data-price="mid">2~5만원</button>
       <button type="button" class="pchip" data-price="high">5만원~</button>
     </div>
@@ -444,416 +454,364 @@
     </div>
 
     <div class="result-row">
-      <p class="result" id="countLabel" aria-live="polite"><span id="countHead">전체 상품</span> <b id="countNum">0</b>개</p>
+      <p class="result" id="countLabel" aria-live="polite"><span id="countHead">전체 상품</span> <span class="nowrap"><b id="countNum">0</b>개</span></p>
       <button type="button" class="reset" id="reset" hidden>필터 초기화</button>
     </div>
 
     <div class="grid" id="grid">
       <!-- CARDS:BEGIN -->
-    <article class="card" data-cat="goldbox" data-price="16310" data-i="0" data-name="충성포켓용핫팩대형160g" data-pid="9831242547">
+    <article class="card" data-cat="living" data-gold="1" data-price="16310" data-i="0" data-name="충성포켓용핫팩대형160g" data-pid="9831242547">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9831242547&amp;itemId=29589282375&amp;vendorItemId=3414447349&amp;traceid=V0-143-ee5a0495bc3b8283&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/9831242547.jpg" alt="충성 포켓용 핫팩 대형 160g" loading="eager"><span class="bdg gold">골드박스</span></a>
           <button class="save" type="button" data-pid="9831242547" aria-pressed="false" aria-label="충성 포켓용 핫팩 대형 160g 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">충성 포켓용 핫팩 대형 160g</h3>
+          <p class="cat">생활</p>
+          <h3 class="name">충성 포켓용 핫팩 대형 <span class="nowrap">160g</span></h3>
           <div class="price-row"><span class="price">16,310<span class="u">원</span></span></div>
           <p class="ship">로켓배송</p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9831242547&amp;itemId=29589282375&amp;vendorItemId=3414447349&amp;traceid=V0-143-ee5a0495bc3b8283&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="goldbox" data-price="13350" data-i="1" data-name="씨그램레몬무라벨" data-pid="8609383737">
+      <article class="card" data-cat="beauty" data-gold="1" data-price="15470" data-i="1" data-name="블랑카우보습지속모이스처리페어바디로션" data-pid="7854091711">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8609383737&amp;itemId=24969418996&amp;vendorItemId=91587649353&amp;traceid=V0-143-4883e62992b88f9c&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/8609383737.jpg" alt="씨그램 레몬 무라벨" loading="eager"><span class="bdg gold">골드박스</span></a>
-          <button class="save" type="button" data-pid="8609383737" aria-pressed="false" aria-label="씨그램 레몬 무라벨 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">씨그램 레몬 무라벨</h3>
-          <div class="price-row"><span class="price">13,350<span class="u">원</span></span></div>
-          <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8609383737&amp;itemId=24969418996&amp;vendorItemId=91587649353&amp;traceid=V0-143-4883e62992b88f9c&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="goldbox" data-price="9490" data-i="2" data-name="[로켓프레시]흰다리새우살(냉동)" data-pid="7063269003">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7063269003&amp;itemId=17519620759&amp;vendorItemId=84686774647&amp;traceid=V0-143-7557186e19f95a3b&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/7063269003.jpg" alt="[로켓프레시] 흰다리 새우살 (냉동)" loading="eager"><span class="bdg gold">골드박스</span></a>
-          <button class="save" type="button" data-pid="7063269003" aria-pressed="false" aria-label="[로켓프레시] 흰다리 새우살 (냉동) 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">[로켓프레시] 흰다리 새우살 (냉동)</h3>
-          <div class="price-row"><span class="price">9,490<span class="u">원</span></span></div>
-          <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7063269003&amp;itemId=17519620759&amp;vendorItemId=84686774647&amp;traceid=V0-143-7557186e19f95a3b&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="goldbox" data-price="15470" data-i="3" data-name="블랑카우보습지속모이스처리페어바디로션" data-pid="7854091711">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/7854091711.jpg" alt="블랑카우 보습지속 모이스처 리페어 바디로션" loading="eager"><span class="bdg gold">골드박스</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/7854091711.jpg" alt="블랑카우 보습지속 모이스처 리페어 바디로션" loading="eager"><span class="bdg gold">골드박스</span></a>
           <button class="save" type="button" data-pid="7854091711" aria-pressed="false" aria-label="블랑카우 보습지속 모이스처 리페어 바디로션 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
+          <p class="cat">뷰티</p>
           <h3 class="name">블랑카우 보습지속 모이스처 리페어 바디로션</h3>
           <div class="price-row"><span class="price">15,470<span class="u">원</span></span></div>
           <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7854091711&amp;itemId=21415511627&amp;vendorItemId=95190284105&amp;traceid=V0-143-69bfa8dc78b0eca0&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="goldbox" data-price="17850" data-i="4" data-name="스프라이트사이다" data-pid="1650352">
+      <article class="card" data-cat="snack" data-gold="1" data-price="17850" data-i="2" data-name="스프라이트사이다" data-pid="1650352">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/1650352.jpg" alt="스프라이트 사이다" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/1650352.jpg" alt="스프라이트 사이다" loading="eager"><span class="bdg gold">골드박스</span></a>
           <button class="save" type="button" data-pid="1650352" aria-pressed="false" aria-label="스프라이트 사이다 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
+          <p class="cat">간식·음료</p>
           <h3 class="name">스프라이트 사이다</h3>
           <div class="price-row"><span class="price">17,850<span class="u">원</span></span></div>
           <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1650352&amp;itemId=606928577&amp;vendorItemId=3001012622&amp;traceid=V0-143-ecf52472c7a92d9a&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="goldbox" data-price="31500" data-i="5" data-name="키루에폴딩수납장리빙박스수납정리함접이식보관함다용도수납함플라스틱수납함사물함정리함리빙박스수납박스대형가정용장난감수납장옷정리함" data-pid="8906599125">
+      <article class="card" data-cat="digital" data-gold="1" data-price="23900" data-i="3" data-name="신일2단석영관히터" data-pid="8440518678">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8906599125&amp;itemId=29268514329&amp;vendorItemId=96273605127&amp;traceid=V0-143-0e8f1aba4aede783&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/8906599125.jpg" alt="키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함" loading="lazy"><span class="bdg gold">골드박스</span></a>
-          <button class="save" type="button" data-pid="8906599125" aria-pressed="false" aria-label="키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함</h3>
-          <div class="price-row"><span class="price">31,500<span class="u">원</span></span></div>
-          <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8906599125&amp;itemId=29268514329&amp;vendorItemId=96273605127&amp;traceid=V0-143-0e8f1aba4aede783&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="goldbox" data-price="138000" data-i="6" data-name="★리프트+장비렌탈6시간권대인" data-pid="10000011581118">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFTDP?lptag=AF0461137&amp;pageKey=10000011581118&amp;vendorItemId=70000322413989&amp;itemId=20002266753489&amp;traceid=V0-143-2b80206137a3b225&amp;pt=0&amp;slot=7" rel="nofollow"><img src="img/10000011581118.jpg" alt="★리프트+장비렌탈 6시간권 대인" loading="lazy"><span class="bdg gold">골드박스</span></a>
-          <button class="save" type="button" data-pid="10000011581118" aria-pressed="false" aria-label="★리프트+장비렌탈 6시간권 대인 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">★리프트+장비렌탈 6시간권 대인</h3>
-          <div class="price-row"><span class="price">138,000<span class="u">원</span></span></div>
-          <p class="ship">판매처 배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFTDP?lptag=AF0461137&amp;pageKey=10000011581118&amp;vendorItemId=70000322413989&amp;itemId=20002266753489&amp;traceid=V0-143-2b80206137a3b225&amp;pt=0&amp;slot=7" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="goldbox" data-price="7980" data-i="7" data-name="[로켓프레시]문경농협당도선별아삭사과중과5~6입" data-pid="9388024875">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9388024875&amp;itemId=28592636973&amp;vendorItemId=95536493545&amp;traceid=V0-143-4cb32630e9aa7965&amp;pt=0&amp;slot=8" rel="nofollow"><img src="img/9388024875.jpg" alt="[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입" loading="lazy"><span class="bdg gold">골드박스</span></a>
-          <button class="save" type="button" data-pid="9388024875" aria-pressed="false" aria-label="[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입</h3>
-          <div class="price-row"><span class="price">7,980<span class="u">원</span></span></div>
-          <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9388024875&amp;itemId=28592636973&amp;vendorItemId=95536493545&amp;traceid=V0-143-4cb32630e9aa7965&amp;pt=0&amp;slot=8" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="goldbox" data-price="23900" data-i="8" data-name="신일2단석영관히터" data-pid="8440518678">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8440518678&amp;itemId=24414921385&amp;vendorItemId=91429433866&amp;traceid=V0-143-d82e0a301d58551e&amp;pt=0&amp;slot=9" rel="nofollow"><img src="img/8440518678.jpg" alt="신일 2단 석영관히터" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8440518678&amp;itemId=24414921385&amp;vendorItemId=91429433866&amp;traceid=V0-143-d82e0a301d58551e&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/8440518678.jpg" alt="신일 2단 석영관히터" loading="eager"><span class="bdg gold">골드박스</span></a>
           <button class="save" type="button" data-pid="8440518678" aria-pressed="false" aria-label="신일 2단 석영관히터 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
+          <p class="cat">디지털·가전</p>
           <h3 class="name">신일 2단 석영관히터</h3>
           <div class="price-row"><span class="price">23,900<span class="u">원</span></span></div>
           <p class="ship">로켓배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8440518678&amp;itemId=24414921385&amp;vendorItemId=91429433866&amp;traceid=V0-143-d82e0a301d58551e&amp;pt=0&amp;slot=9" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8440518678&amp;itemId=24414921385&amp;vendorItemId=91429433866&amp;traceid=V0-143-d82e0a301d58551e&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="goldbox" data-price="13700" data-i="9" data-name="[하루100박스]고당도타이벡귤제주감귤" data-pid="9748616401">
+      <article class="card" data-cat="food" data-gold="1" data-price="7490" data-i="4" data-name="[로켓프레시]문경농협당도선별아삭사과중과5~6입" data-pid="9388024875">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9748616401&amp;itemId=29188449833&amp;vendorItemId=96109468543&amp;traceid=V0-143-c41b364f2bf91630&amp;pt=0&amp;slot=10" rel="nofollow"><img src="img/9748616401.jpg" alt="[하루100박스] 고당도 타이벡 귤 제주 감귤" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9388024875&amp;itemId=28592636973&amp;vendorItemId=95536493545&amp;traceid=V0-143-4cb32630e9aa7965&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/9388024875.jpg" alt="[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <button class="save" type="button" data-pid="9388024875" aria-pressed="false" aria-label="[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">신선식품</p>
+          <h3 class="name">[로켓프레시] 문경농협 당도선별 아삭사과 중과 5~6입</h3>
+          <div class="price-row"><span class="price">7,490<span class="u">원</span></span></div>
+          <p class="ship">로켓배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9388024875&amp;itemId=28592636973&amp;vendorItemId=95536493545&amp;traceid=V0-143-4cb32630e9aa7965&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="food" data-gold="1" data-price="13700" data-i="5" data-name="[하루100박스]고당도타이벡귤제주감귤" data-pid="9748616401">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9748616401&amp;itemId=29188449833&amp;vendorItemId=96109468543&amp;traceid=V0-143-c41b364f2bf91630&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/9748616401.jpg" alt="[하루100박스] 고당도 타이벡 귤 제주 감귤" loading="lazy"><span class="bdg gold">골드박스</span></a>
           <button class="save" type="button" data-pid="9748616401" aria-pressed="false" aria-label="[하루100박스] 고당도 타이벡 귤 제주 감귤 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat" aria-hidden="true" style="visibility:hidden">골드박스</p>
-          <h3 class="name">[하루100박스] 고당도 타이벡 귤 제주 감귤</h3>
+          <p class="cat">신선식품</p>
+          <h3 class="name">[하루<span class="nowrap">100박스</span>] 고당도 타이벡 귤 제주 감귤</h3>
           <div class="price-row"><span class="price">13,700<span class="u">원</span></span></div>
           <p class="ship">무료배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9748616401&amp;itemId=29188449833&amp;vendorItemId=96109468543&amp;traceid=V0-143-c41b364f2bf91630&amp;pt=0&amp;slot=10" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9748616401&amp;itemId=29188449833&amp;vendorItemId=96109468543&amp;traceid=V0-143-c41b364f2bf91630&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-price="23100" data-i="10" data-name="로지텍g102ic2세대lightsync게이밍유선마우스" data-pid="6011227725">
+      <article class="card" data-cat="living" data-gold="1" data-price="31500" data-i="6" data-name="키루에폴딩수납장리빙박스수납정리함접이식보관함다용도수납함플라스틱수납함사물함정리함리빙박스수납박스대형가정용장난감수납장옷정리함" data-pid="8906599125">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/6011227725.jpg" alt="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8906599125&amp;itemId=29268514329&amp;vendorItemId=96273605127&amp;traceid=V0-143-0e8f1aba4aede783&amp;pt=0&amp;slot=7" rel="nofollow"><img src="img/8906599125.jpg" alt="키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <button class="save" type="button" data-pid="8906599125" aria-pressed="false" aria-label="키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">생활</p>
+          <h3 class="name">키루에 폴딩 수납장 리빙박스 수납 정리함 접이식 보관함 다용도 수납함 플라스틱 수납함 사물함 정리함 리빙박스수납박스 대형가정용 장난감 수납장 옷정리함</h3>
+          <div class="price-row"><span class="price">31,500<span class="u">원</span></span></div>
+          <p class="ship">로켓배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8906599125&amp;itemId=29268514329&amp;vendorItemId=96273605127&amp;traceid=V0-143-0e8f1aba4aede783&amp;pt=0&amp;slot=7" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="1" data-price="733230" data-i="7" data-name="드롱기마그니피카에보전자동커피머신" data-pid="7305768602">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7305768602&amp;itemId=18705171851&amp;vendorItemId=85838543165&amp;traceid=V0-143-5025584c7d16362e&amp;pt=0&amp;slot=8" rel="nofollow"><img src="img/7305768602.jpg" alt="드롱기 마그니피카 에보 전자동 커피머신" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <button class="save" type="button" data-pid="7305768602" aria-pressed="false" aria-label="드롱기 마그니피카 에보 전자동 커피머신 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">드롱기 마그니피카 에보 전자동 커피머신</h3>
+          <div class="price-row"><span class="price">733,230<span class="u">원</span></span></div>
+          <p class="ship">로켓배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7305768602&amp;itemId=18705171851&amp;vendorItemId=85838543165&amp;traceid=V0-143-5025584c7d16362e&amp;pt=0&amp;slot=8" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="baby" data-gold="1" data-price="11210" data-i="8" data-name="리벤스시그니처블랙라벨아기물티슈엠보싱캡형" data-pid="8685879220">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8685879220&amp;itemId=25215120492&amp;vendorItemId=92211592879&amp;traceid=V0-143-4b61bf2cf17797f7&amp;pt=0&amp;slot=9" rel="nofollow"><img src="img/8685879220.jpg" alt="리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <button class="save" type="button" data-pid="8685879220" aria-pressed="false" aria-label="리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">유아동</p>
+          <h3 class="name">리벤스 시그니처 블랙라벨 아기 물티슈 엠보싱 캡형</h3>
+          <div class="price-row"><span class="price">11,210<span class="u">원</span></span></div>
+          <p class="ship">로켓배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8685879220&amp;itemId=25215120492&amp;vendorItemId=92211592879&amp;traceid=V0-143-4b61bf2cf17797f7&amp;pt=0&amp;slot=9" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="food" data-gold="1" data-price="17800" data-i="9" data-name="생생포크한돈무항생제1등급칼집삼겹살구이용(냉장)" data-pid="6109589176">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6109589176&amp;itemId=11505881372&amp;vendorItemId=78781064168&amp;traceid=V0-143-82faf2454a5997c7&amp;pt=0&amp;slot=10" rel="nofollow"><img src="img/6109589176.jpg" alt="생생포크 한돈 무항생제 1등급 칼집 삼겹살 구이용 (냉장)" loading="lazy"><span class="bdg gold">골드박스</span></a>
+          <button class="save" type="button" data-pid="6109589176" aria-pressed="false" aria-label="생생포크 한돈 무항생제 1등급 칼집 삼겹살 구이용 (냉장) 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">신선식품</p>
+          <h3 class="name">생생포크 한돈 무항생제 1등급 칼집 삼겹살 구이용 <span class="nowrap">(냉장)</span></h3>
+          <div class="price-row"><span class="price">17,800<span class="u">원</span></span></div>
+          <p class="ship">로켓배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6109589176&amp;itemId=11505881372&amp;vendorItemId=78781064168&amp;traceid=V0-143-82faf2454a5997c7&amp;pt=0&amp;slot=10" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="0" data-price="27900" data-i="10" data-name="hanilmedical탄소열선고급전기요hl-d205(25)" data-pid="9150828084">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9150828084&amp;itemId=23742803694&amp;vendorItemId=70964612078&amp;traceid=V0-113-f97adfce32a80899&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/9150828084.jpg" alt="HanilMedical 탄소열선 고급 전기요 HL-D205(25)" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="9150828084" aria-pressed="false" aria-label="HanilMedical 탄소열선 고급 전기요 HL-D205(25) 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">HanilMedical 탄소열선 고급 전기요 HL-D205<span class="nowrap">(25)</span></h3>
+          <div class="price-row"><span class="price">27,900<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9150828084&amp;itemId=23742803694&amp;vendorItemId=70964612078&amp;traceid=V0-113-f97adfce32a80899&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="0" data-price="12900" data-i="11" data-name="필립스보풀제거기" data-pid="4947594003">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=4947594003&amp;itemId=6529631478&amp;vendorItemId=91289787989&amp;traceid=V0-113-4d1a6a1e2c6408dd&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/4947594003.jpg" alt="필립스 보풀제거기" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="4947594003" aria-pressed="false" aria-label="필립스 보풀제거기 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">필립스 보풀제거기</h3>
+          <div class="price-row"><span class="price">12,900<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=4947594003&amp;itemId=6529631478&amp;vendorItemId=91289787989&amp;traceid=V0-113-4d1a6a1e2c6408dd&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="0" data-price="23100" data-i="12" data-name="로지텍g102ic2세대lightsync게이밍유선마우스" data-pid="6011227725">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/6011227725.jpg" alt="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="6011227725" aria-pressed="false" aria-label="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">디지털/가전</p>
+          <p class="cat">디지털·가전</p>
           <h3 class="name">로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스</h3>
           <div class="price-row"><span class="price">23,100<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-price="21200" data-i="11" data-name="브리타정수기필터막스트라프로퓨어퍼포먼스3p" data-pid="9682171979">
+      <article class="card" data-cat="digital" data-gold="0" data-price="4900" data-i="13" data-name="맥스틸25wgan2포트pdpps초고속충전기c타입usb멀티어댑터" data-pid="9506325370">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/9682171979.jpg" alt="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9506325370&amp;itemId=28325572495&amp;vendorItemId=95375952128&amp;traceid=V0-113-cb89503691f99db1&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/9506325370.jpg" alt="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="9506325370" aria-pressed="false" aria-label="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터</h3>
+          <div class="price-row"><span class="price">4,900<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9506325370&amp;itemId=28325572495&amp;vendorItemId=95375952128&amp;traceid=V0-113-cb89503691f99db1&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="0" data-price="21200" data-i="14" data-name="브리타정수기필터막스트라프로퓨어퍼포먼스3p" data-pid="9682171979">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/9682171979.jpg" alt="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="9682171979" aria-pressed="false" aria-label="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">디지털/가전</p>
+          <p class="cat">디지털·가전</p>
           <h3 class="name">브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p</h3>
           <div class="price-row"><span class="price">21,200<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-price="18900" data-i="12" data-name="팬톤pd22.5w고속충전대용량케이블일체형보조배터리10000mah" data-pid="7925483056">
+      <article class="card" data-cat="digital" data-gold="0" data-price="18900" data-i="15" data-name="팬톤pd22.5w고속충전대용량케이블일체형보조배터리10000mah" data-pid="7925483056">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/7925483056.jpg" alt="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/7925483056.jpg" alt="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="7925483056" aria-pressed="false" aria-label="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">디지털/가전</p>
+          <p class="cat">디지털·가전</p>
           <h3 class="name">팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh</h3>
           <div class="price-row"><span class="price">18,900<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7925483056&amp;itemId=21787007376&amp;vendorItemId=88835705816&amp;traceid=V0-113-f89728f61fd6871b&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-price="52820" data-i="13" data-name="쿠쿠전자레인지다이얼식20l" data-pid="6784715012">
+      <article class="card" data-cat="digital" data-gold="0" data-price="5020" data-i="16" data-name="아이리버c타입-c타입패브릭초고속충전데이터케이블60w" data-pid="8803472212">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/6784715012.jpg" alt="쿠쿠 전자레인지 다이얼식 20L" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8803472212&amp;itemId=25636725400&amp;vendorItemId=92626790654&amp;traceid=V0-113-4e0e1cdf04169745&amp;pt=0&amp;slot=7" rel="nofollow"><img src="img/8803472212.jpg" alt="아이리버 C타입-C타입 패브릭 초고속 충전 데이터 케이블 60W" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="8803472212" aria-pressed="false" aria-label="아이리버 C타입-C타입 패브릭 초고속 충전 데이터 케이블 60W 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">아이리버 C타입-C타입 패브릭 초고속 충전 데이터 케이블 60W</h3>
+          <div class="price-row"><span class="price">5,020<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8803472212&amp;itemId=25636725400&amp;vendorItemId=92626790654&amp;traceid=V0-113-4e0e1cdf04169745&amp;pt=0&amp;slot=7" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="digital" data-gold="0" data-price="52820" data-i="17" data-name="쿠쿠전자레인지다이얼식20l" data-pid="6784715012">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=8" rel="nofollow"><img src="img/6784715012.jpg" alt="쿠쿠 전자레인지 다이얼식 20L" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="6784715012" aria-pressed="false" aria-label="쿠쿠 전자레인지 다이얼식 20L 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">쿠쿠 전자레인지 다이얼식 20L</h3>
+          <p class="cat">디지털·가전</p>
+          <h3 class="name">쿠쿠 전자레인지 다이얼식 <span class="nowrap">20L</span></h3>
           <div class="price-row"><span class="price">52,820<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=8" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-price="9900" data-i="14" data-name="키친아트솔리드전기주전자" data-pid="54610901">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=54610901&amp;itemId=190569020&amp;vendorItemId=3452026171&amp;traceid=V0-113-dde80951f4b65c5c&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/54610901.jpg" alt="키친아트 솔리드 전기주전자" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="54610901" aria-pressed="false" aria-label="키친아트 솔리드 전기주전자 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">키친아트 솔리드 전기주전자</h3>
-          <div class="price-row"><span class="price">9,900<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=54610901&amp;itemId=190569020&amp;vendorItemId=3452026171&amp;traceid=V0-113-dde80951f4b65c5c&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="digital" data-price="8800" data-i="15" data-name="아이리버25w2포트초고속가정용충전기+ctoc케이블세트" data-pid="8939019740">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8939019740&amp;itemId=26138373322&amp;vendorItemId=93118512226&amp;traceid=V0-113-fd1e07a2d9481cd8&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/8939019740.jpg" alt="아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="8939019740" aria-pressed="false" aria-label="아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">아이리버 25W 2포트 초고속 가정용 충전기 + CtoC 케이블 세트</h3>
-          <div class="price-row"><span class="price">8,800<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8939019740&amp;itemId=26138373322&amp;vendorItemId=93118512226&amp;traceid=V0-113-fd1e07a2d9481cd8&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="digital" data-price="24900" data-i="16" data-name="유닉스세라믹판고데기" data-pid="8729115745">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8729115745&amp;itemId=25361584612&amp;vendorItemId=3089081003&amp;traceid=V0-113-c054456fc302c5b1&amp;pt=0&amp;slot=7" rel="nofollow"><img src="img/8729115745.jpg" alt="유닉스 세라믹 판고데기" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="8729115745" aria-pressed="false" aria-label="유닉스 세라믹 판고데기 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">유닉스 세라믹 판고데기</h3>
-          <div class="price-row"><span class="price">24,900<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8729115745&amp;itemId=25361584612&amp;vendorItemId=3089081003&amp;traceid=V0-113-c054456fc302c5b1&amp;pt=0&amp;slot=7" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="digital" data-price="8980" data-i="17" data-name="신지모루오피디25wgan듀얼포트pps초고속pd충전기" data-pid="7415163807">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7415163807&amp;itemId=19222022188&amp;vendorItemId=86338760049&amp;traceid=V0-113-693c11efc2bbce39&amp;pt=0&amp;slot=8" rel="nofollow"><img src="img/7415163807.jpg" alt="신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="7415163807" aria-pressed="false" aria-label="신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">신지모루 오피디 25W GaN 듀얼포트 PPS 초고속 PD 충전기</h3>
-          <div class="price-row"><span class="price">8,980<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7415163807&amp;itemId=19222022188&amp;vendorItemId=86338760049&amp;traceid=V0-113-693c11efc2bbce39&amp;pt=0&amp;slot=8" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="digital" data-price="14200" data-i="18" data-name="에코파워탭순동고용량16a개별스위치멀티탭4구csg-40415+안전커버" data-pid="5732864713">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=5732864713&amp;itemId=23626836611&amp;vendorItemId=90652355481&amp;traceid=V0-113-47c37fb8f7ceb8af&amp;pt=0&amp;slot=9" rel="nofollow"><img src="img/5732864713.jpg" alt="에코파워탭 순동 고용량 16A 개별스위치 멀티탭 4구 CSG-40415 + 안전커버" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="5732864713" aria-pressed="false" aria-label="에코파워탭 순동 고용량 16A 개별스위치 멀티탭 4구 CSG-40415 + 안전커버 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">디지털/가전</p>
-          <h3 class="name">에코파워탭 순동 고용량 16A 개별스위치 멀티탭 4구 CSG-40415 + 안전커버</h3>
-          <div class="price-row"><span class="price">14,200<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=5732864713&amp;itemId=23626836611&amp;vendorItemId=90652355481&amp;traceid=V0-113-47c37fb8f7ceb8af&amp;pt=0&amp;slot=9" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="14190" data-i="19" data-name="매직캔매직롤280화이트로고인쇄리필" data-pid="8366355412">
+      <article class="card" data-cat="living" data-gold="0" data-price="14190" data-i="18" data-name="매직캔매직롤280화이트로고인쇄리필" data-pid="8366355412">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8366355412&amp;itemId=23368486877&amp;vendorItemId=90398752493&amp;traceid=V0-113-b216333ece2ff72f&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/8366355412.jpg" alt="매직캔 매직롤 280 화이트 로고 인쇄 리필" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="8366355412" aria-pressed="false" aria-label="매직캔 매직롤 280 화이트 로고 인쇄 리필 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">생활용품</p>
+          <p class="cat">생활</p>
           <h3 class="name">매직캔 매직롤 280 화이트 로고 인쇄 리필</h3>
           <div class="price-row"><span class="price">14,190<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8366355412&amp;itemId=23368486877&amp;vendorItemId=90398752493&amp;traceid=V0-113-b216333ece2ff72f&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="20760" data-i="20" data-name="매직2580280s매직캔호환리필봉투베이비파우더향" data-pid="9735711313">
+      <article class="card" data-cat="living" data-gold="0" data-price="16070" data-i="19" data-name="매직캔250그린로고리필기저귀쓰레기봉투" data-pid="9775319673">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9735711313&amp;itemId=29135913896&amp;vendorItemId=89119405007&amp;traceid=V0-113-5407e7389b288805&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/9735711313.jpg" alt="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="9735711313" aria-pressed="false" aria-label="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">생활용품</p>
-          <h3 class="name">매직2580 280S 매직캔 호환 리필봉투 베이비파우더향</h3>
-          <div class="price-row"><span class="price">20,760<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9735711313&amp;itemId=29135913896&amp;vendorItemId=89119405007&amp;traceid=V0-113-5407e7389b288805&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="16070" data-i="21" data-name="매직캔250그린로고리필기저귀쓰레기봉투" data-pid="9775319673">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9775319673&amp;itemId=25274318917&amp;vendorItemId=3000064341&amp;traceid=V0-113-9ac193cf6aa9f19c&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/9775319673.jpg" alt="매직캔 250 그린 로고리필 기저귀 쓰레기봉투" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9775319673&amp;itemId=25274318917&amp;vendorItemId=3000064341&amp;traceid=V0-113-9ac193cf6aa9f19c&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/9775319673.jpg" alt="매직캔 250 그린 로고리필 기저귀 쓰레기봉투" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="9775319673" aria-pressed="false" aria-label="매직캔 250 그린 로고리필 기저귀 쓰레기봉투 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">생활용품</p>
+          <p class="cat">생활</p>
           <h3 class="name">매직캔 250 그린 로고리필 기저귀 쓰레기봉투</h3>
           <div class="price-row"><span class="price">16,070<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9775319673&amp;itemId=25274318917&amp;vendorItemId=3000064341&amp;traceid=V0-113-9ac193cf6aa9f19c&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9775319673&amp;itemId=25274318917&amp;vendorItemId=3000064341&amp;traceid=V0-113-9ac193cf6aa9f19c&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="4400" data-i="22" data-name="네이쳐러브메레일회용아기턱받이" data-pid="9535412530">
+      <article class="card" data-cat="baby" data-gold="0" data-price="4400" data-i="20" data-name="네이쳐러브메레일회용아기턱받이" data-pid="9535412530">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9535412530&amp;itemId=28439694546&amp;vendorItemId=95390486098&amp;traceid=V0-113-b6e318658ae7e857&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/9535412530.jpg" alt="네이쳐러브메레 일회용 아기턱받이" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9535412530&amp;itemId=28439694546&amp;vendorItemId=95390486098&amp;traceid=V0-113-b6e318658ae7e857&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/9535412530.jpg" alt="네이쳐러브메레 일회용 아기턱받이" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="9535412530" aria-pressed="false" aria-label="네이쳐러브메레 일회용 아기턱받이 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">생활용품</p>
+          <p class="cat">유아동</p>
           <h3 class="name">네이쳐러브메레 일회용 아기턱받이</h3>
           <div class="price-row"><span class="price">4,400<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9535412530&amp;itemId=28439694546&amp;vendorItemId=95390486098&amp;traceid=V0-113-b6e318658ae7e857&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9535412530&amp;itemId=28439694546&amp;vendorItemId=95390486098&amp;traceid=V0-113-b6e318658ae7e857&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="5560" data-i="23" data-name="프로그향기나는기저귀봉투베이비파우더향100p" data-pid="8520281997">
+      <article class="card" data-cat="living" data-gold="0" data-price="5560" data-i="21" data-name="프로그향기나는기저귀봉투베이비파우더향100p" data-pid="8520281997">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8520281997&amp;itemId=154765889&amp;vendorItemId=3361346762&amp;traceid=V0-113-fd869e24ac667329&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/8520281997.jpg" alt="프로그 향기나는 기저귀봉투 베이비파우더향 100p" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8520281997&amp;itemId=154765889&amp;vendorItemId=3361346762&amp;traceid=V0-113-fd869e24ac667329&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/8520281997.jpg" alt="프로그 향기나는 기저귀봉투 베이비파우더향 100p" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="8520281997" aria-pressed="false" aria-label="프로그 향기나는 기저귀봉투 베이비파우더향 100p 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">생활용품</p>
+          <p class="cat">생활</p>
           <h3 class="name">프로그 향기나는 기저귀봉투 베이비파우더향 100p</h3>
           <div class="price-row"><span class="price">5,560<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8520281997&amp;itemId=154765889&amp;vendorItemId=3361346762&amp;traceid=V0-113-fd869e24ac667329&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8520281997&amp;itemId=154765889&amp;vendorItemId=3361346762&amp;traceid=V0-113-fd869e24ac667329&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="15900" data-i="24" data-name="이지캔매직공용리필280쓰레기봉투" data-pid="1352914251">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1352914251&amp;itemId=13330538925&amp;vendorItemId=70184244029&amp;traceid=V0-113-c3d7cd9dbf4c95d9&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/1352914251.jpg" alt="이지캔 매직 공용 리필 280 쓰레기봉투" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="1352914251" aria-pressed="false" aria-label="이지캔 매직 공용 리필 280 쓰레기봉투 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">생활용품</p>
-          <h3 class="name">이지캔 매직 공용 리필 280 쓰레기봉투</h3>
-          <div class="price-row"><span class="price">15,900<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1352914251&amp;itemId=13330538925&amp;vendorItemId=70184244029&amp;traceid=V0-113-c3d7cd9dbf4c95d9&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="6110" data-i="25" data-name="코멧깨끗한천연펄프2겹키친타월150매" data-pid="169280610">
+      <article class="card" data-cat="kitchen" data-gold="0" data-price="6110" data-i="22" data-name="코멧깨끗한천연펄프2겹키친타월150매" data-pid="169280610">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=169280610&amp;itemId=484461411&amp;vendorItemId=4220116848&amp;traceid=V0-113-4ae8b097aa58b84c&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/169280610.jpg" alt="코멧 깨끗한 천연펄프 2겹 키친타월 150매" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="169280610" aria-pressed="false" aria-label="코멧 깨끗한 천연펄프 2겹 키친타월 150매 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">주방/생활</p>
-          <h3 class="name">코멧 깨끗한 천연펄프 2겹 키친타월 150매</h3>
+          <p class="cat">주방</p>
+          <h3 class="name">코멧 깨끗한 천연펄프 2겹 키친타월 <span class="nowrap">150매</span></h3>
           <div class="price-row"><span class="price">6,110<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=169280610&amp;itemId=484461411&amp;vendorItemId=4220116848&amp;traceid=V0-113-4ae8b097aa58b84c&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="5280" data-i="26" data-name="코멧손이편한위생장갑" data-pid="8255612928">
+      <article class="card" data-cat="kitchen" data-gold="0" data-price="5280" data-i="23" data-name="코멧손이편한위생장갑" data-pid="8255612928">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8255612928&amp;itemId=23774321269&amp;vendorItemId=90798555812&amp;traceid=V0-113-eedf29f11fed63c4&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/8255612928.jpg" alt="코멧 손이 편한 위생장갑" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="8255612928" aria-pressed="false" aria-label="코멧 손이 편한 위생장갑 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">주방/생활</p>
+          <p class="cat">주방</p>
           <h3 class="name">코멧 손이 편한 위생장갑</h3>
           <div class="price-row"><span class="price">5,280<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8255612928&amp;itemId=23774321269&amp;vendorItemId=90798555812&amp;traceid=V0-113-eedf29f11fed63c4&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="7000" data-i="27" data-name="크리넥스안심3겹키친타올" data-pid="7134558328">
+      <article class="card" data-cat="kitchen" data-gold="0" data-price="7000" data-i="24" data-name="크리넥스안심3겹키친타올" data-pid="7134558328">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7134558328&amp;itemId=20247515510&amp;vendorItemId=3158599929&amp;traceid=V0-113-1640d8dc2891e05d&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/7134558328.jpg" alt="크리넥스 안심 3겹 키친타올" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="7134558328" aria-pressed="false" aria-label="크리넥스 안심 3겹 키친타올 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">주방/생활</p>
+          <p class="cat">주방</p>
           <h3 class="name">크리넥스 안심 3겹 키친타올</h3>
           <div class="price-row"><span class="price">7,000<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7134558328&amp;itemId=20247515510&amp;vendorItemId=3158599929&amp;traceid=V0-113-1640d8dc2891e05d&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="11230" data-i="28" data-name="모나리자스마트다용도키친타올250매" data-pid="7572829529">
+      <article class="card" data-cat="kitchen" data-gold="0" data-price="9690" data-i="25" data-name="스파클종이컵185ml" data-pid="9055230703">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7572829529&amp;itemId=29365666210&amp;vendorItemId=90271557299&amp;traceid=V0-113-7700177b7e1384f1&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/7572829529.jpg" alt="모나리자 스마트 다용도 키친타올 250매" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="7572829529" aria-pressed="false" aria-label="모나리자 스마트 다용도 키친타올 250매 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">주방/생활</p>
-          <h3 class="name">모나리자 스마트 다용도 키친타올 250매</h3>
-          <div class="price-row"><span class="price">11,230<span class="u">원</span></span></div>
-          <p class="ship">무료배송</p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7572829529&amp;itemId=29365666210&amp;vendorItemId=90271557299&amp;traceid=V0-113-7700177b7e1384f1&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="9690" data-i="29" data-name="스파클종이컵185ml" data-pid="9055230703">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9055230703&amp;itemId=26580293242&amp;vendorItemId=93553714655&amp;traceid=V0-113-67eb8b5a2831964c&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/9055230703.jpg" alt="스파클 종이컵 185ml" loading="lazy"><span class="bdg gray">무료배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9055230703&amp;itemId=26580293242&amp;vendorItemId=93553714655&amp;traceid=V0-113-67eb8b5a2831964c&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/9055230703.jpg" alt="스파클 종이컵 185ml" loading="lazy"><span class="bdg gray">무료배송</span></a>
           <button class="save" type="button" data-pid="9055230703" aria-pressed="false" aria-label="스파클 종이컵 185ml 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">주방/생활</p>
-          <h3 class="name">스파클 종이컵 185ml</h3>
+          <p class="cat">주방</p>
+          <h3 class="name">스파클 종이컵 <span class="nowrap">185ml</span></h3>
           <div class="price-row"><span class="price">9,690<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9055230703&amp;itemId=26580293242&amp;vendorItemId=93553714655&amp;traceid=V0-113-67eb8b5a2831964c&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9055230703&amp;itemId=26580293242&amp;vendorItemId=93553714655&amp;traceid=V0-113-67eb8b5a2831964c&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="1080" data-i="30" data-name="[로켓프레시]친환경국내산팽이버섯" data-pid="4665612599">
+      <article class="card" data-cat="food" data-gold="0" data-price="1080" data-i="26" data-name="[로켓프레시]친환경국내산팽이버섯" data-pid="4665612599">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=4665612599&amp;itemId=19852973940&amp;vendorItemId=86954124423&amp;traceid=V0-113-55fbad7e6c60f813&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/4665612599.jpg" alt="[로켓프레시] 친환경 국내산 팽이버섯" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="4665612599" aria-pressed="false" aria-label="[로켓프레시] 친환경 국내산 팽이버섯 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">식품</p>
+          <p class="cat">신선식품</p>
           <h3 class="name">[로켓프레시] 친환경 국내산 팽이버섯</h3>
           <div class="price-row"><span class="price">1,080<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=4665612599&amp;itemId=19852973940&amp;vendorItemId=86954124423&amp;traceid=V0-113-55fbad7e6c60f813&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="1980" data-i="31" data-name="국내산알배기" data-pid="2233944989">
+      <article class="card" data-cat="food" data-gold="0" data-price="1980" data-i="27" data-name="국내산알배기" data-pid="2233944989">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=2233944989&amp;itemId=3812413037&amp;vendorItemId=71797311591&amp;traceid=V0-113-c08de07eceb715c2&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/2233944989.jpg" alt="국내산 알배기" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="2233944989" aria-pressed="false" aria-label="국내산 알배기 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
@@ -866,33 +824,33 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=2233944989&amp;itemId=3812413037&amp;vendorItemId=71797311591&amp;traceid=V0-113-c08de07eceb715c2&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="3600" data-i="32" data-name="국내산양파" data-pid="1074470755">
+      <article class="card" data-cat="food" data-gold="0" data-price="3600" data-i="28" data-name="국내산양파" data-pid="1074470755">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1074470755&amp;itemId=2573048645&amp;vendorItemId=70565380605&amp;traceid=V0-113-faa1a5ef3bec40bf&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/1074470755.jpg" alt="국내산 양파" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="1074470755" aria-pressed="false" aria-label="국내산 양파 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">식품</p>
+          <p class="cat">신선식품</p>
           <h3 class="name">국내산 양파</h3>
           <div class="price-row"><span class="price">3,600<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1074470755&amp;itemId=2573048645&amp;vendorItemId=70565380605&amp;traceid=V0-113-faa1a5ef3bec40bf&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="6450" data-i="33" data-name="제주삼다수그린무라벨" data-pid="9725928327">
+      <article class="card" data-cat="snack" data-gold="0" data-price="6450" data-i="29" data-name="제주삼다수그린무라벨" data-pid="9725928327">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9725928327&amp;itemId=29105043162&amp;vendorItemId=86430112499&amp;traceid=V0-113-586f4f926c107687&amp;pt=0&amp;slot=4" rel="nofollow"><img src="img/9725928327.jpg" alt="제주삼다수 그린 무라벨" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="9725928327" aria-pressed="false" aria-label="제주삼다수 그린 무라벨 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
-          <p class="cat">식품</p>
+          <p class="cat">간식·음료</p>
           <h3 class="name">제주삼다수 그린 무라벨</h3>
           <div class="price-row"><span class="price">6,450<span class="u">원</span></span></div>
           <p class="ship"></p>
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9725928327&amp;itemId=29105043162&amp;vendorItemId=86430112499&amp;traceid=V0-113-586f4f926c107687&amp;pt=0&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="1130" data-i="34" data-name="[로켓프레시]국내산깐마늘" data-pid="7548941405">
+      <article class="card" data-cat="food" data-gold="0" data-price="1130" data-i="30" data-name="[로켓프레시]국내산깐마늘" data-pid="7548941405">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7548941405&amp;itemId=19861765205&amp;vendorItemId=86962702565&amp;traceid=V0-113-dc2bef9c7b7d5f43&amp;pt=0&amp;slot=5" rel="nofollow"><img src="img/7548941405.jpg" alt="[로켓프레시] 국내산 깐마늘" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="7548941405" aria-pressed="false" aria-label="[로켓프레시] 국내산 깐마늘 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
@@ -905,33 +863,7 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7548941405&amp;itemId=19861765205&amp;vendorItemId=86962702565&amp;traceid=V0-113-dc2bef9c7b7d5f43&amp;pt=0&amp;slot=5" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="food" data-price="4980" data-i="35" data-name="국내산백오이" data-pid="2233944921">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=2233944921&amp;itemId=12311272628&amp;vendorItemId=79581434699&amp;traceid=V0-113-c6e3f57a4f6a376e&amp;pt=0&amp;slot=6" rel="nofollow"><img src="img/2233944921.jpg" alt="국내산 백오이" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="2233944921" aria-pressed="false" aria-label="국내산 백오이 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">신선식품</p>
-          <h3 class="name">국내산 백오이</h3>
-          <div class="price-row"><span class="price">4,980<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=2233944921&amp;itemId=12311272628&amp;vendorItemId=79581434699&amp;traceid=V0-113-c6e3f57a4f6a376e&amp;pt=0&amp;slot=6" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="food" data-price="1090" data-i="36" data-name="곰곰아삭한콩나물" data-pid="1275124832">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1275124832&amp;itemId=2281054168&amp;vendorItemId=70278175584&amp;traceid=V0-113-ce2ea187b7556c63&amp;pt=0&amp;slot=7" rel="nofollow"><img src="img/1275124832.jpg" alt="곰곰 아삭한 콩나물" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="1275124832" aria-pressed="false" aria-label="곰곰 아삭한 콩나물 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">신선식품</p>
-          <h3 class="name">곰곰 아삭한 콩나물</h3>
-          <div class="price-row"><span class="price">1,090<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1275124832&amp;itemId=2281054168&amp;vendorItemId=70278175584&amp;traceid=V0-113-ce2ea187b7556c63&amp;pt=0&amp;slot=7" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="12690" data-i="37" data-name="펫리서치짜먹는고양이간식츄" data-pid="8082859174">
+      <article class="card" data-cat="pet" data-gold="0" data-price="12690" data-i="31" data-name="펫리서치짜먹는고양이간식츄" data-pid="8082859174">
         <div class="media">
           <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8082859174&amp;itemId=24062049012&amp;vendorItemId=96397516752&amp;traceid=V0-113-7e4c0da29b134c65&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/8082859174.jpg" alt="펫리서치 짜먹는 고양이 간식 츄" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="8082859174" aria-pressed="false" aria-label="펫리서치 짜먹는 고양이 간식 츄 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
@@ -944,22 +876,9 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8082859174&amp;itemId=24062049012&amp;vendorItemId=96397516752&amp;traceid=V0-113-7e4c0da29b134c65&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="living" data-price="10640" data-i="38" data-name="탐사고흡수든든패드레몬향" data-pid="7300635644">
+      <article class="card" data-cat="pet" data-gold="0" data-price="17700" data-i="32" data-name="블루펫응고형벤토나이트고양이모래" data-pid="8461160534">
         <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7300635644&amp;itemId=18681318710&amp;vendorItemId=85815476305&amp;traceid=V0-113-583cf4097ac5a5ff&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/7300635644.jpg" alt="탐사 고흡수 든든패드 레몬향" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
-          <button class="save" type="button" data-pid="7300635644" aria-pressed="false" aria-label="탐사 고흡수 든든패드 레몬향 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-        </div>
-        <div class="body">
-          <p class="cat">반려동물</p>
-          <h3 class="name">탐사 고흡수 든든패드 레몬향</h3>
-          <div class="price-row"><span class="price">10,640<span class="u">원</span></span></div>
-          <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7300635644&amp;itemId=18681318710&amp;vendorItemId=85815476305&amp;traceid=V0-113-583cf4097ac5a5ff&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
-        </div>
-      </article>
-      <article class="card" data-cat="living" data-price="17700" data-i="39" data-name="블루펫응고형벤토나이트고양이모래" data-pid="8461160534">
-        <div class="media">
-          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8461160534&amp;itemId=24476940653&amp;vendorItemId=91490429218&amp;traceid=V0-113-ce5ad99a86493d4d&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/8461160534.jpg" alt="블루펫 응고형 벤토나이트 고양이 모래" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8461160534&amp;itemId=24476940653&amp;vendorItemId=91490429218&amp;traceid=V0-113-ce5ad99a86493d4d&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/8461160534.jpg" alt="블루펫 응고형 벤토나이트 고양이 모래" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
           <button class="save" type="button" data-pid="8461160534" aria-pressed="false" aria-label="블루펫 응고형 벤토나이트 고양이 모래 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
         </div>
         <div class="body">
@@ -967,7 +886,98 @@
           <h3 class="name">블루펫 응고형 벤토나이트 고양이 모래</h3>
           <div class="price-row"><span class="price">17,700<span class="u">원</span></span></div>
           <p class="ship"></p>
-          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8461160534&amp;itemId=24476940653&amp;vendorItemId=91490429218&amp;traceid=V0-113-ce5ad99a86493d4d&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8461160534&amp;itemId=24476940653&amp;vendorItemId=91490429218&amp;traceid=V0-113-ce5ad99a86493d4d&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="beauty" data-gold="0" data-price="12360" data-i="33" data-name="세타필모이스춰라이징로션" data-pid="7164345502">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7164345502&amp;itemId=17686805619&amp;vendorItemId=80519514876&amp;traceid=V0-113-051d9c49d2040dfe&amp;pt=0&amp;slot=1" rel="nofollow"><img src="img/7164345502.jpg" alt="세타필 모이스춰라이징 로션" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="7164345502" aria-pressed="false" aria-label="세타필 모이스춰라이징 로션 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">뷰티</p>
+          <h3 class="name">세타필 모이스춰라이징 로션</h3>
+          <div class="price-row"><span class="price">12,360<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7164345502&amp;itemId=17686805619&amp;vendorItemId=80519514876&amp;traceid=V0-113-051d9c49d2040dfe&amp;pt=0&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="beauty" data-gold="0" data-price="10460" data-i="34" data-name="센카퍼펙트휩페이셜워시fa클렌징폼" data-pid="9304097034">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9304097034&amp;itemId=29101711366&amp;vendorItemId=95084835947&amp;traceid=V0-113-7988ca7b97c17c99&amp;pt=0&amp;slot=2" rel="nofollow"><img src="img/9304097034.jpg" alt="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="9304097034" aria-pressed="false" aria-label="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">뷰티</p>
+          <h3 class="name">센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼</h3>
+          <div class="price-row"><span class="price">10,460<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9304097034&amp;itemId=29101711366&amp;vendorItemId=95084835947&amp;traceid=V0-113-7988ca7b97c17c99&amp;pt=0&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="beauty" data-gold="0" data-price="4520" data-i="35" data-name="바세린립테라피스틱" data-pid="1946659295">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1946659295&amp;itemId=27764005899&amp;vendorItemId=94724614515&amp;traceid=V0-113-34c257b8cc02cbff&amp;pt=0&amp;slot=3" rel="nofollow"><img src="img/1946659295.jpg" alt="바세린 립테라피 스틱" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="1946659295" aria-pressed="false" aria-label="바세린 립테라피 스틱 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">뷰티</p>
+          <h3 class="name">바세린 립테라피 스틱</h3>
+          <div class="price-row"><span class="price">4,520<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=1946659295&amp;itemId=27764005899&amp;vendorItemId=94724614515&amp;traceid=V0-113-34c257b8cc02cbff&amp;pt=0&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="meal" data-gold="0" data-price="25300" data-i="36" data-name="고기가좋다밀푀유나베밀키트3~4인분캠핑집들이간편조리식품,1개,1kg" data-pid="8513823098">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8513823098&amp;itemId=24646015009&amp;vendorItemId=82757375722&amp;traceid=V0-153-f6bfb151be72e66b&amp;clickBeacon=195f77f0-0099-11f2-90b5-b25d91bfb38f%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" rel="nofollow"><img src="img/8513823098.jpg" alt="고기가좋다 밀푀유나베 밀키트 3~4인분 캠핑 집들이 간편조리식품, 1개, 1kg" loading="lazy"><span class="bdg gray">무료배송</span></a>
+          <button class="save" type="button" data-pid="8513823098" aria-pressed="false" aria-label="고기가좋다 밀푀유나베 밀키트 3~4인분 캠핑 집들이 간편조리식품, 1개, 1kg 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">밀키트·간편식</p>
+          <h3 class="name">고기가좋다 밀푀유나베 밀키트 3~4인분 캠핑 집들이 간편조리식품, <span class="nowrap">1개</span>, <span class="nowrap">1kg</span></h3>
+          <div class="price-row"><span class="price">25,300<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8513823098&amp;itemId=24646015009&amp;vendorItemId=82757375722&amp;traceid=V0-153-f6bfb151be72e66b&amp;clickBeacon=195f77f0-0099-11f2-90b5-b25d91bfb38f%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="meal" data-gold="0" data-price="9150" data-i="37" data-name="[로켓프레시]에브리쿡마늘닭똥집볶음(냉동),300g,1개" data-pid="8005882256">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8005882256&amp;itemId=22315559642&amp;vendorItemId=89360953823&amp;traceid=V0-153-a779d6cfca3c86a3&amp;clickBeacon=195f77f0-0099-11f2-81d3-b5e675682583%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=2" rel="nofollow"><img src="img/8005882256.jpg" alt="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개" loading="lazy"><span class="bdg rocket">로켓배송</span></a>
+          <button class="save" type="button" data-pid="8005882256" aria-pressed="false" aria-label="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">밀키트·간편식</p>
+          <h3 class="name">[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 <span class="nowrap">(냉동)</span>, <span class="nowrap">300g</span>, <span class="nowrap">1개</span></h3>
+          <div class="price-row"><span class="price">9,150<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8005882256&amp;itemId=22315559642&amp;vendorItemId=89360953823&amp;traceid=V0-153-a779d6cfca3c86a3&amp;clickBeacon=195f77f0-0099-11f2-81d3-b5e675682583%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=2" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="meal" data-gold="0" data-price="20600" data-i="38" data-name="부산소문난얼큰조방낙지낙곱새볶음700g1~2인분/2~4인분/,700g,1개" data-pid="7201000764">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7201000764&amp;itemId=18202277711&amp;vendorItemId=85350642369&amp;traceid=V0-153-9b669dbace9b4dcc&amp;clickBeacon=195f77f0-0099-11f2-a8b0-92780aa0660a%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=3" rel="nofollow"><img src="img/7201000764.jpg" alt="부산 소문난 얼큰 조방낙지 낙곱새 볶음 700g 1~2인분 / 2~4인분 /, 700g, 1개" loading="lazy"><span class="bdg gray">무료배송</span></a>
+          <button class="save" type="button" data-pid="7201000764" aria-pressed="false" aria-label="부산 소문난 얼큰 조방낙지 낙곱새 볶음 700g 1~2인분 / 2~4인분 /, 700g, 1개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">밀키트·간편식</p>
+          <h3 class="name">부산 소문난 얼큰 조방낙지 낙곱새 볶음 <span class="nowrap">700g</span> 1~2인분 / 2~4인분 /, <span class="nowrap">700g</span>, <span class="nowrap">1개</span></h3>
+          <div class="price-row"><span class="price">20,600<span class="u">원</span></span></div>
+          <p class="ship"></p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7201000764&amp;itemId=18202277711&amp;vendorItemId=85350642369&amp;traceid=V0-153-9b669dbace9b4dcc&amp;clickBeacon=195f77f0-0099-11f2-a8b0-92780aa0660a%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=3" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
+        </div>
+      </article>
+      <article class="card" data-cat="meal" data-gold="0" data-price="74750" data-i="39" data-name="온식구사골우거지국,500g,5개" data-pid="7235493548">
+        <div class="media">
+          <a class="thumb" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7235493548&amp;itemId=24885877456&amp;vendorItemId=91519555042&amp;traceid=V0-153-4dc3eb4c00aaa4ce&amp;clickBeacon=195f77f0-0099-11f2-a2e9-e8f369afc7cf%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" rel="nofollow"><img src="img/7235493548.jpg" alt="온식구 사골우거지국, 500g, 5개" loading="lazy"></a>
+          <button class="save" type="button" data-pid="7235493548" aria-pressed="false" aria-label="온식구 사골우거지국, 500g, 5개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
+        </div>
+        <div class="body">
+          <p class="cat">밀키트·간편식</p>
+          <h3 class="name">온식구 사골우거지국, <span class="nowrap">500g</span>, <span class="nowrap">5개</span></h3>
+          <div class="price-row"><span class="price">74,750<span class="u">원</span></span></div>
+          <p class="ship">판매처 배송</p>
+          <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7235493548&amp;itemId=24885877456&amp;vendorItemId=91519555042&amp;traceid=V0-153-4dc3eb4c00aaa4ce&amp;clickBeacon=195f77f0-0099-11f2-a2e9-e8f369afc7cf%7E3&amp;requestid=20261226042635731203952084&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" rel="nofollow">쿠팡에서 최저가 보기<span class="ar">↗</span></a>
         </div>
       </article>
     <!-- CARDS:END -->
@@ -975,7 +985,7 @@
 
     <div class="empty" id="emptyBox" hidden role="status">
       <h2 id="emptyTitle">조건에 맞는 상품이 없어요</h2>
-      <p id="emptyText">검색어를 짧게 바꾸거나, 카테고리·가격대 필터를 풀면<br>오늘 담은 상품을 다시 볼 수 있어요.</p>
+      <p id="emptyText">검색어를 짧게 바꾸거나, 카테고리·가격대 필터를 풀면<br>오늘 담은 상품을 다시 볼 수 있어요</p>
       <button type="button" id="emptyReset">필터 초기화</button>
     </div>
 
@@ -992,34 +1002,34 @@
           <span class="pprice">1,080<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9725928327&amp;itemId=29105043162&amp;vendorItemId=86430112499&amp;traceid=V0-113-586f4f926c107687&amp;pt=0&amp;slot=4" rel="nofollow">
+          <span class="pimg"><img src="img/9725928327.jpg" alt="제주삼다수 그린 무라벨" loading="lazy"><span class="rank">2</span></span>
+          <span class="pname">제주삼다수 그린 무라벨</span>
+          <span class="pprice">6,450<span class="u">원</span></span>
+          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7164345502&amp;itemId=17686805619&amp;vendorItemId=80519514876&amp;traceid=V0-113-051d9c49d2040dfe&amp;pt=0&amp;slot=1" rel="nofollow">
+          <span class="pimg"><img src="img/7164345502.jpg" alt="세타필 모이스춰라이징 로션" loading="lazy"><span class="rank">3</span></span>
+          <span class="pname">세타필 모이스춰라이징 로션</span>
+          <span class="pprice">12,360<span class="u">원</span></span>
+          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=169280610&amp;itemId=484461411&amp;vendorItemId=4220116848&amp;traceid=V0-113-4ae8b097aa58b84c&amp;pt=0&amp;slot=1" rel="nofollow">
+          <span class="pimg"><img src="img/169280610.jpg" alt="코멧 깨끗한 천연펄프 2겹 키친타월 150매" loading="lazy"><span class="rank">4</span></span>
+          <span class="pname">코멧 깨끗한 천연펄프 2겹 키친타월 <span class="nowrap">150매</span></span>
+          <span class="pprice">6,110<span class="u">원</span></span>
+          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
+        </a>
         <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8366355412&amp;itemId=23368486877&amp;vendorItemId=90398752493&amp;traceid=V0-113-b216333ece2ff72f&amp;pt=0&amp;slot=1" rel="nofollow">
-          <span class="pimg"><img src="img/8366355412.jpg" alt="매직캔 매직롤 280 화이트 로고 인쇄 리필" loading="lazy"><span class="rank">2</span></span>
+          <span class="pimg"><img src="img/8366355412.jpg" alt="매직캔 매직롤 280 화이트 로고 인쇄 리필" loading="lazy"><span class="rank">5</span></span>
           <span class="pname">매직캔 매직롤 280 화이트 로고 인쇄 리필</span>
           <span class="pprice">14,190<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6011227725&amp;itemId=19848126302&amp;vendorItemId=70778258892&amp;traceid=V0-113-38d0e1f44bf0cf88&amp;pt=0&amp;slot=1" rel="nofollow">
-          <span class="pimg"><img src="img/6011227725.jpg" alt="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스" loading="lazy"><span class="rank">3</span></span>
-          <span class="pname">로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스</span>
-          <span class="pprice">23,100<span class="u">원</span></span>
-          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=2233944989&amp;itemId=3812413037&amp;vendorItemId=71797311591&amp;traceid=V0-113-c08de07eceb715c2&amp;pt=0&amp;slot=2" rel="nofollow">
-          <span class="pimg"><img src="img/2233944989.jpg" alt="국내산 알배기" loading="lazy"><span class="rank">4</span></span>
-          <span class="pname">국내산 알배기</span>
-          <span class="pprice">1,980<span class="u">원</span></span>
-          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9735711313&amp;itemId=29135913896&amp;vendorItemId=89119405007&amp;traceid=V0-113-5407e7389b288805&amp;pt=0&amp;slot=2" rel="nofollow">
-          <span class="pimg"><img src="img/9735711313.jpg" alt="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향" loading="lazy"><span class="rank">5</span></span>
-          <span class="pname">매직2580 280S 매직캔 호환 리필봉투 베이비파우더향</span>
-          <span class="pprice">20,760<span class="u">원</span></span>
-          <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
-        </a>
-        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=2" rel="nofollow">
-          <span class="pimg"><img src="img/9682171979.jpg" alt="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p" loading="lazy"><span class="rank">6</span></span>
-          <span class="pname">브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p</span>
-          <span class="pprice">21,200<span class="u">원</span></span>
+        <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9150828084&amp;itemId=23742803694&amp;vendorItemId=70964612078&amp;traceid=V0-113-f97adfce32a80899&amp;pt=0&amp;slot=1" rel="nofollow">
+          <span class="pimg"><img src="img/9150828084.jpg" alt="HanilMedical 탄소열선 고급 전기요 HL-D205(25)" loading="lazy"><span class="rank">6</span></span>
+          <span class="pname">HanilMedical 탄소열선 고급 전기요 HL-D205<span class="nowrap">(25)</span></span>
+          <span class="pprice">27,900<span class="u">원</span></span>
           <span class="pgo">최저가 보기 <span aria-hidden="true">↗</span></span>
         </a>
     <!-- TREND:END -->
@@ -1028,9 +1038,9 @@
   </section>
 
   <footer>
-    <p><b>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</b></p>
-    <p>상품 정보와 가격은 수집 시점 기준이며, 쿠팡에서 쿠폰·배송비에 따라 실제 결제 금액은 달라질 수 있습니다.</p>
-    <p>재고와 판매가는 판매처 사정에 따라 예고 없이 바뀔 수 있어요.</p>
+    <p><b>쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다</b></p>
+    <p>상품 정보와 가격은 수집 시점 기준이며, 쿠팡에서 쿠폰·배송비에 따라 실제 결제 금액은 달라질 수 있습니다</p>
+    <p>재고와 판매가는 판매처 사정에 따라 예고 없이 바뀔 수 있어요</p>
   </footer>
 </main>
 
@@ -1041,7 +1051,7 @@
 <script>
 /* DATA:BEGIN */
 var DATA = {
-  "collectedAt": "2026-12-26T00:55:44+09:00"
+  "collectedAt": "2026-12-26T04:26:35+09:00"
 };
 /* DATA:END */
 
@@ -1055,15 +1065,23 @@ var DATA = {
   var CATS = [
     {id:"all", label:"전체"},
     {id:"goldbox", label:"골드박스"},
-    {id:"digital", label:"가전·디지털"},
+    {id:"food", label:"신선식품"},
+    {id:"snack", label:"간식·음료"},
+    {id:"meal", label:"밀키트·간편식"},
+    {id:"beauty", label:"뷰티"},
+    {id:"kitchen", label:"주방"},
     {id:"living", label:"생활"},
-    {id:"food", label:"식품"}
+    {id:"baby", label:"유아동"},
+    {id:"digital", label:"디지털·가전"},
+    {id:"pet", label:"반려동물"},
+    {id:"fashion", label:"패션·잡화"},
+    {id:"leisure", label:"여가·티켓"}
   ];
   var PRICES = [
     {id:"all",  label:"전체 가격", min:0,     max:Infinity},
-    {id:"low",  label:"~1만원대",  min:0,     max:20000},
-    {id:"mid",  label:"2~5만원",   min:20000, max:50000},
-    {id:"high", label:"5만원~",    min:50000, max:Infinity}
+    {id:"low",  label:"2만원 이하", min:0,     max:20001},
+    {id:"mid",  label:"2~5만원",  min:20001, max:50001},
+    {id:"high", label:"5만원~",   min:50001, max:Infinity}
   ];
 
   function byId(list, id){
@@ -1092,6 +1110,7 @@ var DATA = {
   for(var ci=0;ci<cards.length;ci++){
     var c = cards[ci];
     c._cat = c.getAttribute("data-cat") || "living";
+    c._gold = c.getAttribute("data-gold") === "1";
     c._price = Number(c.getAttribute("data-price")) || 0;
     var idx = Number(c.getAttribute("data-i"));
     c._i = isNaN(idx) ? ci : idx;
@@ -1150,7 +1169,10 @@ var DATA = {
   function countAll(id){
     if(id === "all") return cards.length;
     var n = 0;
-    for(var i=0;i<cards.length;i++){ if(cards[i]._cat === id) n++; }
+    for(var i=0;i<cards.length;i++){
+      if(id === "goldbox"){ if(cards[i]._gold) n++; }
+      else if(cards[i]._cat === id) n++;
+    }
     return n;
   }
   function sorted(list){
@@ -1178,7 +1200,7 @@ var DATA = {
   function renderStats(){
     var gold = 0, low = null, budget = 0;
     for(var i=0;i<cards.length;i++){
-      if(cards[i]._cat === "goldbox") gold++;
+      if(cards[i]._gold) gold++;
       if(cards[i]._price > 0){
         if(low === null || cards[i]._price < low) low = cards[i]._price;
         if(cards[i]._price <= 20000) budget++;
@@ -1198,7 +1220,11 @@ var DATA = {
     if(!box || !box.querySelectorAll) return;
     var tabs = box.querySelectorAll(".tab");
     var counts = { all: base.length };
-    for(var i=0;i<base.length;i++){ counts[base[i]._cat] = (counts[base[i]._cat] || 0) + 1; }
+    for(var i=0;i<base.length;i++){
+      var b = base[i];
+      if(b._gold) counts.goldbox = (counts.goldbox || 0) + 1;
+      counts[b._cat] = (counts[b._cat] || 0) + 1;
+    }
     for(var j=0;j<tabs.length;j++){
       var t = tabs[j], id = t.getAttribute("data-cat");
       t.hidden = (id !== "all" && countAll(id) === 0);
@@ -1244,7 +1270,8 @@ var DATA = {
     var base = baseList(), list = [], i, c;
     for(i=0;i<base.length;i++){
       c = base[i];
-      if(state.cat !== "all" && c._cat !== state.cat) continue;
+      if(state.cat === "goldbox"){ if(!c._gold) continue; }
+      else if(state.cat !== "all" && c._cat !== state.cat) continue;
       if(state.savedOnly && !c._saved) continue;
       list.push(c);
     }
@@ -1279,7 +1306,7 @@ var DATA = {
       empty.hidden = false;
       if(grid) grid.hidden = true;
       setText($("emptyTitle"), "오늘 상품을 준비하고 있어요");
-      setText($("emptyText"), "매일 오전 9시 30분에 골드박스와 인기 상품을 새로 담습니다. 잠시 뒤 다시 열어 봐 주세요.");
+      setText($("emptyText"), "매일 오전 7시 40분에 골드박스와 인기 상품을 새로 담아요 · 잠시 뒤 다시 열어 봐 주세요");
       var r1 = $("reset"); if(r1) r1.hidden = true;
       var b1 = $("emptyReset"); if(b1) b1.hidden = true;
       return;
@@ -1290,11 +1317,11 @@ var DATA = {
       var onlySavedEmpty = state.savedOnly && !state.q && state.cat === "all" && state.price === "all" && savedCount() === 0;
       if(onlySavedEmpty){
         setText($("emptyTitle"), "아직 담은 상품이 없어요");
-        setText($("emptyText"), "마음에 드는 상품의 책갈피를 누르면 여기에 모여요.");
+        setText($("emptyText"), "마음에 드는 상품의 책갈피를 누르면 여기에 모여요");
         setText($("emptyReset"), "전체 상품 보기");
       } else {
         setText($("emptyTitle"), "조건에 맞는 상품이 없어요");
-        setText($("emptyText"), "검색어를 짧게 바꾸거나, 카테고리·가격대 필터를 풀면 오늘 담은 상품을 다시 볼 수 있어요.");
+        setText($("emptyText"), "검색어를 짧게 바꾸거나, 카테고리·가격대 필터를 풀면 오늘 담은 상품을 다시 볼 수 있어요");
         setText($("emptyReset"), "필터 초기화");
       }
       var b2 = $("emptyReset"); if(b2) b2.hidden = false;
@@ -1392,12 +1419,71 @@ var DATA = {
     upd();
   }
 
+  /* ── 줄바꿈 보호 (2026-12-26 전 앱 공통 규칙) ──────────────────────
+     짧은 괄호 어구 (냉동) · (25)와 숫자+단위 40개 · 16,310원 · 7시는
+     줄바꿈으로 쪼개지 않게 한 덩어리(span.nowrap.nw)로 묶는다.
+     정적 HTML · JS가 새로 그리는 글자 모두에 적용되도록 MutationObserver로 감시한다. */
+  var NW_RE = /\([^()\n]{1,30}\)|\d[\d,]*(?:\.\d+)?(?:\s?(?:만|천|억|조))?\s?(?:개월|시간|가지|박스|세트|원|명|개|호|편|회|건|일|년|월|주|분|초|%|％|배|위|세(?!대)|층|평|박|캔|매|팩|번|cm|mm|kg|ml|g|L|℃|시)/g;
+  function protectBreaks(root){
+    if(!root || !document.createTreeWalker) return;
+    var skipTag = /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|INPUT|SELECT|OPTION|TITLE)$/;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(node){
+        var p = node.parentNode;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        if(p.nodeType === 1){
+          if(skipTag.test(p.tagName)) return NodeFilter.FILTER_REJECT;
+          if(p.closest && (p.closest("svg") || p.closest(".nowrap") || p.closest(".nw"))) return NodeFilter.FILTER_REJECT;
+          /* 원래 nowrap인 글자(칩·가격·배지)는 쪼개질 수 없고, flex 칩 안에서 나누면 간격이 벌어진다 */
+          if(getComputedStyle(p).whiteSpace === "nowrap") return NodeFilter.FILTER_REJECT;
+        }
+        if(!node.nodeValue || !/[()\d]/.test(node.nodeValue)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while((n = walker.nextNode())) nodes.push(n);
+    for(var i=0;i<nodes.length;i++){
+      var node = nodes[i], txt = node.nodeValue, last = 0, m, frag = null, doc = node.ownerDocument;
+      NW_RE.lastIndex = 0;
+      while((m = NW_RE.exec(txt))){
+        if(!m[0] || m[0].length === 0){ NW_RE.lastIndex++; continue; }
+        if(!frag) frag = doc.createDocumentFragment();
+        if(m.index > last) frag.appendChild(doc.createTextNode(txt.slice(last, m.index)));
+        var sp = doc.createElement("span");
+        sp.className = "nowrap nw";
+        sp.textContent = m[0];
+        frag.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      if(frag){
+        if(last < txt.length) frag.appendChild(doc.createTextNode(txt.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    }
+  }
+  var nwBusy = false;
+  if(window.MutationObserver && document.body){
+    var nwObs = new MutationObserver(function(muts){
+      if(nwBusy) return;
+      var need = false;
+      for(var i=0;i<muts.length;i++){
+        if(muts[i].type === "childList" && muts[i].addedNodes && muts[i].addedNodes.length){ need = true; break; }
+      }
+      if(!need) return;
+      nwBusy = true;
+      try{ protectBreaks(document.body); } finally { nwBusy = false; }
+    });
+    nwObs.observe(document.body, {childList:true, subtree:true});
+  }
+
   restore();
   setText($("updated"), updatedText());
   renderStats();
   bind();
   bindTop();
   apply();
+  protectBreaks(document.body);
 })();
 
 </script>
