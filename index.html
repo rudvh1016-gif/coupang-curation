@@ -10,7 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D1D1F'/%3E%3Cpath d='M10 12.5h12l1.6 11H8.4l1.6-11Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12.8 12.5v-1.4a3.2 3.2 0 0 1 6.4 0v1.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 /* THEME:BEGIN */
-/* ── 순백 + 애플 톤 (2026-12-17 · 12-21 3차 · 12-26 4차 · 12-26 v3) ───────────
+/* ── 순백 + 애플 톤 (2026-12-17 · 12-21 3차 · 12-26 4차 · 12-26 v3 · v3.2 고객용 정화) ───────────
      바탕 #FFFFFF · 헤어라인 0.5px rgba(60,60,67,.14) · 글자 #1D1D1F / #4A4A4F / #636366
      포인트 애플 블루 #0071E3 · 회색 면은 검색창·정렬 선택창 두 곳만
      점(.dot) 없음 · 넉넉한 여백 · 16~20px 라운드 · 터치 타깃 44px · 누르면 scale(.97) */
@@ -106,17 +106,9 @@
   .brief .k{font-size:11px;font-weight:500;color:var(--faint);letter-spacing:-0.01em;
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* 고지문구 복사 줄 — 고지 1곳 + 미니 복사 칩 */
-  .paid-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 0;flex-wrap:wrap}
-  .paid{margin:0;font-size:10.5px;line-height:1.6;color:var(--faint);max-width:44em;flex:1 1 180px;min-width:0}
-  .paids{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-  .lchip{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:44px;padding:0 12px;
-    border:0.5px solid var(--hairline);border-radius:999px;background:var(--paper);color:var(--ink);
-    font-size:12.5px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;
-    transition:transform .12s ease-out,background .16s ease,border-color .16s ease}
-  .lchip svg{width:15px;height:15px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
-  .lchip.primary{color:var(--accent);border-color:var(--accent)}
-  .lchip:active{transform:scale(.97)}
+  /* 대가성 고지 한 줄 — 작고 깔끔한 법적 고지 텍스트만 (v3.2) */
+  .paid-row{margin:14px 0 0}
+  .paid{margin:0;font-size:10.5px;line-height:1.6;color:var(--faint);max-width:44em}
 
   /* 검색바 — 스크롤해도 위에 붙는다 */
   .searchbar{position:sticky;top:0;z-index:20;margin:16px calc(-1 * var(--gutter)) 0;padding:10px var(--gutter) 10px;
@@ -263,7 +255,7 @@
   .bdg.rocket{background:rgba(255,255,255,.92);color:#1D1D1F;border:0.5px solid rgba(0,0,0,.05)}
   .bdg.gray{background:rgba(255,255,255,.92);color:#4A4A4F;border:0.5px solid rgba(0,0,0,.05)}
 
-  /* 담기(책갈피) · 복사 도구 — 44px 터치 타깃 */
+  /* 담기(책갈피) · 상세 보기 — 44px 터치 타깃 */
   .save,.tool{position:absolute;width:44px;height:44px;padding:0;border:0;border-radius:50%;
     display:grid;place-items:center;background:rgba(255,255,255,.86);color:#1D1D1F;cursor:pointer;z-index:3;
     box-shadow:0 1px 6px rgba(0,0,0,.10);
@@ -353,7 +345,7 @@
     opacity:0;pointer-events:none;z-index:90;transition:opacity .18s ease,transform .18s ease}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
-  /* 바텀 시트 (상세·비교·공유 도구·직접 복사) */
+  /* 바텀 시트 (상세·비교) */
   .sheet-back{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;
     background:var(--scrim);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
   .sheet{position:relative;width:100%;max-width:640px;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;
@@ -378,20 +370,7 @@
   .dname{margin:0;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-0.02em}
   .dmeta .price-row{margin:8px 0 0}
   .dmeta .ship{margin:4px 0 0}
-  .dblog{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--faint)}
-  .dblog b{color:var(--ink);font-weight:600}
-  .tier{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--faint)}
   .dactions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
-  /* 스레드 홍보글 — 훅 스타일 3개 + 복사 버튼 */
-  .tstyles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
-  .tstyle{flex:1 1 auto;min-height:44px;padding:0 10px;border:0.5px solid var(--hairline);border-radius:12px;background:var(--paper);
-    color:var(--ink);font-size:12px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;
-    transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease-out}
-  .tstyle:active{transform:scale(.97)}
-  .tstyle.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
-  .threadbox{margin:0 0 10px}
-  .threadbox .act{width:100%}
-  .tools .tstyles{margin:8px 0 4px}
   .act{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 14px;
     border:0.5px solid var(--hairline);border-radius:14px;background:var(--paper);color:var(--ink);
     font-size:13px;font-weight:500;letter-spacing:-0.01em;cursor:pointer;white-space:nowrap;
@@ -409,6 +388,7 @@
   a.parked.bloglink{background:var(--paper);color:var(--accent);border:0.5px solid var(--hairline);min-height:44px;margin:0;align-self:stretch}
   .cmplinks .parked{white-space:normal;height:auto;min-height:44px;padding:6px 6px;font-size:12px;line-height:1.3;text-align:center}
   .cmplinks a.parked.bloglink{font-size:11.5px}
+  .dlinks a.parked.bloglink{font-size:13px}
 
   /* 비교 시트 */
   .cmpgrid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(98px,1fr);gap:8px;overflow-x:auto;padding-bottom:4px;min-width:0}
@@ -425,20 +405,6 @@
   .cmpout{align-self:flex-start;min-height:44px;padding:0 10px;border:0;background:none;color:var(--accent);font-size:12px;
     font-weight:500;cursor:pointer}
   .cmpempty{padding:24px 8px;text-align:center;color:var(--sub);font-size:13px}
-
-  /* 공유·복사 도구 시트 */
-  .tools{display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
-  .tools .act{flex:1 1 100%;justify-content:space-between;padding:0 14px;text-align:left}
-  .tools .act .cnt{font-size:12px;font-weight:600;color:var(--faint)}
-  .tools .act.primary .cnt{color:var(--on-accent);opacity:1}
-  .toolrow{display:flex;flex-direction:column;gap:2px;margin:14px 0 0;padding:12px 0 0;border-top:0.5px solid var(--hairline)}
-  .toolrow .th{font-size:12.5px;font-weight:600;color:var(--ink);margin:0}
-  .toolrow .tp{font-size:12px;line-height:1.6;color:var(--faint);margin:0}
-
-  /* 직접 복사 상자 (클립보드 실패 시) — 글자 16px(iOS 입력 자동 확대 방지) */
-  .manual{width:100%;min-height:140px;margin:10px 0 12px;padding:12px;border:0.5px solid var(--hairline);border-radius:14px;
-    background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.5;resize:none}
-  .manual:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-weak)}
 
   /* PC */
   @media (min-width:760px){
@@ -495,14 +461,14 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="개오 상품 추천">
     <meta property="og:title" content="개오 상품 추천">
-    <meta property="og:description" content="골드박스·베스트 인기 상품과 고단가 특가 39개를 검색하고 스레드 홍보 문구까지 한 번에 복사하는 오늘의 추천">
+    <meta property="og:description" content="골드박스·베스트 인기 상품과 고단가 특가 39개를 한눈에 모은 오늘의 추천">
     <meta property="og:url" content="https://rudvh1016-gif.github.io/coupang-curation/">
     <meta property="og:image" content="https://rudvh1016-gif.github.io/coupang-curation/img/9410700446.jpg">
     <meta property="og:image:width" content="520">
     <meta property="og:image:height" content="520">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="개오 상품 추천">
-    <meta name="twitter:description" content="골드박스·베스트 인기 상품과 고단가 특가 39개를 검색하고 스레드 홍보 문구까지 한 번에 복사하는 오늘의 추천">
+    <meta name="twitter:description" content="골드박스·베스트 인기 상품과 고단가 특가 39개를 한눈에 모은 오늘의 추천">
     <meta name="twitter:image" content="https://rudvh1016-gif.github.io/coupang-curation/img/9410700446.jpg">
     <!-- HEAD:END -->
 </head>
@@ -541,11 +507,7 @@
   </section>
 
   <div class="paid-row">
-    <p class="paid">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 받습니다</p>
-    <div class="paids" role="group" aria-label="고지문구와 공유 도구">
-      <button type="button" class="lchip primary" id="copyDisc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6.6A1.6 1.6 0 0 0 13.9 5H6.6A1.6 1.6 0 0 0 5 6.6v7.3a1.6 1.6 0 0 0 1.6 1.6h1.9"/></svg>고지문구 복사</button>
-      <button type="button" class="lchip" id="openTools">공유·복사 도구</button>
-    </div>
+    <p class="paid">쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다</p>
   </div>
 
   <div class="searchbar">
@@ -575,9 +537,9 @@
     <section class="picks deals" id="deals" aria-label="고단가·특가">
       <div class="picks-head">
         <h2>고단가·특가</h2>
-        <button type="button" class="more" id="dealMore">스레드 추천만 보기 →</button>
+        <button type="button" class="more" id="dealMore">전체 보기 →</button>
       </div>
-      <p class="stats">오늘 고단가 인기 상품만 · 스레드에 바로 올리기 좋은 순</p>
+      <p class="stats">요즘 많이 찾는 인기 프리미엄 상품만 골랐어요</p>
       <div class="rail" id="dealRail">
         <!-- DEALS:BEGIN -->
     <a class="pick" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9410700446&amp;itemId=27961799447&amp;vendorItemId=96352702350&amp;traceid=V0-153-bcd4dbeef310e351&amp;requestid=20261226180807458015772381&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" rel="nofollow noopener noreferrer">
@@ -677,7 +639,7 @@
       <span class="rlabel">상황별</span>
       <!-- MOODS:BEGIN -->
     <button type="button" class="pchip mchip on" data-mood="all" aria-pressed="true">전체</button>
-      <button type="button" class="pchip mchip" data-mood="thread" aria-pressed="false" aria-label="스레드 추천 (고단가) — 30만원 이상 고단가 인기 상품 — 스레드 홍보용">스레드 추천 (고단가)</button>
+      <button type="button" class="pchip mchip" data-mood="premium" aria-pressed="false" aria-label="프리미엄 특가 — 30만원 이상 인기 프리미엄 상품">프리미엄 특가</button>
       <button type="button" class="pchip mchip" data-mood="hot" aria-pressed="false" aria-label="인기 — 골드박스와 요즘 트렌드 픽">인기</button>
       <button type="button" class="pchip mchip" data-mood="new" aria-pressed="false" aria-label="최신 추천 — 최근 14일 리뷰 글에서 다룬 주제의 상품">최신 추천</button>
       <button type="button" class="pchip mchip" data-mood="winter" aria-pressed="false" aria-label="겨울·계절 — 겨울철에 찾는 상품">겨울·계절</button>
@@ -699,13 +661,12 @@
     <div class="sort-row">
       <label class="lb" for="sort">정렬</label>
       <select id="sort" class="sortsel" aria-label="정렬 방식">
-        <option value="rec" selected>추천순</option>
-        <option value="thread">스레드 추천순</option>
+        <option value="premium" selected>추천순</option>
         <option value="new">최신 등록순</option>
         <option value="review">리뷰 글 있는 순</option>
         <option value="cat">카테고리순</option>
         <option value="asc">낮은 가격순</option>
-        <option value="desc">높은 가격순 (고단가)</option>
+        <option value="desc">높은 가격순</option>
       </select>
     </div>
 
@@ -718,12 +679,12 @@
 
     <div class="grid" id="grid">
       <!-- CARDS:BEGIN -->
-    <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="1" data-price="4912000" data-i="0" data-pid="9410700446" data-name="apple맥북프로16m5칩—스페이스블랙·m5pro18코어·20코어gpu·48gb·1tb·한글" data-search="apple맥북프로16m5칩—스페이스블랙·m5pro18코어·20코어gpu·48gb·1tb·한글디지털·가전고단가특가스레드추천로켓배송스레드추천(고단가)최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="thread new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
+    <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="1" data-price="4912000" data-i="0" data-pid="9410700446" data-name="apple맥북프로16m5칩—스페이스블랙·m5pro18코어·20코어gpu·48gb·1tb·한글" data-search="apple맥북프로16m5칩—스페이스블랙·m5pro18코어·20코어gpu·48gb·1tb·한글디지털·가전고단가특가프리미엄로켓배송프리미엄특가최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="premium new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
         <div class="media">
           <div class="thumb"><img src="img/9410700446.jpg" alt="Apple 맥북 프로 16 M5칩 — 스페이스 블랙 · M5 Pro 18코어 · 20코어 GPU · 48GB · 1TB · 한글" width="520" height="520" loading="eager" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg deal">고단가</span>
           <button class="save" type="button" data-pid="9410700446" aria-pressed="false" aria-label="Apple 맥북 프로 16 M5칩 — 스페이스 블랙 · M5 Pro 18코어 · 20코어 GPU · 48GB · 1TB · 한글 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 16 M5칩 — 스페이스 블랙 · M5 Pro 18코어 · 20코어 GPU · 48GB · 1TB · 한글 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 16 M5칩 — 스페이스 블랙 · M5 Pro 18코어 · 20코어 GPU · 48GB · 1TB · 한글 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -735,12 +696,12 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9410700446&amp;itemId=27961799447&amp;vendorItemId=96352702350&amp;traceid=V0-153-bcd4dbeef310e351&amp;requestid=20261226180807458015772381&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" rel="nofollow noopener noreferrer">쿠팡에서 보기<span class="ar" aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="2" data-price="5328000" data-i="1" data-pid="9796437184" data-name="apple맥북프로16m5칩proledxdrdisplay" data-search="apple맥북프로16m5칩proledxdrdisplay디지털·가전고단가특가스레드추천로켓배송스레드추천(고단가)최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="thread new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
+      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="2" data-price="5328000" data-i="1" data-pid="9796437184" data-name="apple맥북프로16m5칩proledxdrdisplay" data-search="apple맥북프로16m5칩proledxdrdisplay디지털·가전고단가특가프리미엄로켓배송프리미엄특가최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="premium new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
         <div class="media">
           <div class="thumb"><img src="img/9796437184.jpg" alt="Apple 맥북 프로 16 M5칩 PROLED XDR display" width="520" height="520" loading="eager" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg deal">고단가</span>
           <button class="save" type="button" data-pid="9796437184" aria-pressed="false" aria-label="Apple 맥북 프로 16 M5칩 PROLED XDR display 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 16 M5칩 PROLED XDR display 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 16 M5칩 PROLED XDR display 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -752,12 +713,12 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9796437184&amp;itemId=29333159978&amp;vendorItemId=96247153281&amp;traceid=V0-153-4a88e7c9f3faddd1&amp;requestid=20261226181602310076579119&amp;token=31850C%7CGM&amp;pt=0&amp;slot=3" rel="nofollow noopener noreferrer">쿠팡에서 보기<span class="ar" aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="3" data-price="3137000" data-i="2" data-pid="9795141916" data-name="apple맥북프로14m6칩—실버·m612코어" data-search="apple맥북프로14m6칩—실버·m612코어디지털·가전고단가특가스레드추천로켓배송스레드추천(고단가)최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="thread new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
+      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="3" data-price="3137000" data-i="2" data-pid="9795141916" data-name="apple맥북프로14m6칩—실버·m612코어" data-search="apple맥북프로14m6칩—실버·m612코어디지털·가전고단가특가프리미엄로켓배송프리미엄특가최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="premium new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
         <div class="media">
           <div class="thumb"><img src="img/9795141916.jpg" alt="Apple 맥북 프로 14 M6칩 — 실버 · M6 12코어" width="520" height="520" loading="eager" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg deal">고단가</span>
           <button class="save" type="button" data-pid="9795141916" aria-pressed="false" aria-label="Apple 맥북 프로 14 M6칩 — 실버 · M6 12코어 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M6칩 — 실버 · M6 12코어 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M6칩 — 실버 · M6 12코어 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -769,12 +730,12 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9795141916&amp;itemId=29328465526&amp;vendorItemId=96242709923&amp;traceid=V0-153-9866a4e71fa4068d&amp;requestid=20261226181557621145438172&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" rel="nofollow noopener noreferrer">쿠팡에서 보기<span class="ar" aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="4" data-price="3962990" data-i="3" data-pid="9140128274" data-name="apple맥북프로14m5칩—스페이스블랙·m5pro" data-search="apple맥북프로14m5칩—스페이스블랙·m5pro디지털·가전고단가특가스레드추천로켓배송스레드추천(고단가)최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="thread new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
+      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="4" data-price="3962990" data-i="3" data-pid="9140128274" data-name="apple맥북프로14m5칩—스페이스블랙·m5pro" data-search="apple맥북프로14m5칩—스페이스블랙·m5pro디지털·가전고단가특가프리미엄로켓배송프리미엄특가최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="premium new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
         <div class="media">
           <div class="thumb"><img src="img/9140128274.jpg" alt="Apple 맥북 프로 14 M5칩 — 스페이스 블랙 · M5 Pro" width="520" height="520" loading="eager" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg deal">고단가</span>
           <button class="save" type="button" data-pid="9140128274" aria-pressed="false" aria-label="Apple 맥북 프로 14 M5칩 — 스페이스 블랙 · M5 Pro 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M5칩 — 스페이스 블랙 · M5 Pro 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M5칩 — 스페이스 블랙 · M5 Pro 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -786,12 +747,12 @@
           <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9140128274&amp;itemId=27961799020&amp;vendorItemId=94919837749&amp;traceid=V0-153-53cc82de5adc2f57&amp;requestid=20261226180807458015772381&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" rel="nofollow noopener noreferrer">쿠팡에서 보기<span class="ar" aria-hidden="true">↗</span></a>
         </div>
       </article>
-      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="5" data-price="4566000" data-i="4" data-pid="9796437085" data-name="apple맥북프로14m5칩proledxdrdisplay" data-search="apple맥북프로14m5칩proledxdrdisplay디지털·가전고단가특가스레드추천로켓배송스레드추천(고단가)최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="thread new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
+      <article class="card" data-cat="digital" data-gold="0" data-deal="1" data-rocket="1" data-rank="5" data-price="4566000" data-i="4" data-pid="9796437085" data-name="apple맥북프로14m5칩proledxdrdisplay" data-search="apple맥북프로14m5칩proledxdrdisplay디지털·가전고단가특가프리미엄로켓배송프리미엄특가최신추천업무·디지털맥북프로추천5가지,m5·m616·14인치사기전무게부터보세요맥북프로14vs16,m5provsm6사기전에정할5가지" data-moods="premium new work" data-first="2026-12-26" data-blog="https://kyhol.tistory.com/187" data-blogtitle="맥북 프로 추천 5가지, M5·M6 16·14인치 사기 전 무게부터 보세요" data-blogkind="same" data-blogdate="2026-12-26 18:30" data-blog2="https://kyhol.tistory.com/188" data-blogtitle2="맥북 프로 14 vs 16, M5 Pro vs M6 사기 전에 정할 5가지">
         <div class="media">
           <div class="thumb"><img src="img/9796437085.jpg" alt="Apple 맥북 프로 14 M5칩 PROLED XDR display" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg deal">고단가</span>
           <button class="save" type="button" data-pid="9796437085" aria-pressed="false" aria-label="Apple 맥북 프로 14 M5칩 PROLED XDR display 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M5칩 PROLED XDR display 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 맥북 프로 14 M5칩 PROLED XDR display 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -808,7 +769,7 @@
           <div class="thumb"><img src="img/7474088867.jpg" alt="마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트" width="520" height="520" loading="lazy" decoding="async"><span class="ph">뷰티</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="7474088867" aria-pressed="false" aria-label="마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="마리엔메이 트라넥사믹산 + 글루타티온 아이크림 기획세트 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">뷰티</p>
@@ -823,7 +784,7 @@
           <div class="thumb"><img src="img/9225706227.jpg" alt="[로켓프레시] 귤탐 당도선별 11Brix 감귤" width="520" height="520" loading="lazy" decoding="async"><span class="ph">신선식품</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="9225706227" aria-pressed="false" aria-label="[로켓프레시] 귤탐 당도선별 11Brix 감귤 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 귤탐 당도선별 11Brix 감귤 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 귤탐 당도선별 11Brix 감귤 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">신선식품</p>
@@ -838,7 +799,7 @@
           <div class="thumb"><img src="img/9802904445.jpg" alt="스너글 고농축 섬유유연제 블루 스파클 플러스 리필" width="520" height="520" loading="lazy" decoding="async"><span class="ph">생활</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="9802904445" aria-pressed="false" aria-label="스너글 고농축 섬유유연제 블루 스파클 플러스 리필 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="스너글 고농축 섬유유연제 블루 스파클 플러스 리필 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="스너글 고농축 섬유유연제 블루 스파클 플러스 리필 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">생활</p>
@@ -853,7 +814,7 @@
           <div class="thumb"><img src="img/9811735867.jpg" alt="뉴발란스키즈 에센셜 롱 다운점퍼" width="520" height="520" loading="lazy" decoding="async"><span class="ph">패션·잡화</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="9811735867" aria-pressed="false" aria-label="뉴발란스키즈 에센셜 롱 다운점퍼 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="뉴발란스키즈 에센셜 롱 다운점퍼 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="뉴발란스키즈 에센셜 롱 다운점퍼 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">패션·잡화</p>
@@ -869,7 +830,7 @@
           <div class="thumb"><img src="img/9046858036.jpg" alt="코카콜라 제로 제로 무라벨" width="520" height="520" loading="lazy" decoding="async"><span class="ph">간식·음료</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="9046858036" aria-pressed="false" aria-label="코카콜라 제로 제로 무라벨 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="코카콜라 제로 제로 무라벨 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="코카콜라 제로 제로 무라벨 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">간식·음료</p>
@@ -884,7 +845,7 @@
           <div class="thumb"><img src="img/7104553961.jpg" alt="듀라셀 오리지널 AAA 건전지" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="7104553961" aria-pressed="false" aria-label="듀라셀 오리지널 AAA 건전지 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="듀라셀 오리지널 AAA 건전지 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="듀라셀 오리지널 AAA 건전지 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -899,7 +860,7 @@
           <div class="thumb"><img src="img/10000011286099.jpg" alt="C5. ★한정수량★ 1인 입장권" width="520" height="520" loading="lazy" decoding="async"><span class="ph">여가·티켓</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="10000011286099" aria-pressed="false" aria-label="C5. ★한정수량★ 1인 입장권 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="C5. ★한정수량★ 1인 입장권 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="C5. ★한정수량★ 1인 입장권 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">여가·티켓</p>
@@ -914,7 +875,7 @@
           <div class="thumb"><img src="img/252301180.jpg" alt="코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료" width="520" height="520" loading="lazy" decoding="async"><span class="ph">유아동</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="252301180" aria-pressed="false" aria-label="코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="코멧 시그니처 아기물티슈 엠보싱 캡형 저자극 더마테스트 시험완료 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">유아동</p>
@@ -929,7 +890,7 @@
           <div class="thumb"><img src="img/9605643428.jpg" alt="엑사이더 접이식 헬스 실내자전거" width="520" height="520" loading="lazy" decoding="async"><span class="ph">생활</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="9605643428" aria-pressed="false" aria-label="엑사이더 접이식 헬스 실내자전거 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="엑사이더 접이식 헬스 실내자전거 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="엑사이더 접이식 헬스 실내자전거 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">생활</p>
@@ -944,7 +905,7 @@
           <div class="thumb"><img src="img/10000011573069.jpg" alt="하이시즌 [N].주말 (금,토,일,공휴일,12/24,12/31)" width="520" height="520" loading="lazy" decoding="async"><span class="ph">여가·티켓</span></div>
           <span class="bdg gold">골드박스</span>
           <button class="save" type="button" data-pid="10000011573069" aria-pressed="false" aria-label="하이시즌 [N].주말 (금,토,일,공휴일,12/24,12/31) 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="하이시즌 [N].주말 (금,토,일,공휴일,12/24,12/31) 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="하이시즌 [N].주말 (금,토,일,공휴일,12/24,12/31) 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">여가·티켓</p>
@@ -959,7 +920,7 @@
           <div class="thumb"><img src="img/9344838202.jpg" alt="신지모루 C to C PD 고속충전 케이블 60W" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9344838202" aria-pressed="false" aria-label="신지모루 C to C PD 고속충전 케이블 60W 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="신지모루 C to C PD 고속충전 케이블 60W 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="신지모루 C to C PD 고속충전 케이블 60W 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -975,7 +936,7 @@
           <div class="thumb"><img src="img/9729244277.jpg" alt="Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9729244277" aria-pressed="false" aria-label="Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="Apple 2026 에어팟 5 액티브 노이즈 캔슬링 블루투스 이어폰 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -991,7 +952,7 @@
           <div class="thumb"><img src="img/6011227725.jpg" alt="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="6011227725" aria-pressed="false" aria-label="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="로지텍 G102IC 2세대 LIGHTSYNC 게이밍 유선마우스 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -1007,7 +968,7 @@
           <div class="thumb"><img src="img/9506325370.jpg" alt="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9506325370" aria-pressed="false" aria-label="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="맥스틸 25W GaN 2포트 PD PPS 초고속 충전기 C타입 USB 멀티 어댑터 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -1023,7 +984,7 @@
           <div class="thumb"><img src="img/9682171979.jpg" alt="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9682171979" aria-pressed="false" aria-label="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="브리타 정수기 필터 막스트라 프로 퓨어 퍼포먼스 3p 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -1038,7 +999,7 @@
           <div class="thumb"><img src="img/7925483056.jpg" alt="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh" width="520" height="520" loading="lazy" decoding="async"><span class="ph">디지털·가전</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="7925483056" aria-pressed="false" aria-label="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="팬톤 PD 22.5W 고속충전 대용량 케이블 일체형 보조배터리 10000mAh 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">디지털·가전</p>
@@ -1055,7 +1016,7 @@
           <div class="thumb"><img src="img/8366355412.jpg" alt="매직캔 매직롤 280 화이트 로고 인쇄 리필" width="520" height="520" loading="lazy" decoding="async"><span class="ph">생활</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="8366355412" aria-pressed="false" aria-label="매직캔 매직롤 280 화이트 로고 인쇄 리필 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="매직캔 매직롤 280 화이트 로고 인쇄 리필 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="매직캔 매직롤 280 화이트 로고 인쇄 리필 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">생활</p>
@@ -1070,7 +1031,7 @@
           <div class="thumb"><img src="img/9735711313.jpg" alt="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향" width="520" height="520" loading="lazy" decoding="async"><span class="ph">생활</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9735711313" aria-pressed="false" aria-label="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="매직2580 280S 매직캔 호환 리필봉투 베이비파우더향 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">생활</p>
@@ -1085,7 +1046,7 @@
           <div class="thumb"><img src="img/9775319673.jpg" alt="매직캔 250 그린 로고리필 기저귀 쓰레기봉투" width="520" height="520" loading="lazy" decoding="async"><span class="ph">생활</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9775319673" aria-pressed="false" aria-label="매직캔 250 그린 로고리필 기저귀 쓰레기봉투 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="매직캔 250 그린 로고리필 기저귀 쓰레기봉투 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="매직캔 250 그린 로고리필 기저귀 쓰레기봉투 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">생활</p>
@@ -1100,7 +1061,7 @@
           <div class="thumb"><img src="img/169280610.jpg" alt="코멧 깨끗한 천연펄프 2겹 키친타월 150매" width="520" height="520" loading="lazy" decoding="async"><span class="ph">주방</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="169280610" aria-pressed="false" aria-label="코멧 깨끗한 천연펄프 2겹 키친타월 150매 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="코멧 깨끗한 천연펄프 2겹 키친타월 150매 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="코멧 깨끗한 천연펄프 2겹 키친타월 150매 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">주방</p>
@@ -1115,7 +1076,7 @@
           <div class="thumb"><img src="img/8255612928.jpg" alt="코멧 손이 편한 위생장갑" width="520" height="520" loading="lazy" decoding="async"><span class="ph">주방</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="8255612928" aria-pressed="false" aria-label="코멧 손이 편한 위생장갑 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="코멧 손이 편한 위생장갑 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="코멧 손이 편한 위생장갑 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">주방</p>
@@ -1130,7 +1091,7 @@
           <div class="thumb"><img src="img/7134558328.jpg" alt="크리넥스 안심 3겹 키친타올" width="520" height="520" loading="lazy" decoding="async"><span class="ph">주방</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="7134558328" aria-pressed="false" aria-label="크리넥스 안심 3겹 키친타올 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="크리넥스 안심 3겹 키친타올 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="크리넥스 안심 3겹 키친타올 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">주방</p>
@@ -1145,7 +1106,7 @@
           <div class="thumb"><img src="img/4665612599.jpg" alt="[로켓프레시] 친환경 국내산 팽이버섯" width="520" height="520" loading="lazy" decoding="async"><span class="ph">신선식품</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="4665612599" aria-pressed="false" aria-label="[로켓프레시] 친환경 국내산 팽이버섯 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 친환경 국내산 팽이버섯 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 친환경 국내산 팽이버섯 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">신선식품</p>
@@ -1160,7 +1121,7 @@
           <div class="thumb"><img src="img/7708594893.jpg" alt="설향 딸기 대과" width="520" height="520" loading="lazy" decoding="async"><span class="ph">신선식품</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="7708594893" aria-pressed="false" aria-label="설향 딸기 대과 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="설향 딸기 대과 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="설향 딸기 대과 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">신선식품</p>
@@ -1175,7 +1136,7 @@
           <div class="thumb"><img src="img/9725928327.jpg" alt="제주삼다수 그린 무라벨" width="520" height="520" loading="lazy" decoding="async"><span class="ph">간식·음료</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9725928327" aria-pressed="false" aria-label="제주삼다수 그린 무라벨 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="제주삼다수 그린 무라벨 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="제주삼다수 그린 무라벨 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">간식·음료</p>
@@ -1190,7 +1151,7 @@
           <div class="thumb"><img src="img/7548941405.jpg" alt="[로켓프레시] 국내산 깐마늘" width="520" height="520" loading="lazy" decoding="async"><span class="ph">신선식품</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="7548941405" aria-pressed="false" aria-label="[로켓프레시] 국내산 깐마늘 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 국내산 깐마늘 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 국내산 깐마늘 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">신선식품</p>
@@ -1205,7 +1166,7 @@
           <div class="thumb"><img src="img/8082859174.jpg" alt="펫리서치 짜먹는 고양이 간식 츄" width="520" height="520" loading="lazy" decoding="async"><span class="ph">반려동물</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="8082859174" aria-pressed="false" aria-label="펫리서치 짜먹는 고양이 간식 츄 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="펫리서치 짜먹는 고양이 간식 츄 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="펫리서치 짜먹는 고양이 간식 츄 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">반려동물</p>
@@ -1221,7 +1182,7 @@
           <div class="thumb"><img src="img/8461160534.jpg" alt="블루펫 응고형 벤토나이트 고양이 모래" width="520" height="520" loading="lazy" decoding="async"><span class="ph">반려동물</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="8461160534" aria-pressed="false" aria-label="블루펫 응고형 벤토나이트 고양이 모래 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="블루펫 응고형 벤토나이트 고양이 모래 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="블루펫 응고형 벤토나이트 고양이 모래 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">반려동물</p>
@@ -1237,7 +1198,7 @@
           <div class="thumb"><img src="img/7164345502.jpg" alt="세타필 모이스춰라이징 로션" width="520" height="520" loading="lazy" decoding="async"><span class="ph">뷰티</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="7164345502" aria-pressed="false" aria-label="세타필 모이스춰라이징 로션 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="세타필 모이스춰라이징 로션 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="세타필 모이스춰라이징 로션 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">뷰티</p>
@@ -1252,7 +1213,7 @@
           <div class="thumb"><img src="img/9304097034.jpg" alt="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼" width="520" height="520" loading="lazy" decoding="async"><span class="ph">뷰티</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="9304097034" aria-pressed="false" aria-label="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="센카 퍼펙트 휩 페이셜 워시 FA 클렌징폼 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">뷰티</p>
@@ -1267,7 +1228,7 @@
           <div class="thumb"><img src="img/1946659295.jpg" alt="바세린 립테라피 스틱" width="520" height="520" loading="lazy" decoding="async"><span class="ph">뷰티</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="1946659295" aria-pressed="false" aria-label="바세린 립테라피 스틱 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="바세린 립테라피 스틱 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="바세린 립테라피 스틱 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">뷰티</p>
@@ -1282,7 +1243,7 @@
           <div class="thumb"><img src="img/8957192665.jpg" alt="밀푀유나베 2-3인분 1.2kg 집들이 캠핑밀키트 쿠킹박스, 1.2kg, 1개" width="520" height="520" loading="lazy" decoding="async"><span class="ph">밀키트·간편식</span></div>
           <span class="bdg gray">무료배송</span>
           <button class="save" type="button" data-pid="8957192665" aria-pressed="false" aria-label="밀푀유나베 2-3인분 1.2kg 집들이 캠핑밀키트 쿠킹박스, 1.2kg, 1개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="밀푀유나베 2-3인분 1.2kg 집들이 캠핑밀키트 쿠킹박스, 1.2kg, 1개 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="밀푀유나베 2-3인분 1.2kg 집들이 캠핑밀키트 쿠킹박스, 1.2kg, 1개 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">밀키트·간편식</p>
@@ -1298,7 +1259,7 @@
           <div class="thumb"><img src="img/8005882256.jpg" alt="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개" width="520" height="520" loading="lazy" decoding="async"><span class="ph">밀키트·간편식</span></div>
           <span class="bdg rocket">로켓배송</span>
           <button class="save" type="button" data-pid="8005882256" aria-pressed="false" aria-label="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="[로켓프레시] 에브리쿡 마늘 닭똥집 볶음 (냉동), 300g, 1개 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">밀키트·간편식</p>
@@ -1313,7 +1274,7 @@
           <div class="thumb"><img src="img/7235493548.jpg" alt="온식구 사골우거지국, 500g, 5개" width="520" height="520" loading="lazy" decoding="async"><span class="ph">밀키트·간편식</span></div>
           
           <button class="save" type="button" data-pid="7235493548" aria-pressed="false" aria-label="온식구 사골우거지국, 500g, 5개 담기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6h10A1.4 1.4 0 0 1 18.4 6v13.1a.8.8 0 0 1-1.25.66L12 16.14l-5.15 3.62A.8.8 0 0 1 5.6 19.1V6A1.4 1.4 0 0 1 7 4.6Z"/></svg></button>
-          <button class="tool" type="button" data-act="detail" aria-label="온식구 사골우거지국, 500g, 5개 상세와 복사 도구 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5h10A1.5 1.5 0 0 1 20.5 7v10a1.5 1.5 0 0 1-1.5 1.5H9A1.5 1.5 0 0 1 7.5 17V7A1.5 1.5 0 0 1 9 5.5Z"/><path d="M4.5 9v8.5A1.5 1.5 0 0 0 6 19h8.5"/><path d="M10.5 9.8h7M10.5 13h5"/></svg></button>
+          <button class="tool" type="button" data-act="detail" aria-label="온식구 사골우거지국, 500g, 5개 상세 보기"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5"/><path d="M12 7.9h.01" stroke-width="2.2"/></svg></button>
         </div>
         <div class="body">
           <p class="cat">밀키트·간편식</p>
@@ -1402,8 +1363,8 @@
 <div class="sheet-back" id="detailBack" hidden>
   <section class="sheet" id="detailSheet" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1">
     <button type="button" class="sheet-x" id="detailClose" aria-label="닫기">✕</button>
-    <h2 id="dTitle">상품 상세·복사</h2>
-    <p class="sub">링크와 고지문구를 버튼 한 번으로 복사해요</p>
+    <h2 id="dTitle">상품 상세</h2>
+    <p class="sub">가격과 자세한 정보는 쿠팡에서 확인해요</p>
     <div class="dtop">
       <div class="dimgwrap"><span class="ph" id="dPh">상품</span><img class="dimg" id="dImg" alt="" width="520" height="520"></div>
       <div class="dmeta">
@@ -1411,30 +1372,14 @@
         <h3 class="dname" id="dName"></h3>
         <div class="price-row"><span class="price" id="dPrice"></span></div>
         <p class="ship" id="dShip"></p>
-        <p class="dblog" id="dBlog"></p>
-        <p class="tier" id="dTier"></p>
       </div>
     </div>
-    <div class="threadbox">
-      <div class="tstyles" role="group" aria-label="스레드 홍보글 훅 스타일">
-        <button type="button" class="tstyle on" data-tstyle="honest" aria-pressed="true">솔직 후기형</button>
-        <button type="button" class="tstyle" data-tstyle="question" aria-pressed="false">질문·공감형</button>
-        <button type="button" class="tstyle" data-tstyle="spec" aria-pressed="false">스펙 3초 요약형</button>
-      </div>
-      <button type="button" class="act primary" id="cpThread">스레드 홍보글 복사</button>
-    </div>
-    <div class="dactions">
-      <button type="button" class="act" id="cpLink">링크 복사</button>
-      <button type="button" class="act" id="cpLinkDisc">링크+고지문구 복사</button>
-      <button type="button" class="act" id="cpPromo">홍보 문구 복사</button>
-    </div>
+    <div class="dlinks" id="detailLinks"></div>
     <div class="dactions">
       <button type="button" class="act" id="dSave" aria-pressed="false">담기</button>
       <button type="button" class="act" id="dCmp" aria-pressed="false">비교 담기</button>
     </div>
-    <div class="dlinks" id="detailLinks"></div>
-    <p class="note">가격은 쿠팡에서 실시간으로 확인해요 · 홍보 문구에는 금액이 들어가지 않아요 · 스레드 홍보글은 500자 이내</p>
-    <button type="button" class="act" id="cpManual" style="width:100%;margin-top:8px">자동 복사가 안 되면 직접 선택해서 복사</button>
+    <p class="note">가격은 쿠팡에서 실시간으로 확인해요</p>
   </section>
 </div>
 
@@ -1447,47 +1392,6 @@
   </section>
 </div>
 
-<div class="sheet-back" id="toolsBack" hidden>
-  <section class="sheet" id="toolsSheet" role="dialog" aria-modal="true" aria-labelledby="tTitle" tabindex="-1">
-    <button type="button" class="sheet-x" id="toolsClose" aria-label="닫기">✕</button>
-    <h2 id="tTitle">공유·복사 도구</h2>
-    <p class="sub">링크를 복사해 카톡·스레드·블로그에 붙이면 돼요</p>
-    <div class="toolrow">
-      <p class="th">스레드 홍보글</p>
-      <div class="tstyles" role="group" aria-label="스레드 홍보글 훅 스타일">
-        <button type="button" class="tstyle on" data-tstyle="honest" aria-pressed="true">솔직 후기형</button>
-        <button type="button" class="tstyle" data-tstyle="question" aria-pressed="false">질문·공감형</button>
-        <button type="button" class="tstyle" data-tstyle="spec" aria-pressed="false">스펙 3초 요약형</button>
-      </div>
-      <p class="tp" id="toolsThreadInfo"></p>
-    </div>
-    <div class="tools">
-      <button type="button" class="act primary" id="cpThreadTop">스레드 홍보글 복사 · 추천 1순위</button>
-      <button type="button" class="act" id="cpThreadTop3">스레드 추천 3개 묶음 복사 <span class="cnt" id="toolsThreadN">3개</span></button>
-      <button type="button" class="act" id="cpDisc2">고지문구만 복사</button>
-      <button type="button" class="act" id="cpBulkVisible">지금 보이는 상품 묶음 복사 <span class="cnt" id="toolsVisibleN">0개</span></button>
-      <button type="button" class="act" id="cpBulkSaved">담은 상품 묶음 복사 <span class="cnt" id="toolsSavedN">0개</span></button>
-    </div>
-    <div class="toolrow">
-      <p class="th">대가성 고지문구</p>
-      <p class="tp" id="toolsDisc"></p>
-    </div>
-    <div class="toolrow">
-      <p class="th">쓰는 법</p>
-      <p class="tp">상품 카드 오른쪽 아래 복사 버튼을 누르면 그 상품의 스레드 홍보글 복사·링크 복사·링크+고지문구 복사·홍보 문구 복사를 할 수 있어요</p>
-    </div>
-  </section>
-</div>
-
-<div class="sheet-back" id="manualBack" hidden>
-  <section class="sheet" id="manualSheet" role="dialog" aria-modal="true" aria-labelledby="mTitle" tabindex="-1">
-    <button type="button" class="sheet-x" id="manualClose" aria-label="닫기">✕</button>
-    <h2 id="mTitle">길게 눌러 직접 복사해 주세요</h2>
-    <p class="sub">이 기기에서는 자동 복사가 막혀 있어요</p>
-    <textarea class="manual" id="manualText" readonly aria-label="복사할 문구"></textarea>
-  </section>
-</div>
-
 <button type="button" class="topbtn" id="topBtn" aria-label="맨 위로" hidden>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
 </button>
@@ -1497,9 +1401,7 @@
 var DATA = {
   "collectedAt": "2026-12-26T20:44:07+09:00",
   "updatedText": "12/26 20:44 갱신",
-  "disclosure": "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
-  "siteUrl": "https://rudvh1016-gif.github.io/coupang-curation/",
-  "bigPrice": 300000
+  "siteUrl": "https://rudvh1016-gif.github.io/coupang-curation/"
 };
 /* DATA:END */
 
@@ -1534,12 +1436,8 @@ var DATA = {
   var VALID_CAT = {}, CAT_ORDER = {};
   for(var ci=0; ci<CATS.length; ci++){ VALID_CAT[CATS[ci].id] = true; CAT_ORDER[CATS[ci].id] = ci; }
   var VALID_PRICE = { all:true, low:true, mid:true, high:true };
-  var VALID_MOOD = { all:true, thread:true, hot:true, "new":true, winter:true, gift:true, home:true, work:true };
-  var VALID_SORT = { rec:true, thread:true, "new":true, review:true, cat:true, asc:true, desc:true };
-  var TSTYLE_KEY = "coupangCuration.threadStyle";
-  var VALID_TSTYLE = { honest:true, question:true, spec:true };
-
-  var DISCLOSURE = (DATA && DATA.disclosure) || "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.";
+  var VALID_MOOD = { all:true, premium:true, hot:true, "new":true, winter:true, gift:true, home:true, work:true };
+  var VALID_SORT = { premium:true, "new":true, review:true, cat:true, asc:true, desc:true };
 
   function byId(list, id){
     for(var i=0;i<list.length;i++){ if(list[i].id === id) return list[i]; }
@@ -1638,7 +1536,7 @@ var DATA = {
     return out;
   }
 
-  var state = { q:"", cat:"all", price:"all", mood:"all", sort:"rec", savedOnly:false, recentOnly:false, threadStyle:"honest" };
+  var state = { q:"", cat:"all", price:"all", mood:"all", sort:"premium", savedOnly:false, recentOnly:false };
 
   function passQuery(c, toks){
     for(var i=0;i<toks.length;i++){ if(c._search.indexOf(toks[i]) < 0) return false; }
@@ -1651,9 +1549,9 @@ var DATA = {
     return false;
   }
 
-  /* 스레드 추천순 — 고단가×인기×리뷰글 유무. build.py thread_score와 같은 식
+  /* 추천순 — 고단가·인기·리뷰글 가중치 점수. build.py pick_score와 같은 식
      고단가(30만원~) 40 · 100만원~ 20 · 리뷰 글 있음 10 · 인기(골드박스·트렌드 픽) 5 · 로켓배송 2 · 10만원당 1(최대 10) */
-  function threadScore(c){
+  function premiumScore(c){
     var s = 0;
     if(c._deal) s += 40;
     if(c._price >= 1000000) s += 20;
@@ -1663,16 +1561,14 @@ var DATA = {
     s += Math.min(10, Math.floor(c._price / 100000));
     return s;
   }
-  function threadRank(c){ return c._rank > 0 ? c._rank : 99; }
-  function threadCmp(a, b){
-    var d = threadScore(b) - threadScore(a);
+  function premiumRank(c){ return c._rank > 0 ? c._rank : 99; }
+  function premiumCmp(a, b){
+    var d = premiumScore(b) - premiumScore(a);
     if(d) return d;
-    if(threadRank(a) !== threadRank(b)) return threadRank(a) - threadRank(b);
+    if(premiumRank(a) !== premiumRank(b)) return premiumRank(a) - premiumRank(b);
     if(b._price !== a._price) return b._price - a._price;
     return a._i - b._i;
   }
-  function threadSorted(){ return cards.slice().sort(threadCmp); }
-  function topThreadCard(){ return threadSorted()[0] || null; }
 
   function sorted(list){
     var out = list.slice();
@@ -1682,7 +1578,7 @@ var DATA = {
     }
     if(state.sort === "asc"){ out.sort(function(a,b){ return a._price - b._price || a._i - b._i; }); }
     else if(state.sort === "desc"){ out.sort(function(a,b){ return b._price - a._price || a._i - b._i; }); }
-    else if(state.sort === "thread"){ out.sort(threadCmp); }
+    else if(state.sort === "premium"){ out.sort(premiumCmp); }
     else if(state.sort === "new"){
       out.sort(function(a,b){
         if(a._first !== b._first) return a._first < b._first ? 1 : -1;
@@ -1887,7 +1783,7 @@ var DATA = {
         setText($("emptyReset"), "전체 상품 보기");
       } else if(onlyRecentEmpty){
         setText($("emptyTitle"), "아직 최근에 본 상품이 없어요");
-        setText($("emptyText"), "상품 카드의 복사 버튼을 눌러 상세를 열면 여기에 모여요");
+        setText($("emptyText"), "상품의 상세 버튼을 누르면 여기에 모여요");
         setText($("emptyReset"), "전체 상품 보기");
       } else {
         setText($("emptyTitle"), "조건에 맞는 상품이 없어요");
@@ -1935,7 +1831,7 @@ var DATA = {
     }
   }
 
-  /* ── 토스트 · 복사 ───────────────────────────────────────────── */
+  /* ── 토스트 (비교 안내 등 짧은 상태 메시지 하나) ───────────────────── */
   var toastTimer = null;
   function toast(msg, isErr){
     var t = $("toast");
@@ -1944,197 +1840,6 @@ var DATA = {
     t.className = "toast show" + (isErr ? " err" : "");
     if(toastTimer) clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.className = "toast"; }, 1600);
-  }
-  function flash(btn, label){
-    if(!btn || !btn.children || btn.children.length > 0){ return; }
-    if(!btn.getAttribute("data-label")) btn.setAttribute("data-label", btn.textContent);
-    btn.textContent = label;
-    if(btn._ft) clearTimeout(btn._ft);
-    btn._ft = setTimeout(function(){ btn.textContent = btn.getAttribute("data-label"); }, 1400);
-  }
-  /* v3.1 — 피클 앱(WKWebView)에서 clipboard_blocked가 나도 복사되게
-     예전엔 readonly textarea를 focus·select한 뒤 execCommand('copy')만 불렀는데,
-     iOS WKWebView는 읽기 전용 textarea에서 execCommand가 false로 끝나고 바로 실패했다.
-     지금은 ① copy 이벤트에 clipboardData를 직접 채우고 ② textarea를 편집 가능으로 열어 Range로 선택해
-     execCommand를 부른다. 안 되면 ③ navigator.clipboard.writeText를 1.5초 제한으로 시도하고,
-     둘 다 실패하면 직접 복사 상자로 간다. */
-  function legacyCopy(text){
-    var prev = document.activeElement;
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("aria-hidden", "true");
-    ta.setAttribute("tabindex", "-1");
-    ta.setAttribute("autocapitalize", "off");
-    ta.setAttribute("autocorrect", "off");
-    ta.setAttribute("spellcheck", "false");
-    ta.style.position = "fixed";
-    ta.style.top = "0";
-    ta.style.left = "-9999px";
-    ta.style.opacity = "0";
-    ta.style.fontSize = "16px";
-    document.body.appendChild(ta);
-    function onCopy(e){
-      try{
-        if(e.clipboardData && e.clipboardData.setData){
-          e.clipboardData.setData("text/plain", text);
-          e.preventDefault();
-        }
-      }catch(_e){}
-    }
-    document.addEventListener("copy", onCopy, true);
-    var ok = false;
-    try{
-      ta.readOnly = false;
-      try{ ta.contentEditable = "true"; }catch(e0){}
-      try{ ta.focus({ preventScroll: true }); }catch(e1){ ta.focus(); }
-      try{ ta.select(); }catch(e3){}
-      try{ ta.setSelectionRange(0, text.length); }catch(e2){}
-      try{
-        var range = document.createRange();
-        range.selectNodeContents(ta);
-        var sel = window.getSelection ? window.getSelection() : null;
-        if(sel){ sel.removeAllRanges(); sel.addRange(range); }
-      }catch(e5){}
-      ok = document.execCommand("copy");
-    }catch(e4){ ok = false; }
-    document.removeEventListener("copy", onCopy, true);
-    if(ta.parentNode) ta.parentNode.removeChild(ta);
-    try{ if(prev && prev.focus) prev.focus({ preventScroll: true }); }catch(e6){}
-    return !!ok;
-  }
-  function copyText(text, cb){
-    var done = false;
-    function fin(ok){ if(done) return; done = true; cb(!!ok); }
-    var ok = false;
-    try{ ok = legacyCopy(text); }catch(e){ ok = false; }
-    if(ok){ fin(true); return; }
-    var settled = false;
-    function later(ok2){ if(settled) return; settled = true; fin(ok2); }
-    try{
-      if(navigator.clipboard && navigator.clipboard.writeText){
-        var p = navigator.clipboard.writeText(text);
-        if(p && p.then){
-          p.then(function(){ later(true); }, function(){ later(false); });
-          setTimeout(function(){ later(false); }, 1500);
-          return;
-        }
-        later(true);
-        return;
-      }
-    }catch(e2){}
-    later(false);
-  }
-  function doCopy(text, btn, okMsg){
-    if(!text){ toast("복사할 내용이 없어요", true); return; }
-    copyText(text, function(ok){
-      if(ok){
-        toast(okMsg || "복사됐어요");
-        flash(btn, "복사됐어요");
-      } else {
-        toast("자동 복사가 안 돼요 — 길게 눌러 복사해 주세요", true);
-        openManual(text);
-      }
-    });
-  }
-
-  function cardUrl(c){ return (c && c._url) ? c._url : ""; }
-  function linkDiscText(c){ return cardUrl(c) + "\n\n" + DISCLOSURE; }
-  function promoText(c){
-    if(!c) return "";
-    var lines = ["요즘 눈에 띄는 " + c._title + " 가져와봤어요"];
-    if(c._blog) lines.push("자세한 후기는 여기 " + c._blog);
-    lines.push(cardUrl(c));
-    lines.push("");
-    lines.push(DISCLOSURE);
-    return lines.join("\n");
-  }
-  /* ── 스레드 홍보글 (v3.1) — 짧고 찰진 훅 1줄 + 실사용 포인트 2줄 + 실시간 가격 안내 + 제휴 링크 + 대가성 고지
-     500자 이내 · 금액(원) 0건 · 마침표는 공식 고지문구 끝에만 · 훅 스타일 3종(솔직 후기형 / 질문·공감형 / 스펙 3초 요약형) ── */
-  function threadParts(c){
-    var t = String(c._title || "").replace(/\s+/g, " ").trim();
-    var seg = t.replace(/[—–]/g, "·").split("·").map(function(s){ return s.trim(); }).filter(function(s){ return !!s; });
-    var base = seg.length ? seg[0] : t;
-    return { base: base, specs: seg.slice(1) };
-  }
-  function threadText(c, style){
-    if(!c) return "";
-    var st = VALID_TSTYLE[style] ? style : "honest";
-    var p = threadParts(c);
-    var ship = c._shipText || "";
-    var cat = c._catLabel || "쿠팡";
-    var blogLine = c._blog ? ("자세한 얘기 " + c._blog) : "";
-    var priceLine = "실시간 가격은 쿠팡에서 확인";
-    function build(b, sp){
-      var hook, lineA, lineB;
-      if(st === "question"){
-        hook = b + " 이 조건에 이 가격, 너라면 지금 삼?";
-        lineA = sp ? ("스펙 " + sp) : (cat + " 카테고리 인기 상품");
-        lineB = ship ? (ship + (blogLine ? " · " + blogLine : "")) : (blogLine || "댓글로 의견 남겨줘");
-      } else if(st === "spec"){
-        hook = "3초 요약: " + b + (sp ? (" — " + sp) : "");
-        lineA = [cat, ship].filter(function(x){ return !!x; }).join(" · ");
-        lineB = blogLine || (sp ? ("스펙 " + sp) : "");
-      } else {
-        hook = b + " 이 가격이면 고민할 시간이 아까움";
-        lineA = sp ? ("스펙 " + sp) : (cat + " 인기 상품");
-        lineB = ship ? (ship + (blogLine ? " · " + blogLine : "")) : (blogLine || (cat + " 인기 상품"));
-      }
-      var out = [hook, lineA, lineB].filter(function(s){ return !!s; });
-      if(out.indexOf(priceLine) < 0) out.push(priceLine);
-      out.push(cardUrl(c));
-      out.push("");
-      out.push(DISCLOSURE);
-      return out.join("\n");
-    }
-    var base = p.base.length > 44 ? (p.base.slice(0, 43) + "…") : p.base;
-    /* 스펙은 숫자가 든 것(용량·코어·칩)을 먼저 4개 — 맥북 '48GB · 1TB'가 색상 이름에 밀려 빠지지 않게 */
-    var withNum = p.specs.filter(function(s){ return /\d/.test(s); });
-    var rest = p.specs.filter(function(s){ return !/\d/.test(s); });
-    var specAll = withNum.concat(rest);
-    var spec = specAll.slice(0, 4).join(" · ");
-    if(spec.length > 60) spec = spec.slice(0, 59) + "…";
-    var text = build(base, spec);
-    if(text.length > 500) text = build(base.slice(0, 24) + "…", specAll.slice(0, 2).join(" · "));
-    if(text.length > 500) text = build(base.slice(0, 14) + "…", "");
-    return text;
-  }
-  function threadTop3Text(style){
-    var list = threadSorted().slice(0, 3);
-    var out = [];
-    for(var i=0;i<list.length;i++) out.push(threadText(list[i], style));
-    return out.join("\n\n");
-  }
-  function syncThreadStyles(){
-    var btns = document.querySelectorAll(".tstyle");
-    for(var i=0;i<btns.length;i++){
-      var on = btns[i].getAttribute("data-tstyle") === state.threadStyle;
-      btns[i].className = "tstyle" + (on ? " on" : "");
-      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
-    }
-  }
-  function setThreadStyle(id){
-    if(!VALID_TSTYLE[id]) return;
-    state.threadStyle = id;
-    lsSet(TSTYLE_KEY, id);
-    syncThreadStyles();
-  }
-  function bulkText(list){
-    var out = [], n = 0;
-    for(var i=0;i<list.length;i++){
-      if(!list[i]._url) continue;
-      n++;
-      out.push(n + ". " + list[i]._title);
-      out.push(list[i]._url);
-    }
-    if(!out.length) return "";
-    out.push("");
-    out.push(DISCLOSURE);
-    return out.join("\n");
-  }
-  function savedList(){
-    var out = [];
-    for(var i=0;i<cards.length;i++){ if(cards[i]._saved) out.push(cards[i]); }
-    return out;
   }
 
   /* ── 시트(바텀 시트) 공통 ─────────────────────────────────────── */
@@ -2210,31 +1915,6 @@ var DATA = {
     setText($("dPrice"), pr ? pr.textContent : "");
     var sh = card.querySelector(".ship");
     setText($("dShip"), sh ? sh.textContent : "");
-    var db = $("dBlog");
-    if(db){
-      db.textContent = "";
-      var nBlog = card._blog ? 1 : 0;
-      if(card._blog){
-        db.hidden = false;
-        var b = document.createElement("b");
-        b.textContent = (card._blog2 ? "연결된 리뷰 글 2편" : "연결된 리뷰 글");
-        db.appendChild(b);
-        db.appendChild(document.createTextNode(" " + card._blogTitle + (card._blog2 ? " · " + card._blogTitle2 : "")));
-      } else {
-        db.hidden = true;
-      }
-    }
-    /* 예상 수수료 티어 — 가격×3% 계산식일 뿐 실제 요율이 아니다(카테고리마다 다름) */
-    var tier = $("dTier");
-    if(tier){
-      if(card._price > 0){
-        tier.textContent = "예상 수수료 3% 기준 약 " + won(Math.round(card._price * 0.03)) + "원 · 실제 요율은 카테고리마다 달라요";
-        tier.hidden = false;
-      } else {
-        tier.textContent = "";
-        tier.hidden = true;
-      }
-    }
     syncDetailToggles();
     var slot = $("detailLinks");
     if(slot){ slot.textContent = ""; park(card, slot); }
@@ -2377,32 +2057,7 @@ var DATA = {
     closeSheet(compareBackEl);
   }
 
-  /* ── 도구 시트 · 직접 복사 시트 ─────────────────────────────── */
-  var toolsBackEl = $("toolsBack");
-  var manualBackEl = $("manualBack");
-  function renderTools(){
-    setText($("toolsVisibleN"), visibleCards.length + "개");
-    setText($("toolsSavedN"), savedCount() + "개");
-    setText($("toolsDisc"), DISCLOSURE);
-    var bv = $("cpBulkVisible"); if(bv) bv.disabled = visibleCards.length === 0;
-    var bs = $("cpBulkSaved"); if(bs) bs.disabled = savedCount() === 0;
-    /* 스레드 추천 1순위 — 지금 필터와 상관없이 전체에서 스레드 추천순 맨 앞 */
-    var top = topThreadCard();
-    var ti = $("toolsThreadInfo");
-    if(ti){
-      ti.textContent = top ? ("1순위 " + top._title + " · 예상 수수료 3% 가정 약 " + won(Math.round(top._price * 0.03)) + "원") : "고단가 상품이 아직 없어요";
-    }
-    var bt = $("cpThreadTop"); if(bt) bt.disabled = !top;
-    var b3 = $("cpThreadTop3"); if(b3) b3.disabled = threadSorted().length === 0;
-    setText($("toolsThreadN"), Math.min(3, threadSorted().length) + "개");
-  }
-  function openManual(text){
-    var ta = $("manualText");
-    if(ta) ta.value = text || "";
-    openSheet(manualBackEl, $("manualSheet"), document.activeElement);
-    try{ if(ta){ ta.focus(); ta.select(); } }catch(e){}
-  }
-  function closeManual(){ closeSheet(manualBackEl); }
+  /* ── 시트 닫기 공통 ─────────────────────────────────────────── */
   function closeTopSheet(){
     var top = sheetStack.length ? sheetStack[sheetStack.length-1].back : null;
     if(!top) return;
@@ -2453,7 +2108,7 @@ var DATA = {
     });
     var dealMore = $("dealMore");
     if(dealMore) dealMore.addEventListener("click", function(){
-      state.q = ""; state.price = "all"; state.cat = "all"; state.mood = "thread"; state.savedOnly = false; state.recentOnly = false;
+      state.q = ""; state.price = "all"; state.cat = "all"; state.mood = "premium"; state.savedOnly = false; state.recentOnly = false;
       var inpD = $("q"); if(inpD) inpD.value = "";
       save(); apply();
       var gd = $("grid"); if(gd && gd.scrollIntoView){ try{ gd.scrollIntoView({ behavior: "smooth", block: "start" }); }catch(e){ gd.scrollIntoView(); } }
@@ -2468,8 +2123,6 @@ var DATA = {
     document.addEventListener("click", function(e){
       var t = e.target;
       if(!t || !t.closest) return;
-      var tst = t.closest(".tstyle");
-      if(tst){ setThreadStyle(tst.getAttribute("data-tstyle") || "honest"); return; }
       var sv = t.closest(".save");
       if(sv){ var sc = sv.closest(".card"); if(sc){ toggleSave(sc); } return; }
       var tl = t.closest(".tool");
@@ -2511,32 +2164,10 @@ var DATA = {
   }
 
   function bindSheets(){
-    if($("copyDisc")) $("copyDisc").addEventListener("click", function(){ doCopy(DISCLOSURE, null, "고지문구를 복사했어요"); });
-    if($("openTools")) $("openTools").addEventListener("click", function(){ renderTools(); openSheet(toolsBackEl, $("toolsSheet"), this); });
-    if($("toolsClose")) $("toolsClose").addEventListener("click", function(){ closeSheet(toolsBackEl); });
-    if(toolsBackEl) toolsBackEl.addEventListener("click", function(e){ if(e.target === toolsBackEl) closeSheet(toolsBackEl); });
-    if($("cpDisc2")) $("cpDisc2").addEventListener("click", function(){ doCopy(DISCLOSURE, null, "고지문구를 복사했어요"); });
-    if($("cpBulkVisible")) $("cpBulkVisible").addEventListener("click", function(){ doCopy(bulkText(visibleCards), null, "보이는 상품 " + visibleCards.length + "개를 복사했어요"); });
-    if($("cpBulkSaved")) $("cpBulkSaved").addEventListener("click", function(){ doCopy(bulkText(savedList()), null, "담은 상품 " + savedCount() + "개를 복사했어요"); });
-    if($("cpThreadTop")) $("cpThreadTop").addEventListener("click", function(){
-      var top = topThreadCard();
-      if(!top){ toast("고단가 상품이 없어요", true); return; }
-      doCopy(threadText(top, state.threadStyle), this, "스레드 홍보글을 복사했어요");
-    });
-    if($("cpThreadTop3")) $("cpThreadTop3").addEventListener("click", function(){
-      if(!threadSorted().length){ toast("고단가 상품이 없어요", true); return; }
-      doCopy(threadTop3Text(state.threadStyle), null, "스레드 추천 3개 홍보글을 복사했어요");
-    });
-
     if($("detailClose")) $("detailClose").addEventListener("click", closeDetail);
     if(detailBackEl) detailBackEl.addEventListener("click", function(e){ if(e.target === detailBackEl) closeDetail(); });
-    if($("cpThread")) $("cpThread").addEventListener("click", function(){ if(currentCard) doCopy(threadText(currentCard, state.threadStyle), this, "스레드 홍보글을 복사했어요"); });
-    if($("cpLink")) $("cpLink").addEventListener("click", function(){ if(currentCard) doCopy(cardUrl(currentCard), this, "링크가 복사됐어요"); });
-    if($("cpLinkDisc")) $("cpLinkDisc").addEventListener("click", function(){ if(currentCard) doCopy(linkDiscText(currentCard), this, "링크와 고지문구를 복사했어요"); });
-    if($("cpPromo")) $("cpPromo").addEventListener("click", function(){ if(currentCard) doCopy(promoText(currentCard), this, "홍보 문구를 복사했어요"); });
     if($("dSave")) $("dSave").addEventListener("click", function(){ if(currentCard) toggleSave(currentCard); });
     if($("dCmp")) $("dCmp").addEventListener("click", function(){ if(currentCard) toggleCmp(currentCard); });
-    if($("cpManual")) $("cpManual").addEventListener("click", function(){ if(currentCard) openManual(promoText(currentCard)); });
 
     if($("compareClose")) $("compareClose").addEventListener("click", closeCompare);
     if(compareBackEl) compareBackEl.addEventListener("click", function(e){ if(e.target === compareBackEl) closeCompare(); });
@@ -2556,8 +2187,6 @@ var DATA = {
       renderCmpBar();
       if(currentCard) syncDetailToggles();
     });
-    if($("manualClose")) $("manualClose").addEventListener("click", closeManual);
-    if(manualBackEl) manualBackEl.addEventListener("click", function(e){ if(e.target === manualBackEl) closeManual(); });
 
     document.addEventListener("keydown", function(e){
       if(e.key === "Escape" && sheetStack.length){ e.preventDefault(); closeTopSheet(); return; }
@@ -2657,8 +2286,6 @@ var DATA = {
   }
   function restore(){
     try{
-      var ts = lsGet(TSTYLE_KEY);
-      if(ts && VALID_TSTYLE[ts]) state.threadStyle = ts;
       var q = sessionStorage.getItem(SKEY + "q");
       if(q){ state.q = q; var qi = $("q"); if(qi) qi.value = q; }
       var c = sessionStorage.getItem(SKEY + "cat");
@@ -2681,9 +2308,9 @@ var DATA = {
     }catch(e){}
   }
   function resetAll(){
-    state.q = ""; state.cat = "all"; state.price = "all"; state.mood = "all"; state.sort = "rec"; state.savedOnly = false; state.recentOnly = false;
+    state.q = ""; state.cat = "all"; state.price = "all"; state.mood = "all"; state.sort = "premium"; state.savedOnly = false; state.recentOnly = false;
     var q = $("q"); if(q) q.value = "";
-    var ss = $("sort"); if(ss) ss.value = "rec";
+    var ss = $("sort"); if(ss) ss.value = "premium";
     save();
     apply();
   }
@@ -2705,7 +2332,6 @@ var DATA = {
 
   /* ── 시작 ────────────────────────────────────────────────────── */
   restore();
-  syncThreadStyles();
   setText($("updated"), (DATA && DATA.updatedText) || "매일 오전 갱신");
   var sortInit = $("sort"); if(sortInit) sortInit.value = state.sort;
   bind();
