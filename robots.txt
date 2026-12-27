@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /coupang-curation/
+Sitemap: https://rudvh1016-gif.github.io/coupang-curation/sitemap.xml
