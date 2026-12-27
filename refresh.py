@@ -242,9 +242,9 @@ def brand_prices(prices, manual=False):
 
 def add_devices(fixed, prices, existing):
     patterns = {
-        'galaxy-phone': r'^삼성(?:전자)?\s*갤럭시\s*S\d{2}.*자급제',
-        'galaxy-book': r'^삼성(?:전자)?\s*갤럭시\s*북\s*\d+',
-        'iphone': r'^Apple\s+(?:\d{4}\s+)?(?:아이폰|iPhone)\s*\d{2}.*자급제',
+        'galaxy-phone': r'^삼성(?:전자)?\s*(?:20\d{2}\s+)?갤럭시\s*S\d{2}.*자급제',
+        'galaxy-book': r'^삼성(?:전자)?\s*(?:20\d{2}\s+)?갤럭시\s*북\s*\d+',
+        'iphone': r'^Apple\s+(?:정품\s+)?(?:\d{4}\s+)?(?:아이폰|iPhone)\s*\d{2}.*자급제',
     }
     used = {m[1] for c in fixed.values() if (m := re.search(r'data-device="([a-z-]+)"', c))}
     for key, row in prices.items():
@@ -252,7 +252,7 @@ def add_devices(fixed, prices, existing):
             continue
         title = row['productName']
         kind = next((k for k, pat in patterns.items() if k not in used and re.search(pat, title, re.I)), None)
-        if not kind or len(title) > 110 or not re.search(r'\d+\s*(?:GB|TB)', title, re.I):
+        if not kind or len(title) > 110:
             continue
         if re.search(r'케이스|보호|필름|파우치|거치|키스킨|충전|배터리|호환|중고|리퍼|공기계|해외|렌탈|가개통|약정|개통|박스만|모형|특가|최저가|할인|%|수수료|홍보|https?://', title):
             continue
@@ -261,6 +261,8 @@ def add_devices(fixed, prices, existing):
         except (OSError, Unavailable, ValueError, Image.DecompressionBombError):
             continue
         card = daily_card(key, dict(row, categoryName='가전디지털'), picture)
+        description = {'iphone': '아이폰 자급제', 'galaxy-book': '갤럭시북', 'galaxy-phone': '갤럭시 자급제'}[kind]
+        card = card.replace('class="point">가전디지털', 'class="point">' + description)
         card = card.replace('data-gold="1" data-daily="1"', f'data-gold="0" data-device="{kind}"')
         fixed[key[0]] = card
         used.add(kind)
@@ -273,6 +275,10 @@ def update_brands(source):
     brand_prices(prices, manual=True)
     if not prices:
         raise Unavailable('no verified brand results')
+    for row in prices.values():
+        title = row['productName']
+        if re.fullmatch(r'[가-힣a-zA-Z0-9 ()+.,_-]{1,100}', title):
+            print('Device candidate:', title)
     fixed = dict(existing)
     add_devices(fixed, prices, existing)
     changed = 0

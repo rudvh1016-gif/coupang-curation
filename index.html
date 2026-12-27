@@ -1685,6 +1685,12 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
 #limitForm input {width:100%;min-width:0;height:44px;font:inherit;font-size:16px;border:0;border-bottom:.5px solid var(--line);margin-right:6px;text-align:right}
 #limitForm button {padding:0 12px;background:var(--ink);color:white;font-size:14px}
 #limitForm button:disabled {background:var(--soft);color:var(--sub)}
+@supports (grid-template-rows:subgrid) {
+  #grid {row-gap:0}
+  #grid .card {display:grid;grid-row:span 7;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr);margin-bottom:26px}
+  #grid .card .point {margin-bottom:0}
+  #grid .card .review {align-self:start}
+}
 </style>
 </head>
 <body>
@@ -4296,7 +4302,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   // Compare the same KST calendar days only. Never label a previous price as a list price.
   const drops=()=>cards.filter(c=>c.saving && dateOf(c)===localDay()).sort((a,b)=>b.saving-a.saving||b.drop-a.drop);
   const zones=['apple','galaxy'];
-  const familyOf=c=>/^Apple\s/i.test(c.full)?'apple':/^삼성(?:전자)?\s*갤럭시/.test(c.full)?'galaxy':'';
+  const familyOf=c=>/^Apple\s/i.test(c.full)?'apple':/^삼성(?:전자)?\s*(?:20\d{2}\s+)?갤럭시/.test(c.full)?'galaxy':'';
   const decline=c=>dateOf(c)===localDay() && c.drop ? c.drop/Number(c.el.dataset.prior):0;
   const steep=c=>decline(c)>=.15 && c.drop>=1000;
   const fallText=c=>'전일 대비 '+Math.floor(c.drop*100/Number(c.el.dataset.prior))+'% ↓';
@@ -4720,6 +4726,11 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     pressed($('budget'),!!price.value || custom);
     const zone=zones.includes(category);
     $('zoneNote').hidden=!zone;
+    if (zone) {
+      const fallingNow=sets[category].some(c=>decline(c)>0);
+      $('zoneNote').firstChild.nodeValue=sort.value?'가격은 각 상품의 확인 시각 기준 ':
+        fallingNow?'같은 옵션의 전일 대비 하락률 기준 ':'전일 대비 하락이 확인된 상품이 없어요 ';
+    }
     sort.options[0].textContent=zone?'하락률순':'추천순';
     for (const b of $('budgets').querySelectorAll('[data-price-filter]')) pressed(b,!custom && b.dataset.priceFilter===price.value);
     $('clear').hidden=!q.value;
