@@ -160,7 +160,7 @@ def evidence(card, row, previous=None):
     card = re.sub(r' data-(?:best|feed|position)="[^"]*"', '', card, count=3)
     if not row:
         return card
-    card = re.sub(r' data-(?:prior|prior-day)="[^"]*"', '', card, count=2)
+    card = re.sub(r' data-(?:prior|prior-day|opening|opened)="[^"]*"', '', card, count=2)
     attrs = []
     if row.get('best'):
         attrs.extend([('best', row['best']), ('feed', row['feed'])])
@@ -172,9 +172,16 @@ def evidence(card, row, previous=None):
         old = datetime.fromisoformat(STAMP.search(prev)[1]).astimezone(KST).date()
         amount = int(re.search(r'data-price="(\d+)"', prev)[1])
         if old == day:
+            # Preserve the day's first observation through repeated intraday refreshes.
+            opened = STAMP.search(prev)[1]
+            opening = re.search(r'data-opening="(\d+)" data-opened="([^"]+)"', prev)
+            if opening and opening[2][:10] == day.isoformat():
+                amount, opened = int(opening[1]), opening[2]
             prior = re.search(r'data-prior="(\d+)" data-prior-day="([0-9-]+)"', prev)
             if prior:
                 amount, old = int(prior[1]), datetime.fromisoformat(prior[2]).date()
+            elif amount > 0 and opened < row['checked']:
+                attrs.extend([('opening', amount), ('opened', opened)])
         if (day - old).days == 1 and amount > 0:
             attrs.extend([('prior', amount), ('prior-day', old.isoformat())])
     extra = ''.join(f' data-{k}="{html.escape(str(v))}"' for k, v in attrs)
