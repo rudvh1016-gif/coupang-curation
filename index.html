@@ -601,7 +601,7 @@
   ]
 }</script>
 <style>
-/* 개오 상품 추천 v3.5 */
+/* 개오 상품 추천 v3.6 */
 :root {
   color-scheme:light dark;
   --bg:#fff; --ink:#191a20; --sub:#585b65; --soft:#f4f5f8; --line:rgba(36,40,55,.21);
@@ -771,14 +771,6 @@ dialog .notice {margin:4px 0 0}
   .entries:has(>:nth-child(3)) time {margin-bottom:10px}
 }
 @media(min-width:960px) {
-  .intro {display:grid;grid-template-columns:1fr auto;align-items:center}
-  .schedule {justify-self:end}
-  .paid {grid-column:1/-1}
-  main {display:grid;grid-template-columns:1fr 460px;column-gap:22px}
-  main>:not(#search,.filters) {grid-column:1/-1}
-  #search {grid-column:1;grid-row:2}
-  .filters {grid-column:2;grid-row:2}
-  nav {margin:14px 0 4px;gap:10px}
   #grid {grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
   .results {margin-top:16px}
   .card h3 button {min-height:46px;text-wrap:pretty}
@@ -787,7 +779,7 @@ dialog .notice {margin:4px 0 0}
   strong {font-size:22px}
 }
 @media(hover:hover) {
-  button:hover:not(.cta,.show,.save,.compare),#reviews a:hover {color:var(--blue)}
+  button:hover:not(.cta,.show,.save,.compare,#pair,#nextPair,.alternative),#reviews a:hover {color:var(--blue)}
   .cta:hover {filter:brightness(.92)}
   .show:hover {box-shadow:inset 0 0 0 1px var(--line)}
 }
@@ -799,48 +791,186 @@ dialog .notice {margin:4px 0 0}
   select {font-size:12px;padding-left:8px}
   .point {font-size:11.8px}
 }
+/* A pair from the catalog, with a live difference computed from the two confirmed prices. */
+#spotlight {display:flex;align-items:stretch;position:relative;border-radius:20px;isolation:isolate;background:linear-gradient(115deg,#e6efff,#f2f5ff 65%,#e1ebfd);color:#172945;margin-top:12px}
+#spotlight[data-slide="1"],#spotlight[data-slide="3"] {background:linear-gradient(115deg,#f4eee4,#fbf8f3 68%,#efe6d9);color:#372c21}
+#pair {display:flex;flex:1;justify-content:space-between;text-align:left;gap:0;padding:0 0 0 14px;min-width:0;border-radius:inherit}
+.story {display:grid;gap:4px;flex:1;min-width:0;justify-items:start;padding:12px 0}
+.eyebrow,.difference {display:flex;align-items:center;gap:4px;font-size:12px;font-weight:600;white-space:nowrap}
+.eyebrow {color:#164e9f}
+.eyebrow svg {width:15px;height:15px}
+.story b {font-size:18px;letter-spacing:-.055em;line-height:1.28;text-wrap:balance}
+.duo {display:flex;width:42%;align-items:center;justify-content:center;pointer-events:none}
+.duo .thumb {width:58%;transform:translateY(-6%);mix-blend-mode:multiply}
+.duo .thumb+.thumb {margin-left:-18%;transform:translateY(7%)}
+#nextPair {align-self:center;position:relative}
+#nextPair svg {width:17px;height:17px}
+.difference::after {content:"";width:5px;height:5px;transform:rotate(-45deg);border-right:1.5px solid;border-bottom:1.5px solid;margin-left:2px}
+#nextPair::before {content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(255,255,255,.7);z-index:-1}
+#history[aria-pressed=true] {background:var(--tint)}
+#search {margin-top:12px}
+#search input::placeholder {font-size:14px}
+.intro {padding:12px 0 0;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;column-gap:4px}
+.intro .schedule {font-size:12px;gap:4px;margin:0;white-space:nowrap}
+.intro h1 {font-size:20px}
+.intro .paid {margin-top:6px;flex-basis:100%}
+#criteria {font-size:13px;line-height:1.6;font-weight:550;color:var(--blue);padding-top:10px}
+#terms.stale {font-weight:600;color:var(--ink)}
+#recovery {font-size:14px;color:var(--sub);margin:8px 0 12px}
+#relax {background:var(--tint);color:var(--blue);padding-inline:16px;display:flex;margin:0 auto}
+#miniatures {display:flex;align-items:center;flex:none;padding-left:6px}
+#miniatures .thumb {width:32px;border-radius:8px;mix-blend-mode:normal;box-shadow:0 0 0 1px white,0 0 0 1.5px var(--line)}
+#miniatures .thumb+.thumb {margin-left:-7px}
+#clearCompare {min-width:60px;color:var(--sub);font-size:13px}
+#tray {width:min(368px,calc(100% - 24px))}
+#tray:not([hidden])~#top {bottom:calc(84px + env(safe-area-inset-bottom))}
+#summary {padding:13px 16px;border-radius:16px;background:var(--tint);margin-bottom:14px}
+#summary p {font-size:13px;color:var(--sub)}
+#summary strong {color:var(--blue);font-size:24px}
+#summary strong+p {margin-top:5px;text-wrap:pretty;color:var(--ink)}
+#alternatives {border-top:.5px solid var(--line);margin-top:17px;padding-top:14px}
+#alternatives h3 {font-size:16px;margin-bottom:5px}
+.alternative {display:grid;grid-template-columns:54px 1fr auto;width:100%;text-align:left;align-items:center;gap:12px;padding:9px 0}
+.alternative+.alternative {border-top:.5px solid var(--line);border-radius:0}
+.alternative .thumb {border-radius:10px;mix-blend-mode:normal}
+.alternative b,.alternative>span:last-child {font-size:14px;line-height:1.4}
+.alternative>span:nth-child(2)>span {display:block;font-size:12px;color:var(--sub);margin-top:3px}
+.alternative>span:last-child {text-align:right;font-weight:650;white-space:nowrap}
+.alternative>span:last-child span {display:block;color:var(--blue);font-size:12px;margin-top:4px}
+#shareSelection {width:100%;color:var(--blue);margin-top:10px;background:var(--soft);font-weight:600;font-size:14px}
+#shareSelection svg {width:17px}
+#manualShare {text-align:center}
+#manualShare input {width:100%;padding:13px;background:var(--soft);border-radius:10px;margin:14px 0}
+#manualShare input:focus {box-shadow:0 0 0 2px var(--blue)}
+#manualShare button {background:var(--blue);color:var(--onblue);min-width:100px}
+#reviews a b {line-height:1.55}
+@media(max-width:649px) {
+  .bar {min-height:50px;gap:0}
+  .intro .schedule svg {display:none}
+  .intro .paid {line-height:1.4}
+  #search {height:46px;margin-top:10px}
+  nav {margin:6px -4px}
+  nav button {height:57px}
+  .results {margin:4px 0 0}
+  #terms {margin-bottom:10px;font-size:12px;line-height:1.35}
+  .filters {gap:5px}
+  .card .show {aspect-ratio:1.13}
+  .card .price {margin-top:5px}
+  .review {font-size:13px}
+}
+@media(max-width:375px) {
+  .intro {padding-top:9px}
+  .intro h1 {font-size:18px}
+  .intro .schedule {font-size:11.5px}
+  #search {margin-top:8px;height:44px}
+  .story {padding:10px 0;gap:3px}
+  .story b {font-size:16px}
+  #spotlight {margin-top:9px;border-radius:16px}
+  #terms:not(.stale) {font-size:11.5px}
+  .card h3 {margin-top:5px}
+  .duo {width:40%}
+  #pair {padding-left:12px}
+}
+@media(min-width:650px) {
+  .intro {padding-top:20px}
+  .intro h1 {font-size:28px}
+  .intro .schedule {font-size:14px}
+  #spotlight {min-height:156px}
+  .duo {width:min(42%,300px);padding-block:15px}
+  #pair {padding-left:30px;gap:12px}
+  #nextPair {margin-right:8px}
+  .story {gap:9px}
+  .story b {font-size:26px}
+  .eyebrow,.difference {font-size:14px}
+  .difference {font-weight:500}
+  #search input::placeholder {font-size:16px}
+  .card .review {font-size:14px}
+}
+@media(min-width:960px) {
+  main {display:grid;grid-template-columns:1.05fr 1fr;column-gap:36px}
+  main>:not(.welcome,#spotlight) {grid-column:1/-1}
+  .welcome {align-self:center;padding:22px 0}
+  .intro {display:block;padding:0}
+  .intro h1 {font-size:32px}
+  .intro .schedule {margin-top:6px}
+  .intro .paid {font-size:13px;margin-top:10px}
+  #spotlight {margin:22px 0;min-height:172px}
+  #spotlight[hidden]+nav {margin-top:0}
+  main:not(:has(#spotlight:not([hidden]))) .welcome {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+  .story b {font-size:clamp(22px,2.1vw,28px)}
+  .duo {width:44%;padding-block:12px}
+  #search {margin-top:18px}
+  nav {margin:0 0 14px;gap:10px;border-block:.5px solid var(--line);padding-block:8px}
+  main .filters {width:min(47%,505px);max-width:none;grid-column:1/-1;justify-self:end;position:relative;z-index:1}
+  main section[aria-labelledby=heading] {margin-top:-44px}
+  main section[aria-labelledby=heading] .results {margin:0 50% 0 0}
+  #criteria:not([hidden]) {padding:8px 0 0}
+  #criteria:not([hidden])+.results {margin-top:6px}
+  #terms {margin:3px 0 16px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .duo .thumb {animation:reveal .24s ease-out both}
+  @keyframes reveal {from {opacity:0;translate:6px 0}}
+  .save[aria-pressed=true] svg {animation:like .23s ease-out}
+  @keyframes like {50% {transform:scale(1.22)}}
+}
 </style>
 </head>
 <body>
-<svg class="symbols" aria-hidden="true" width="0" height="0"><symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 13h-17L5 8ZM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21 3.9 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.1 8L12 21Z"/></symbol><symbol id="icon-search" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM16 16l5 5"/></symbol><symbol id="icon-compare" viewBox="0 0 24 24"><path d="M3 5h7v14H3zM14 5h7v14h-7z"/></symbol><symbol id="icon-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol><symbol id="icon-up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></symbol><symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-all" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="icon-audio" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h5v8H5a2 2 0 0 1-2-2zM21 13h-5v8h3a2 2 0 0 0 2-2z"/></symbol><symbol id="icon-digital" viewBox="0 0 24 24"><path d="M4 5h16v12H4zM2 20h20"/></symbol><symbol id="icon-living" viewBox="0 0 24 24"><path d="M5 10V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 1 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM5 19v2M19 19v2"/></symbol><symbol id="icon-food" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/></symbol><symbol id="icon-more" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1"/></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2"/></symbol></svg>
+<svg class="symbols" aria-hidden="true" width="0" height="0"><symbol id="icon-bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 13h-17L5 8ZM9 10V6a3 3 0 0 1 6 0v4"/></symbol><symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21 3.9 13A5.7 5.7 0 0 1 12 5a5.7 5.7 0 0 1 8.1 8L12 21Z"/></symbol><symbol id="icon-search" viewBox="0 0 24 24"><path d="M17 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0ZM16 16l5 5"/></symbol><symbol id="icon-compare" viewBox="0 0 24 24"><path d="M3 5h7v14H3zM14 5h7v14h-7z"/></symbol><symbol id="icon-out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol><symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol><symbol id="icon-share" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M5 12v9h14v-9"/></symbol><symbol id="icon-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></symbol><symbol id="icon-up" viewBox="0 0 24 24"><path d="m5 14 7-7 7 7"/></symbol><symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="icon-all" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="icon-audio" viewBox="0 0 24 24"><path d="M3 14v-2a9 9 0 0 1 18 0v2M3 13h5v8H5a2 2 0 0 1-2-2zM21 13h-5v8h3a2 2 0 0 0 2-2z"/></symbol><symbol id="icon-digital" viewBox="0 0 24 24"><path d="M4 5h16v12H4zM2 20h20"/></symbol><symbol id="icon-living" viewBox="0 0 24 24"><path d="M5 10V7a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M2 12a2 2 0 0 1 4 0v3h12v-3a2 2 0 1 1 4 0v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM5 19v2M19 19v2"/></symbol><symbol id="icon-food" viewBox="0 0 24 24"><path d="M3 9h14v5a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6zM17 10h2a3 3 0 0 1 0 6h-2M7 3v2M12 3v2"/></symbol><symbol id="icon-more" viewBox="0 0 24 24"><path d="M5 12h.1M12 12h.1M19 12h.1"/></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2"/></symbol><symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M20 10a8.2 8.2 0 1 0-1.4 7.2M20 4v6h-6"/></symbol></svg>
 <header>
   <div class="wrap bar">
     <div class="brand"><span><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-bag"/></svg></span>개오 상품 추천</div>
+    <button id="history" aria-label="최근 본 상품" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-clock"/></svg></button>
     <button id="share" aria-label="페이지 공유"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-share"/></svg></button>
     <button id="saved" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-heart"/></svg>찜 <span id="total">0</span></button>
   </div>
 </header>
 <main class="wrap">
+  <div class="welcome">
   <div class="intro">
-    <h1>직접 추린 쿠팡 추천 <em>90개</em></h1>
-    <p class="schedule"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-clock"/></svg>매일 07:45 갱신 <span>·</span> 가격 변동 가능</p>
+    <h1>직접 추린 <em>90개</em></h1>
+    <p class="schedule"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-clock"/></svg>매일 07:45 갱신 · 가격 변동 가능</p>
     <p class="paid">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
   <form role="search" id="search">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg><input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="100" placeholder="상품명, 브랜드, 모델명 검색" aria-label="상품 검색" enterkeyhint="search">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-search"/></svg><input type="search" id="q" autocomplete="off" spellcheck="false" maxlength="100" placeholder="상품명 또는 예산 검색 · 10만원 이하 헤드폰" aria-label="상품 검색" enterkeyhint="search">
     <button type="button" id="clear" hidden aria-label="검색어 지우기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-close"/></svg></button>
   </form>
+  </div>
+  <section id="spotlight" aria-label="바로 비교할 상품" hidden>
+    <button id="pair" aria-haspopup="dialog">
+      <span class="story">
+        <span class="eyebrow"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-compare"/></svg>한눈에 비교</span>
+        <b id="pairTitle" aria-live="polite"></b>
+        <span class="difference" id="pairPrice"></span>
+      </span>
+      <span class="duo" aria-hidden="true"></span>
+    </button>
+    <button id="nextPair" aria-label="다음 비교 보기" title="다음 비교 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-rotate"/></svg></button>
+  </section>
   <nav aria-label="상품 카테고리"><button data-category="all" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-all"/></svg>전체</button><button data-category="audio" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-audio"/></svg>음향</button><button data-category="digital" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-digital"/></svg>디지털</button><button data-category="living" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-living"/></svg>리빙·가전</button><button data-category="food" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-food"/></svg>푸드·커피</button><button id="more" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-more"/></svg>더보기</button></nav>
   <div class="filters">
     <label><select id="price" aria-label="가격대">
       <option value="">가격대</option><option value="low">3만원 이하</option><option value="mid" label="3~10만원">3만원 초과~10만원 이하</option><option value="high" label="10~50만원">10만원 초과~50만원 미만</option><option value="top">50만원 이상</option>
     </select><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></label>
     <label><select id="theme" aria-label="상품 모아보기">
-      <option value="">모아보기</option><option value="review">리뷰 있음</option><option value="recent">최근 본</option><option value="rocket">로켓배송</option><option value="hot">인기</option><option value="winter">겨울·계절</option><option value="gift">선물·집들이</option><option value="home">원룸·자취</option><option value="work">업무·디지털</option><option value="plus">프리미엄</option><option value="new">최근 추천</option>
+      <option value="">모아보기</option><option value="review">리뷰 있음</option><option value="recent">최근 본</option><option value="rocket">로켓배송</option><option value="winter">겨울·계절</option><option value="gift">선물·집들이</option><option value="home">원룸·자취</option><option value="work">업무·디지털</option><option value="plus">프리미엄</option>
     </select><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></label>
     <label><select id="sort" aria-label="정렬">
       <option value="">추천순</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option><option value="review">리뷰 우선</option><option value="new">최신 등록순</option><option value="cat">분류순</option>
     </select><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></label>
   </div>
   <section aria-labelledby="heading">
+    <div id="criteria" aria-live="polite" hidden></div>
     <div class="results">
-      <h2 id="heading" aria-live="polite">주목할 상품 <small>90개</small></h2>
+      <h2 id="heading" tabindex="-1" aria-live="polite">주목할 상품 <small>90개</small></h2>
       <button id="compareSaved" hidden aria-haspopup="dialog">찜 비교</button>
       <button id="reset" hidden>초기화</button>
       <button id="showReviews">리뷰 모음 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-down"/></svg></button>
     </div>
-    <p class="notice">제휴 상품 · 카드 할인, 와우, 옵션에 따라 가격이 달라져요.</p>
-    <div id="empty" hidden><h3>조건에 맞는 상품이 없어요</h3><button id="again">전체 상품 보기</button></div>
+    <p class="notice" id="terms">카드·와우·옵션에 따라 가격이 달라질 수 있어요.</p>
+    <div id="empty" hidden><h3>조건에 맞는 상품이 없어요</h3><p id="recovery"></p><button id="relax" hidden></button><button id="again">전체 상품 보기</button></div>
     <div id="grid">
     <!-- CARDS:BEGIN -->
     <article id="p6557157200" class="card" data-pid="6557157200" data-cat="audio" data-price="375690" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="로켓배송 · 무료배송" data-reviews="rev170">
@@ -856,7 +986,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>375,690원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/a/jEyeBgIjO8" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="소니 WH-1000XM5 헤드폰 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="소니 WH-1000XM5 헤드폰 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="소니 WH-1000XM5 헤드폰 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p8017178132" class="card" data-pid="8017178132" data-cat="food" data-price="71080" data-first="2026-12-27" data-gold="0" data-moods="gift home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -886,7 +1016,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>4,912,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9410700446&amp;itemId=27961799447&amp;vendorItemId=96352702350&amp;traceid=V0-153-bcd4dbeef310e351&amp;requestid=20261226180807458015772381&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 맥북 프로 16 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 맥북 프로 16 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="Apple 맥북 프로 16 맥북 구매 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>맥북 구매 가이드</button>
     </article>
     <article id="p7164345502" class="card" data-pid="7164345502" data-cat="beauty" data-price="24730" data-first="2026-12-26" data-gold="1" data-moods="hot winter" data-ship="로켓배송" data-reviews="">
       <div class="photo">
@@ -931,7 +1061,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>315,180원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/a/jEyeBlVHk4" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 에어팟 프로 3 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 에어팟 프로 3 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="Apple 에어팟 프로 3 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p5124455949" class="card" data-pid="5124455949" data-cat="desk" data-price="199000" data-first="2026-12-27" data-gold="0" data-moods="hot home work" data-ship="판매처 배송" data-reviews="">
       <div class="photo">
@@ -1006,7 +1136,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>323,900원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/a/jEyeBs3Iom" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 갤럭시 버즈4 프로 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 갤럭시 버즈4 프로 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="삼성 갤럭시 버즈4 프로 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p8391635007" class="card" data-pid="8391635007" data-cat="pet" data-price="41510" data-first="2026-12-27" data-gold="0" data-moods="hot" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1036,7 +1166,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>806,550원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9439896192&amp;itemId=29518868286&amp;vendorItemId=96425689764&amp;traceid=V0-153-4930d416638ff3d7&amp;requestid=20261227075150823250027399&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 에어팟 맥스 2 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 에어팟 맥스 2 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 에어팟 맥스 2 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9796437184" class="card" data-pid="9796437184" data-cat="digital" data-price="5328000" data-first="2026-12-26" data-gold="0" data-moods="plus new work" data-ship="로켓배송" data-reviews="rev191 rev189">
       <div class="photo">
@@ -1051,7 +1181,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>5,328,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9796437184&amp;itemId=29333159978&amp;vendorItemId=96247153281&amp;traceid=V0-153-4a88e7c9f3faddd1&amp;requestid=20261226181602310076579119&amp;token=31850C%7CGM&amp;pt=0&amp;slot=3" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 맥북 프로 16 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 맥북 프로 16 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="Apple 맥북 프로 16 맥북 구매 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>맥북 구매 가이드</button>
     </article>
     <article id="p8603929492" class="card" data-pid="8603929492" data-cat="living" data-price="703470" data-first="2026-12-27" data-gold="0" data-moods="plus new home" data-ship="로켓배송 · 무료배송" data-reviews="rev190">
       <div class="photo">
@@ -1066,7 +1196,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>703,470원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8603929492&amp;itemId=24949570681&amp;vendorItemId=91960066542&amp;traceid=V0-153-24cb32713a8f7224&amp;requestid=20261224120858833293916265&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=4" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="LG 퓨리케어 오브제컬렉션 플러스 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="LG 퓨리케어 오브제컬렉션 플러스 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="LG 퓨리케어 오브제컬렉션 플러스 다이슨 HJ10 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>다이슨 HJ10 리뷰</button>
     </article>
     <article id="p8640263453" class="card" data-pid="8640263453" data-cat="food" data-price="799900" data-first="2026-12-27" data-gold="0" data-moods="plus new home" data-ship="로켓배송 · 무료배송" data-reviews="rev149">
       <div class="photo">
@@ -1081,7 +1211,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>799,900원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8640263453&amp;itemId=25073624822&amp;vendorItemId=92077647567&amp;traceid=V0-153-f8fb950c0e034b4d&amp;requestid=20261222120328274219959454&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="필립스 라떼고 5000 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="필립스 라떼고 5000 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="필립스 라떼고 5000 홈카페 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>홈카페 가이드</button>
     </article>
     <article id="p8882805356" class="card" data-pid="8882805356" data-cat="beauty" data-price="499000" data-first="2026-12-27" data-gold="0" data-moods="plus" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1156,7 +1286,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>949,520원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9101195352&amp;itemId=26754387884&amp;vendorItemId=93725386144&amp;traceid=V0-153-7844603eb3c0146d&amp;requestid=20261227085216960204052331&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="바워스앤윌킨스 Px8 S2 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="바워스앤윌킨스 Px8 S2 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="바워스앤윌킨스 Px8 S2 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9795141916" class="card" data-pid="9795141916" data-cat="digital" data-price="3137000" data-first="2026-12-26" data-gold="0" data-moods="plus new work" data-ship="로켓배송" data-reviews="rev191 rev189">
       <div class="photo">
@@ -1171,7 +1301,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>3,137,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9795141916&amp;itemId=29328465526&amp;vendorItemId=96242709923&amp;traceid=V0-153-9866a4e71fa4068d&amp;requestid=20261227075149217078445126&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 맥북 프로 14 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 맥북 구매 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>맥북 구매 가이드</button>
     </article>
     <article id="p9731663816" class="card" data-pid="9731663816" data-cat="living" data-price="620250" data-first="2026-12-27" data-gold="0" data-moods="plus home" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1201,7 +1331,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>459,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/a/jGc3wNkWDA" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="필립스 라떼고 2200 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="필립스 라떼고 2200 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="필립스 라떼고 2200 홈카페 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>홈카페 가이드</button>
     </article>
     <article id="p9637213194" class="card" data-pid="9637213194" data-cat="beauty" data-price="400900" data-first="2026-12-27" data-gold="0" data-moods="plus" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1261,7 +1391,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>899,900원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9138803623&amp;itemId=26900439907&amp;vendorItemId=95561891784&amp;traceid=V0-153-b2ea5aec8bb57cd6&amp;requestid=20261227085216960204052331&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="바워스앤윌킨스 제플린 프로 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="바워스앤윌킨스 제플린 프로 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="바워스앤윌킨스 제플린 프로 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9140128274" class="card" data-pid="9140128274" data-cat="digital" data-price="3962990" data-first="2026-12-26" data-gold="0" data-moods="plus new work" data-ship="로켓배송" data-reviews="rev191 rev189">
       <div class="photo">
@@ -1276,7 +1406,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>3,962,990원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9140128274&amp;itemId=27961799020&amp;vendorItemId=94919837749&amp;traceid=V0-153-53cc82de5adc2f57&amp;requestid=20261227075149217078445126&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 맥북 프로 14 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 맥북 구매 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>맥북 구매 가이드</button>
     </article>
     <article id="p8008818204" class="card" data-pid="8008818204" data-cat="living" data-price="930000" data-first="2026-12-27" data-gold="0" data-moods="plus gift home" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1306,7 +1436,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>229,730원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/a/jGc3wX9KnI" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="드롱기 뉴데디카 EC685 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="드롱기 뉴데디카 EC685 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="드롱기 뉴데디카 EC685 홈카페 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>홈카페 가이드</button>
     </article>
     <article id="p8873191635" class="card" data-pid="8873191635" data-cat="beauty" data-price="205000" data-first="2026-12-27" data-gold="0" data-moods="" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1366,7 +1496,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>737,700원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9194414698&amp;itemId=27137399258&amp;vendorItemId=96459491697&amp;traceid=V0-153-b4e8eb6957cf455f&amp;requestid=20261227085215177269130130&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="보스 콰이어트 컴포트 울트라 2 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="보스 콰이어트 컴포트 울트라 2 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="보스 콰이어트 컴포트 울트라 2 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9796437085" class="card" data-pid="9796437085" data-cat="digital" data-price="4566000" data-first="2026-12-26" data-gold="0" data-moods="plus new work" data-ship="로켓배송" data-reviews="rev191 rev189">
       <div class="photo">
@@ -1381,7 +1511,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>4,566,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9796437085&amp;itemId=29333159629&amp;vendorItemId=96247153077&amp;traceid=V0-153-0858d6e7ab8bb8b2&amp;requestid=20261227075149217078445126&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 맥북 프로 14 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 맥북 프로 14 맥북 구매 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>맥북 구매 가이드</button>
     </article>
     <article id="p8707431315" class="card" data-pid="8707431315" data-cat="living" data-price="199000" data-first="2026-12-27" data-gold="0" data-moods="new home" data-ship="무료배송" data-reviews="rev190">
       <div class="photo">
@@ -1396,7 +1526,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>199,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8707431315&amp;itemId=25287307866&amp;vendorItemId=92282812506&amp;traceid=V0-153-e98fa729c4a2c40a&amp;requestid=20261224120858833293916265&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 블루스카이 3100 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 블루스카이 3100 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="삼성 블루스카이 3100 다이슨 HJ10 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>다이슨 HJ10 리뷰</button>
     </article>
     <article id="p7496138686" class="card" data-pid="7496138686" data-cat="food" data-price="99900" data-first="2026-12-27" data-gold="0" data-moods="home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1456,7 +1586,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>606,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9689168986&amp;itemId=28977595442&amp;vendorItemId=95907078870&amp;traceid=V0-153-a529233c3b0d77ec&amp;requestid=20261227085216074247563186&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="마샬 스탠모어 4 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="마샬 스탠모어 4 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="마샬 스탠모어 4 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9128871055" class="card" data-pid="9128871055" data-cat="digital" data-price="2285890" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="로켓배송 · 무료배송" data-reviews="rev177">
       <div class="photo">
@@ -1471,7 +1601,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>2,285,890원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9128871055&amp;itemId=26858997025&amp;vendorItemId=93828703180&amp;traceid=V0-153-a4f4695f39a48e0a&amp;requestid=20261227085217862147297976&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 아이패드 프로 13 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 아이패드 프로 13 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 아이패드 프로 13 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
     <article id="p7298125487" class="card" data-pid="7298125487" data-cat="living" data-price="357710" data-first="2026-12-27" data-gold="0" data-moods="plus new home" data-ship="로켓배송 · 무료배송" data-reviews="rev190">
       <div class="photo">
@@ -1486,7 +1616,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>357,710원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=7298125487&amp;itemId=27774962882&amp;vendorItemId=94735366302&amp;traceid=V0-153-18e29e0ce2b36ab3&amp;requestid=20261224120858833293916265&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=3" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="LG 퓨리케어 360도 Hit 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="LG 퓨리케어 360도 Hit 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="LG 퓨리케어 360도 Hit 다이슨 HJ10 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>다이슨 HJ10 리뷰</button>
     </article>
     <article id="p8114968257" class="card" data-pid="8114968257" data-cat="food" data-price="19410" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
@@ -1546,7 +1676,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>673,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9083477024&amp;itemId=26686559320&amp;vendorItemId=93658639944&amp;traceid=V0-153-49204dfd8de898bc&amp;clickBeacon=1dd84410-0184-11f2-bf97-235e682f9f53%7E3&amp;requestid=20261227082854931257001313&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="젠하이저 HDB 630 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="젠하이저 HDB 630 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="젠하이저 HDB 630 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9128870883" class="card" data-pid="9128870883" data-cat="digital" data-price="1705880" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="로켓배송 · 무료배송" data-reviews="rev177">
       <div class="photo">
@@ -1561,7 +1691,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>1,705,880원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9128870883&amp;itemId=26858996360&amp;vendorItemId=93828702536&amp;traceid=V0-153-943bb9bcb6eae0c9&amp;requestid=20261227085217862147297976&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="Apple 아이패드 프로 11 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="Apple 아이패드 프로 11 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="Apple 아이패드 프로 11 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
     <article id="p9047595182" class="card" data-pid="9047595182" data-cat="living" data-price="349000" data-first="2026-12-27" data-gold="0" data-moods="plus home" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1621,7 +1751,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>445,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9689168988&amp;itemId=28977595445&amp;vendorItemId=95907078873&amp;traceid=V0-153-d08d03c8f23106d9&amp;requestid=20261227085216074247563186&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=6" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="마샬 액톤 4 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="마샬 액톤 4 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="마샬 액톤 4 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9729248207" class="card" data-pid="9729248207" data-cat="digital" data-price="1191500" data-first="2026-12-27" data-gold="0" data-moods="plus work" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
@@ -1651,7 +1781,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>358,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8370745580&amp;itemId=24015372082&amp;vendorItemId=91206887335&amp;traceid=V0-153-5a45801677ce72ea&amp;clickBeacon=d855ab50-fcd6-11f1-9d78-b34f30d80cd3%7E3&amp;requestid=20261221093830756164732597&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=3" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="나비엔 온수매트 슬림 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="나비엔 온수매트 슬림 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="나비엔 온수매트 슬림 온열 매트 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>온열 매트 가이드</button>
     </article>
     <article id="p8274982913" class="card" data-pid="8274982913" data-cat="food" data-price="13320" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
@@ -1711,7 +1841,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>1,899,700원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9750641107&amp;itemId=29196395376&amp;vendorItemId=96116991974&amp;traceid=V0-153-29197e32947c7a2f&amp;clickBeacon=c7978880-fe7d-11f1-9fdf-2d4da872172f%7E3&amp;requestid=20261223120559789289147545&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=2" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 갤럭시 탭 S12 Ultra 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 갤럭시 탭 S12 Ultra 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="삼성 갤럭시 탭 S12 Ultra 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
     <article id="p6784715012" class="card" data-pid="6784715012" data-cat="living" data-price="52820" data-first="2026-12-27" data-gold="0" data-moods="home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1771,7 +1901,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>99,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9098816501&amp;itemId=26746616365&amp;vendorItemId=93717768312&amp;traceid=V0-153-06b882f1f55ca960&amp;clickBeacon=9248ba70-fceb-11f1-afba-cedd46eb8bba%7E3&amp;requestid=20261221120652613133307056&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="낫싱 CMF 헤드폰 프로 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="낫싱 CMF 헤드폰 프로 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="낫싱 CMF 헤드폰 프로 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9643649197" class="card" data-pid="9643649197" data-cat="digital" data-price="369000" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="판매처 배송" data-reviews="rev141">
       <div class="photo">
@@ -1786,7 +1916,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>369,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9643649197&amp;itemId=28817607267&amp;vendorItemId=95752446132&amp;traceid=V0-153-069019dadeff1dfb&amp;clickBeacon=c8512150-fb58-11f1-a508-68d11d147ec7%7E3&amp;requestid=20261219120336109283190284&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=4" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 뷰피니티 S7 모니터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 뷰피니티 S7 모니터 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="삼성 뷰피니티 S7 모니터 모니터 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>모니터 가이드</button>
     </article>
     <article id="p8010818457" class="card" data-pid="8010818457" data-cat="living" data-price="97770" data-first="2026-12-27" data-gold="0" data-moods="home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1846,7 +1976,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>99,900원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=6835811813&amp;itemId=17335563321&amp;vendorItemId=92128464616&amp;traceid=V0-153-29e2934b1e948e86&amp;clickBeacon=7c065560-fceb-11f1-a243-9322aa627a1c%7E3&amp;requestid=20261221120615323108265394&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="앤커 사운드코어 SPACE Q45 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="앤커 사운드코어 SPACE Q45 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="앤커 사운드코어 SPACE Q45 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p8803783353" class="card" data-pid="8803783353" data-cat="digital" data-price="394000" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="로켓배송 · 무료배송" data-reviews="rev141">
       <div class="photo">
@@ -1861,7 +1991,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>394,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8803783353&amp;itemId=25638063017&amp;vendorItemId=91672882264&amp;traceid=V0-153-9c60d9aac648f99a&amp;requestid=20261219120333804225070667&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="LG 울트라 모니터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="LG 울트라 모니터 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="LG 울트라 모니터 모니터 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>모니터 가이드</button>
     </article>
     <article id="p9079344777" class="card" data-pid="9079344777" data-cat="living" data-price="89800" data-first="2026-12-27" data-gold="0" data-moods="hot winter home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -1921,7 +2051,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>89,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8499384169&amp;itemId=24602583169&amp;vendorItemId=91614039846&amp;traceid=V0-153-2b3daca871d61931&amp;requestid=20261221120654184147742353&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="낫싱 Ear (a) 이어폰 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="낫싱 Ear (a) 이어폰 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="낫싱 Ear (a) 이어폰 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p9794558505" class="card" data-pid="9794558505" data-cat="digital" data-price="239000" data-first="2026-12-27" data-gold="0" data-moods="hot home work" data-ship="판매처 배송" data-reviews="">
       <div class="photo">
@@ -1996,7 +2126,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>79,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9716545475&amp;itemId=29075113375&amp;vendorItemId=96001152756&amp;traceid=V0-153-97780149ccebfa93&amp;requestid=20261221120621150041680519&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=9" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="소니 데일리 헤드폰 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="소니 데일리 헤드폰 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="소니 데일리 헤드폰 헤드폰·이어폰 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>헤드폰·이어폰 리뷰</button>
     </article>
     <article id="p8561452848" class="card" data-pid="8561452848" data-cat="digital" data-price="459000" data-first="2026-12-27" data-gold="0" data-moods="plus new work" data-ship="로켓배송 · 무료배송" data-reviews="rev177">
       <div class="photo">
@@ -2011,7 +2141,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>459,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8561452848&amp;itemId=24793854244&amp;vendorItemId=91801649834&amp;traceid=V0-153-8e3df0f2f93939ec&amp;requestid=20261223120603587024443481&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="레노버 Idea Tab Pro 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="레노버 Idea Tab Pro 리뷰 보기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>리뷰 보기</button>
+      <button class="review" data-action="review" aria-label="레노버 Idea Tab Pro 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
     <article id="p8938973449" class="card" data-pid="8938973449" data-cat="living" data-price="18580" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
@@ -2056,7 +2186,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>429,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9643499600&amp;itemId=28817109392&amp;vendorItemId=90384798648&amp;traceid=V0-153-60b4d5470e26e081&amp;requestid=20261225120642412069992272&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 M5 TV 모니터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 M5 TV 모니터 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="삼성 M5 TV 모니터 모니터 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>모니터 가이드</button>
     </article>
     <article id="p7196702728" class="card" data-pid="7196702728" data-cat="living" data-price="12260" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
@@ -2101,7 +2231,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>99,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9616513607&amp;itemId=28714102303&amp;vendorItemId=95654777239&amp;traceid=V0-153-39bf5a402f35b8a3&amp;clickBeacon=cac4b960-fb58-11f1-bfd8-e247079ea09e%7E3&amp;requestid=20261219120340200005149721&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="에비크 포터블 모니터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="에비크 포터블 모니터 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="에비크 포터블 모니터 모니터 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>모니터 가이드</button>
     </article>
     <article id="p9150828084" class="card" data-pid="9150828084" data-cat="living" data-price="27900" data-first="2026-12-27" data-gold="0" data-moods="winter home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -2146,7 +2276,7 @@ dialog .notice {margin:4px 0 0}
       <p class="price"><strong>99,000원</strong> 확인가</p>
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=25873809&amp;itemId=100680839&amp;vendorItemId=96464070251&amp;traceid=V0-153-f63e48dd5dd5d36a&amp;clickBeacon=c797af90-fe7d-11f1-babf-e45c7f64c8e9%7E3&amp;requestid=20261223120559789289147545&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=5" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 갤럭시 탭 A6 10.1 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
-      <button class="review" data-action="review" aria-label="삼성 갤럭시 탭 A6 10.1 관련 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>관련 리뷰</button>
+      <button class="review" data-action="review" aria-label="삼성 갤럭시 탭 A6 10.1 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
     <article id="p341516332" class="card" data-pid="341516332" data-cat="living" data-price="28000" data-first="2026-12-27" data-gold="0" data-moods="winter home" data-ship="무료배송" data-reviews="">
       <div class="photo">
@@ -2214,6 +2344,7 @@ dialog .notice {margin:4px 0 0}
   <p>표시 가격은 <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51</time> 확인 기준입니다. 카드 할인, 와우 회원가, 옵션, 쿠폰과 배송비에 따라 실제 결제 금액이 달라질 수 있습니다.</p>
 </footer>
 <div id="tray" hidden>
+  <div id="miniatures" aria-hidden="true"></div>
   <button id="clearCompare">비우기</button>
   <button id="openCompare" class="cta" aria-haspopup="dialog">비교하기</button>
 </div>
@@ -2224,11 +2355,19 @@ dialog .notice {margin:4px 0 0}
 </dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <div class="bar"><h2 id="sheetTitle">상품 정보</h2><button data-close aria-label="닫기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-close"/></svg></button></div>
-  <button id="backCompare" hidden>‹ 비교로 돌아가기</button>
+  <button id="backCompare" hidden>‹ 돌아가기</button>
+  <div id="summary" hidden></div>
   <div id="content"></div>
+  <section id="alternatives" hidden></section>
+  <button id="shareSelection"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-share"/></svg> <span>상품 공유</span></button>
   <p class="paid">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   <p class="notice">확인가와 실제 결제 금액은 카드·와우·옵션에 따라 달라질 수 있어요.</p>
   <div id="feedback" role="status"></div>
+</dialog>
+<dialog id="manualShare" aria-labelledby="shareTitle">
+  <h2 id="shareTitle">공유할 주소</h2>
+  <div></div>
+  <form method="dialog"><button>닫기</button></form>
 </dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -2238,6 +2377,7 @@ dialog .notice {margin:4px 0 0}
   const grid = $('grid'), sheet = $('sheet'), categories = $('categories');
   const q = $('q'), price = $('price'), theme = $('theme'), sort = $('sort');
   const key = 'coupangCuration.';
+  const format = amount => amount.toLocaleString('ko-KR')+'원';
   const cats = new Map([...categories.querySelectorAll('[data-category]')].map(b => [b.dataset.category,b.textContent]));
   const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s.,·\-—_()/]+/g,'');
   const ranges = {low:n=>n<=30000,mid:n=>n>30000 && n<=100000,high:n=>n>100000 && n<500000,top:n=>n>=500000};
@@ -2247,6 +2387,7 @@ dialog .notice {margin:4px 0 0}
     new:(a,b)=>b.first.localeCompare(a.first), cat:(a,b)=>a.category.localeCompare(b.category,'ko')
   };
   let category = 'all', savedOnly = false, current = null, toastTimer, sessionOnly = false;
+  let returnState=null, sheetList=[], preview=false, sheetHistory=[], featured=0, anchorOpened=false;
   const pressed = (el,value) => el.setAttribute('aria-pressed',String(value));
   function status(text) {
     clearTimeout(toastTimer);
@@ -2297,6 +2438,68 @@ dialog .notice {margin:4px 0 0}
       saved:read('save',pid)==='1',recent:Number(read('recent',pid)) || 0,compare:read('cmp',pid)==='1'};
   });
   const byNode = new Map(cards.map(c=>[c.el,c]));
+  const byId = new Map(cards.map(c=>[c.pid,c]));
+  // Product families stay explicit: a speaker should never be recommended as an alternative to earbuds.
+  const families=[
+    ['헤드폰','6557157200 9439896192 9101195352 9194414698 9083477024 9098816501 6835811813 9716545475 9402694501'],
+    ['무선 이어폰','9024163013 9309807812 7650874882 8499384169 9181779721'],
+    ['블루투스 스피커','9138803623 9689168986 9689168988 8401737748'],
+    ['노트북','9410700446 9796437184 9795141916 9140128274 9796437085'],
+    ['태블릿','9128871055 9128870883 9750641107 9794558505 8561452848 25873809'],
+    ['공기청정기','8603929492 8707431315 7298125487'],
+    ['에어프라이어','8010818457 7723142959'],
+    ['커피머신','8017178132 8640263453 6988367390 9183839442 7496138686'],
+    ['에어랩','9373762249 8882805356'],
+    ['청소기','9731663816 8008818204 9047595182'],
+    ['인체공학 키보드','5124455949 7714243386'],
+    ['마우스','1203630018 6011227725'],
+    ['고양이 사료','8391635007 8615130283'],
+    ['모니터','9643649197 8803783353 9643499600 9616513607'],
+    ['전동칫솔','9637213194 8873191635 6136644207'],
+    ['보습 로션','7164345502 9039379842'],
+    ['온열 매트','8370745580 9079344777 9150828084'],
+    ['향수','8326486064 9781688009']
+  ];
+  for (const [name,pids] of families) {
+    const group=pids.split(' ').map(pid=>byId.get(pid)).filter(Boolean);
+    for (const c of group) {
+      c.family=name;
+      c.search+='|'+normalize(name);
+      c.similar=group.filter(other=>other!==c)
+        .sort((a,b)=>Math.abs(a.price-c.price)-Math.abs(b.price-c.price));
+    }
+  }
+  const features=[
+    ['애플과 보스 헤드폰','9439896192','9194414698',''],
+    ['에어프라이어 용량별 비교','7723142959','8010818457','홈플래닛은 3.9L, 쿠쿠는 8L예요. 두 제품의 용량 차이는 4.1L입니다.'],
+    ['공기청정기 면적별 비교','8707431315','7298125487','표기된 사용 면적은 삼성 블루스카이 33.1㎡, LG 퓨리케어 62㎡예요.'],
+    ['마샬 스피커 두 모델','9689168988','9689168986','액톤 4와 스탠모어 4 모두 블루투스 스피커예요.'],
+    ['아이패드 프로 11과 13','9128870883','9128871055','두 상품 모두 2025년형 M5 모델이에요. 저장 용량과 연결 방식에 따라 결제 금액이 달라질 수 있어요.']
+  ].map(([title,a,b,note])=>({title,list:[byId.get(a),byId.get(b)],note}))
+    .filter(entry=>entry.list.every(Boolean));
+  function photo(c) {
+    const thumb=c.el.querySelector('.thumb').cloneNode(true);
+    const img=thumb.querySelector('img');
+    if (img) { img.loading='eager'; img.alt=''; }
+    return thumb;
+  }
+  function priceGap(list) {
+    const values=list.map(c=>c.price);
+    return Math.max(...values)-Math.min(...values);
+  }
+  function drawFeature() {
+    if (!features.length) return;
+    const {title,list}=features[featured];
+    $('pairTitle').textContent=title;
+    $('pairPrice').textContent='확인가 차이 '+format(priceGap(list));
+    $('pair').setAttribute('aria-label',title+' · '+$('pairPrice').textContent+' · 비교 보기');
+    $('pair').querySelector('.duo').replaceChildren(...list.map(photo));
+    $('nextPair').hidden=features.length<2;
+    $('spotlight').dataset.slide=String(featured);
+  }
+  $('nextPair').onclick=()=>{ featured=(featured+1)%features.length; drawFeature(); };
+  $('pair').onclick=()=>openView(features[featured].list,true,false);
+
   const compared = cards.filter(c=>c.compare).slice(0,3);
   function sync(c) {
     pressed(c.saveBtn,c.saved);
@@ -2320,8 +2523,9 @@ dialog .notice {margin:4px 0 0}
   function syncTray() {
     $('total').textContent=cards.filter(c=>c.saved).length;
     $('tray').hidden=!compared.length;
-    $('openCompare').textContent='비교하기 ('+compared.length+'/3)';
-    $('top').hidden=window.scrollY<650 || compared.length>0;
+    $('openCompare').textContent=compared.length===1?'비교 상품 고르기':'비교하기 ('+compared.length+'/3)';
+    $('miniatures').replaceChildren(...compared.map(photo));
+    $('top').hidden=window.scrollY<650;
   }
   function recent(c) {
     c.recent=Date.now();
@@ -2334,31 +2538,107 @@ dialog .notice {margin:4px 0 0}
     if (t==='rocket') return c.ship.includes('로켓배송');
     return c.moods.includes(t);
   }
+  function snapshot() {
+    return [q.value,category,price.value,theme.value,sort.value,savedOnly];
+  }
+  function loadState(data) {
+    if (!Array.isArray(data)) return;
+    const [text,cat,p,t,s,only]=data;
+    q.value=typeof text==='string'?text.slice(0,100):'';
+    category=cats.has(cat)?cat:'all';
+    for (const [el,v] of [[price,p],[theme,t],[sort,s]]) {
+      el.value=Array.from(el.options).some(o=>o.value===v)?v:'';
+    }
+    savedOnly=only===true;
+  }
   function remember() {
     try {
-      sessionStorage.setItem(key+'v35',JSON.stringify([q.value,category,price.value,theme.value,sort.value,savedOnly]));
-    } catch { /* Browsing works without session storage. */ }
+      sessionStorage.setItem(key+'v36',JSON.stringify({view:snapshot(),previous:returnState}));
+    } catch { /* The page works without storage. */ }
   }
   function restore() {
     try {
-      const [text,cat,p,t,s,only] = JSON.parse(sessionStorage.getItem(key+'v35') || '[]');
-      if (typeof text==='string') q.value=text.slice(0,100);
-      if (cats.has(cat)) category=cat;
-      for (const [el,v] of [[price,p],[theme,t],[sort,s]]) {
-        if (Array.from(el.options).some(o=>o.value===v)) el.value=v;
-      }
-      savedOnly=only===true;
-    } catch { /* Ignore an unavailable or malformed session. */ }
+      const data=JSON.parse(sessionStorage.getItem(key+'v36')||'null');
+      loadState(data?.view||JSON.parse(sessionStorage.getItem(key+'v35')||'null'));
+      if (Array.isArray(data?.previous)) returnState=data.previous;
+    } catch { /* Skip invalid sessions. */ }
+  }
+  function toggleShelf(which) {
+    const on=which==='saved'?savedOnly:theme.value==='recent';
+    if (on) {
+      loadState(returnState||[]);
+      returnState=null;
+    } else {
+      if (!savedOnly && theme.value!=='recent') returnState=snapshot();
+      loadState(['','all','',which==='recent'?'recent':'','',which==='saved']);
+    }
+    render();
+  }
+  // Parse only explicit won expressions. Model numbers (e.g. WH-1000XM5) remain search terms.
+  function parseQuery(text) {
+    let min=0,max=Infinity;
+    const korean=s=>Number(s.replaceAll(',',''));
+    const clean=text.normalize('NFKC')
+      .replace(/(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)\s*만\s*원/g,'$1만원 이상 $2만원 이하')
+      .replace(/(\d[\d,]*(?:\.\d+)?)\s*(만|천)?\s*원\s*(이상|이하|미만|초과|대|까지|부터)?/g,(_,n,u,op)=>{
+        const unit=u==='만'?10000:u==='천'?1000:1;
+        const amount=Math.round(korean(n)*unit);
+        if (!Number.isSafeInteger(amount)) return _;
+        if (op==='이상'||op==='부터'||op==='초과') min=Math.max(min,amount+Number(op==='초과'));
+        else if (op==='대') {
+          min=Math.max(min,amount);
+          max=Math.min(max,amount+unit-1);
+        } else max=Math.min(max,amount-Number(op==='미만'));
+        return ' ';
+      }).trim();
+    return {min,max,clean,tokens:clean.split(/\s+/).map(normalize).filter(Boolean)};
+  }
+  function updateCriteria({min,max}) {
+    const labels=[];
+    if (min || max!==Infinity) {
+      if (min && max!==Infinity) labels.push(format(min)+' ~ '+format(max));
+      else labels.push(min?format(min)+' 이상':format(max)+' 이하');
+    }
+    if (price.value) labels.push(price.selectedOptions[0].textContent);
+    $('criteria').hidden=!labels.length;
+    $('criteria').textContent=labels.join(' · ');
+  }
+  function matches(c,budget,tokens,skip='') {
+    return (skip==='scope' || ((!savedOnly || c.saved) && matchesTheme(c,theme.value))) &&
+      (skip==='category' || category==='all' || (category==='goldbox'?c.gold:c.cat===category)) &&
+      (skip==='price' || ((!price.value || ranges[price.value](c.price)) && c.price>=budget.min && c.price<=budget.max)) &&
+      tokens.every(t=>c.search.includes(t));
+  }
+  function recovery(budget,tokens) {
+    const relax=$('relax');
+    relax.hidden=true;
+    $('recovery').textContent='';
+    if (savedOnly && !cards.some(c=>c.saved)) {
+      $('recovery').textContent='상품 사진의 하트를 누르면 여기에 모여요.';
+      return;
+    }
+    for (const [field,label,change] of [
+      ['price','가격 조건 해제',()=>{ price.value=''; q.value=budget.clean; }],
+      ['category','전체 카테고리에서 보기',()=>{category='all';}],
+      ['scope','모아보기 해제',()=>{ savedOnly=false; theme.value=''; returnState=null; }]
+    ]) {
+      const candidates=cards.filter(c=>matches(c,budget,tokens,field));
+      if (!candidates.length) continue;
+      const from=Math.min(...candidates.map(c=>c.price));
+      $('recovery').textContent=field==='price'?'다른 조건에 맞는 상품은 '+format(from)+'부터 있어요.':'나머지 조건에 맞는 상품이 '+candidates.length+'개 있어요.';
+      relax.hidden=false;
+      relax.textContent=label+' ('+candidates.length+'개)';
+      relax.onclick=()=>{ change(); render(); $('heading').focus({preventScroll:true}); };
+      return;
+    }
   }
   let order='';
   function render() {
-    const tokens=q.value.trim().split(/\s+/).map(normalize).filter(Boolean);
-    const inRange=ranges[price.value];
+    const budget=parseQuery(q.value);
+    const tokens=budget.tokens;
     let count=0;
     for (const c of cards) {
-      const show=(!savedOnly || c.saved) && (!inRange || inRange(c.price)) &&
-        (category==='all' || (category==='goldbox'?c.gold:c.cat===category)) &&
-        matchesTheme(c,theme.value) && tokens.every(t=>c.search.includes(t));
+      const show=matches(c,budget,tokens);
       if (c.el.hidden===show) c.el.hidden=!show;
       if (show) count++;
     }
@@ -2372,22 +2652,34 @@ dialog .notice {margin:4px 0 0}
       list.forEach((c,i)=>{ if (grid.children[i]!==c.el) grid.insertBefore(c.el,grid.children[i]); });
       order=nextOrder;
     }
+    // Start loading above-the-fold matches as soon as the result set changes.
+    let urgent=0;
+    for (const card of grid.children) {
+      if (card.hidden) continue;
+      const image=card.querySelector('img[loading="lazy"]');
+      if (image) image.loading='eager';
+      if (++urgent===4) break;
+    }
     for (const b of document.querySelectorAll('[data-category]')) pressed(b,b.dataset.category===category);
     const extra=!document.querySelector('nav [data-category="'+category+'"]');
     pressed($('more'),extra);
     pressed($('saved'),savedOnly);
     for (const el of [price,theme,sort]) el.classList.toggle('active',!!el.value);
     $('clear').hidden=!q.value;
+    pressed($('history'),theme.value==='recent');
     const narrowed=!!(q.value || category!=='all' || price.value || theme.value || savedOnly);
     $('reset').hidden=!(narrowed || sort.value);
     $('showReviews').hidden=!$('reset').hidden;
     $('compareSaved').hidden=!(savedOnly && count>=2 && count<=3);
-    const heading=savedOnly?'찜한 상품':category!=='all'?cats.get(category):q.value?'검색 결과':narrowed || sort.value?'상품 목록':'주목할 상품';
+    const heading=savedOnly?'찜한 상품':theme.value==='recent'?'최근 본 상품':category!=='all'?cats.get(category):q.value?'검색 결과':narrowed || sort.value?'상품 목록':'주목할 상품';
+    $('spotlight').hidden=narrowed || !!sort.value || !features.length;
+    updateCriteria(budget);
     const number=document.createElement('small');
     number.textContent=count+'개';
     $('heading').replaceChildren(heading+' ',number);
     $('empty').hidden=count!==0;
     if (!count) {
+      recovery(budget,tokens);
       $('empty').querySelector('h3').textContent=savedOnly && !cards.some(c=>c.saved)?'아직 찜한 상품이 없어요':
         theme.value==='recent' && !cards.some(c=>c.recent)?'아직 본 상품이 없어요':'조건에 맞는 상품이 없어요';
     }
@@ -2397,6 +2689,7 @@ dialog .notice {margin:4px 0 0}
   function reset(only=false) {
     q.value=price.value=theme.value=sort.value='';
     category='all';
+    returnState=null;
     savedOnly=only;
     render();
   }
@@ -2416,8 +2709,7 @@ dialog .notice {margin:4px 0 0}
     store(c,'cmp',c.compare?1:null);
     sync(c);
     syncTray();
-    if (!compared.length) $('backCompare').hidden=true;
-    if (sheet.open && !current) {
+    if (sheet.open && !current && !preview) {
       if (compared.length) showSheet(null,true);
       else sheet.close();
     } else if (sheet.open) status(c.compare?'비교에 추가했어요':'비교에서 뺐어요');
@@ -2432,20 +2724,86 @@ dialog .notice {margin:4px 0 0}
     if (type==='detail') b.setAttribute('aria-label',c.name+' 상세 보기');
     return b;
   }
+  // Previewing a curated pair or shared list never overwrites the visitor's comparison tray.
+  function openView(list,temporary,detail) {
+    if (!list.length) return;
+    if (sheet.open) {
+      sheetHistory.push({list:sheetList,temporary:preview,detail:!!current,top:sheet.scrollTop});
+    } else sheetHistory=[];
+    paintSheet(list,temporary,detail);
+  }
   function showSheet(item,refresh=false) {
-    const fromCompare=!!item && sheet.open && !current;
-    $('backCompare').hidden=!fromCompare;
+    if (refresh) paintSheet(compared,false,false);
+    else openView(item?[item]:compared,false,!!item);
+  }
+  function showSummary(list) {
+    const summary=$('summary');
+    summary.hidden=list.length<2;
+    summary.replaceChildren();
+    if (summary.hidden) return;
+    const title=document.createElement('p');
+    title.textContent=list.length===2?'두 상품의 확인가 차이':'가장 낮은 확인가와 높은 확인가 차이';
+    const gap=document.createElement('strong');
+    gap.textContent=format(priceGap(list));
+    summary.append(title,gap);
+    const match=features.find(f=>list.length===2 && f.list.every(c=>list.includes(c)));
+    if (match?.note) {
+      const note=document.createElement('p');
+      note.textContent=match.note;
+      keepUnits(note);
+      summary.append(note);
+    }
+  }
+  function showAlternatives(list) {
+    const box=$('alternatives');
+    box.replaceChildren();
+    const source=list[0];
+    const items=list.length===1?source.similar?.slice(0,2):null;
+    box.hidden=!items?.length;
+    if (box.hidden) return;
+    const title=document.createElement('h3');
+    title.textContent='다른 '+source.family+' 비교';
+    box.append(title);
+    for (const c of items) {
+      const b=document.createElement('button');
+      b.className='alternative';
+      const text=document.createElement('span');
+      const name=document.createElement('b');
+      name.textContent=c.name;
+      keepUnits(name);
+      const sub=document.createElement('span');
+      sub.textContent=c.point;
+      keepUnits(sub);
+      text.append(name,sub);
+      const amount=document.createElement('span');
+      amount.textContent=format(c.price);
+      const arrow=document.createElement('span');
+      arrow.textContent='비교 ›';
+      amount.append(arrow);
+      b.append(photo(c),text,amount);
+      b.onclick=()=>openView([source,c],true,false);
+      box.append(b);
+    }
+  }
+  function paintSheet(items,temporary,detail) {
+    const list=items.slice();
+    const item=detail?list[0]:null;
+    preview=temporary;
     current=item;
-    const list=item?[item]:compared;
+    sheetList=list;
+    $('backCompare').hidden=!sheetHistory.length;
+    $('backCompare').textContent=sheetHistory.at(-1)?.detail?'‹ 상품으로 돌아가기':'‹ 비교로 돌아가기';
+    $('shareSelection').querySelector('span').textContent=list.length>1?'비교 결과 공유':'상품 공유';
     const body=$('content');
     body.replaceChildren();
     body.className=item?'':'entries';
     $('feedback').textContent=$('toast').textContent='';
-    $('sheetTitle').textContent=item?'상품 상세':'상품 비교 ('+list.length+'/3)';
+    $('sheetTitle').textContent=item?'상품 상세':temporary?'한눈에 비교':'상품 비교 ('+list.length+'/3)';
+    showSummary(list);
     for (const c of list) {
       const entry=document.createElement('article');
       entry.className='entry';
-      const image=c.el.querySelector('.thumb').cloneNode(true);
+      const image=photo(c);
       const info=document.createElement('div');
       const name=document.createElement('h3');
       name.textContent=item?c.full:c.name;
@@ -2457,29 +2815,36 @@ dialog .notice {margin:4px 0 0}
       info.append(name,spec,c.el.querySelector('.price').cloneNode(true),c.el.querySelector('time').cloneNode(true));
       const actions=document.createElement('div');
       actions.className='actions';
-      if (item) actions.append(action(c,'save','찜하기'));
-      actions.append(action(c,'compare','비교'),action(c,'buy','쿠팡에서 보기','cta'));
+      if (item || temporary) actions.append(action(c,'save','찜하기'));
+      if (!temporary) actions.append(action(c,'compare','비교'));
+      actions.append(action(c,'buy','쿠팡에서 보기','cta'));
       if (!item) actions.append(action(c,'detail','상세 보기'));
       entry.append(image,info,actions);
-      if (item) c.reviews.forEach((a,i)=>entry.append(action(c,'review'+i,'관련 글 · '+a.textContent.trim(),'extra')));
-      for (const extra of entry.querySelectorAll('.extra')) keepUnits(extra);
+      if (item) {
+        for (const [i,link] of c.reviews.entries()) {
+          const extra=action(c,'review'+i,'관련 글 · '+link.textContent.trim(),'extra');
+          keepUnits(extra);
+          entry.append(extra);
+        }
+      }
       body.append(entry);
       sync(c);
     }
+    showAlternatives(list);
     if (!sheet.open) sheet.showModal();
-    if (!refresh) sheet.scrollTop=0;
+    sheet.scrollTop=0;
     sheet.querySelector('[data-close]').focus({preventScroll:true});
   }
   function run(c,type) {
     switch(type) {
       case 'save': toggleSave(c); break;
       case 'compare': toggleCompare(c); break;
-      case 'detail': recent(c); showSheet(c); break;
+      case 'detail': recent(c); openView([c],false,true); break;
       case 'buy': c.link.click(); break;
       case 'review':
         recent(c);
         if (c.reviews.length===1) c.reviews[0].click();
-        else showSheet(c);
+        else openView([c],false,true);
         break;
       default:
         if (type.startsWith('review')) c.reviews[Number(type.slice(6))]?.click();
@@ -2494,16 +2859,22 @@ dialog .notice {margin:4px 0 0}
   });
   $('content').addEventListener('click',e=>{
     const b=e.target.closest('[data-action]');
-    if (b) run(byNode.get($('p'+b.dataset.pid)),b.dataset.action);
+    if (b) run(byId.get(b.dataset.pid),b.dataset.action);
   });
-  $('backCompare').onclick=()=>showSheet(null);
+  $('backCompare').onclick=()=>{
+    const previous=sheetHistory.pop();
+    if (previous) {
+      const {list,temporary,detail,top}=previous;
+      if (!temporary && !detail && !compared.length) { sheet.close(); return; }
+      paintSheet(detail||temporary?list:compared,temporary,detail);
+      sheet.scrollTop=top;
+    }
+  };
   $('openCompare').onclick=()=>showSheet(null);
   $('compareSaved').onclick=()=>{
     const selection=cards.filter(c=>!c.el.hidden && c.saved);
     if (selection.length<2 || selection.length>3) return;
-    for (const c of compared.slice()) if (!selection.includes(c)) toggleCompare(c);
-    for (const c of selection) if (!c.compare) toggleCompare(c);
-    showSheet(null);
+    openView(selection,true,false);
   };
   $('clearCompare').onclick=()=>{
     for (const c of compared.splice(0)) { c.compare=false; store(c,'cmp',null); sync(c); }
@@ -2519,7 +2890,13 @@ dialog .notice {margin:4px 0 0}
     });
   }
   sheet.onclose=()=>{
-    if (current?.el.hidden || (!current && !compared.length)) $('saved').focus({preventScroll:true});
+    if (sheet.open) return;
+    if (current?.el.hidden || (!current && !preview && !compared.length)) $('saved').focus({preventScroll:true});
+    sheetList=[]; sheetHistory=[]; preview=false;
+    if (anchorOpened) {
+      anchorOpened=false;
+      try { history.replaceState(null,'',location.pathname+location.search); } catch {}
+    }
     current=null;
     $('content').replaceChildren();
   };
@@ -2535,17 +2912,60 @@ dialog .notice {margin:4px 0 0}
   $('clear').onclick=()=>{ q.value=''; render(); q.focus(); };
   for (const el of [price,theme,sort]) el.onchange=render;
   $('reset').onclick=$('again').onclick=()=>{ reset(); q.focus({preventScroll:true}); };
-  $('saved').onclick=()=>reset(!savedOnly);
+  $('saved').onclick=()=>toggleShelf('saved');
+  $('history').onclick=()=>toggleShelf('recent');
   $('showReviews').onclick=()=>{ $('reviewTitle').focus(); $('reviews').scrollIntoView(); };
   $('top').onclick=()=>{ window.scrollTo(0,0); $('share').focus({preventScroll:true}); };
-  window.addEventListener('scroll',()=>{ $('top').hidden=window.scrollY<650 || compared.length>0; },{passive:true});
-  $('share').onclick=async()=>{
-    const url=document.querySelector('[rel=canonical]').href;
+  window.addEventListener('scroll',()=>{ $('top').hidden=window.scrollY<650; },{passive:true});
+  async function shareSelection(list) {
+    const link=new URL(document.querySelector('[rel=canonical]').href);
+    if (list.length===1) link.hash='p'+list[0].pid;
+    if (list.length>1) link.hash='compare='+list.map(c=>c.pid).join(',');
+    const title=list.length?list.map(c=>c.name).join(' · '):document.title;
     try {
-      if (navigator.share) await navigator.share({title:document.title,url});
-      else { await navigator.clipboard.writeText(url); status('페이지 주소를 복사했어요'); }
-    } catch(e) { if (e.name!=='AbortError') status('브라우저의 공유 메뉴를 이용해 주세요'); }
-  };
+      if (navigator.share) await navigator.share({title,url:link.href});
+      else { await navigator.clipboard.writeText(link.href); status('공유할 주소를 복사했어요'); }
+    } catch (e) {
+      if (e.name!=='AbortError') {
+        const field=document.createElement('input');
+        field.value=link.href;
+        field.readOnly=true;
+        field.setAttribute('aria-label','공유 주소');
+        const modal=$('manualShare');
+        modal.querySelector('div').replaceChildren(field);
+        modal.showModal();
+        field.select();
+      }
+    }
+  }
+  $('share').onclick=()=>shareSelection([]);
+  $('shareSelection').onclick=()=>shareSelection(sheetList);
+  function followAnchor() {
+    const hash=location.hash.slice(1);
+    if (!hash) { if (anchorOpened && sheet.open) sheet.close(); return; }
+    if (!/^(p\d+|compare=\d+(,\d+){1,2})$/.test(hash)) return;
+    const detail=hash[0]==='p';
+    const ids=detail?[hash.slice(1)]:hash.slice(8).split(',');
+    const list=ids.map(id=>byId.get(id));
+    if (!list.every(Boolean) || new Set(ids).size!==list.length) {
+      status('현재 목록에 없는 상품이 포함돼 있어요.');
+      return;
+    }
+    if (detail) recent(list[0]);
+    anchorOpened=true;
+    sheetHistory=[];
+    paintSheet(list,!detail,detail);
+  }
+  function refreshTime() {
+    const stamp=cards[0]?.el.querySelector('time');
+    if (!stamp) return;
+    const age=Date.now()-Date.parse(stamp.dateTime);
+    if (age>86400000) {
+      document.querySelector('.schedule').textContent='최근 확인 '+stamp.textContent.replace(' 기준','');
+      $('terms').textContent='하루 이상 지난 확인가입니다. 쿠팡에서 현재 가격과 옵션을 확인하세요.';
+      $('terms').classList.add('stale');
+    }
+  }
   function missing(img) {
     if (img.matches('.thumb img')) {
       img.parentElement.classList.add('missing');
@@ -2555,9 +2975,12 @@ dialog .notice {margin:4px 0 0}
   document.addEventListener('error',e=>{ if (e.target instanceof HTMLImageElement) missing(e.target); },true);
   for (const img of document.querySelectorAll('.thumb img')) if (img.complete && !img.naturalWidth) missing(img);
   restore();
-  const anchor=document.getElementById(location.hash.slice(1));
-  if (anchor?.matches('.card')) { reset(); anchor.scrollIntoView(); }
-  else render();
+  drawFeature();
+  render();
+  followAnchor();
+  window.addEventListener('hashchange',followAnchor);
+  refreshTime();
+  document.addEventListener('visibilitychange',()=>{ if (!document.hidden) refreshTime(); });
 })();
 
 </script>
