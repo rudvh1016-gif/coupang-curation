@@ -2,7 +2,7 @@
 
 쿠팡에서 찾은 상품의 확인가와 옵션을 비교하고 관련 리뷰를 읽을 수 있는 정적 사이트입니다. 결제는 쿠팡에서 진행합니다.
 
-메인 사진은 가상의 성인 모델을 사용한 AI 연출 이미지입니다. 상품별 사진과 가격은 해당 상품 자료를 사용합니다. 한글 서체는 Pretendard Variable에서 필요한 글자를 추려 이름을 변경한 GAEO Sans입니다. 저작권 고지와 SIL Open Font License 전문을 HTML에 포함했습니다.
+상품별 사진과 가격은 해당 상품 자료를 사용합니다. 한글 서체는 Pretendard Variable에서 필요한 글자를 추려 이름을 변경한 GAEO Sans입니다. 저작권 고지와 SIL Open Font License 전문을 HTML에 포함했습니다.
 
 ## 배포
 
