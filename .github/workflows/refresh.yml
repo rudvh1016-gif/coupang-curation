@@ -1,9 +1,14 @@
 name: Daily Coupang catalog
 on:
   schedule:
-    # 22:45 UTC = 07:45 the following day in Asia/Seoul.
-    - cron: '45 22 * * *'
+    # Asia/Seoul 07:45, 12:45 and 19:45 (UTC+9).
+    - cron: '45 3,10,22 * * *'
   workflow_dispatch:
+    inputs:
+      brands_only:
+        description: Refresh brand devices without rotating the Goldbox collection
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
             "$RUNNER_TEMP/catalog/bin/pip" install --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r /dev/stdin
       - name: Read verified products and update only the static catalog
         env:
+          BRANDS_ONLY: ${{ inputs.brands_only && 'true' || 'false' }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
         run: '"$RUNNER_TEMP/catalog/bin/python" -B refresh.py'

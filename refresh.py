@@ -220,6 +220,79 @@ def link(card):
     return html.unescape(PRODUCT_LINK.search(card)[1])
 
 
+# Search on the runner only. Never substitute another option for an existing offer.
+def brand_prices(prices, manual=False):
+    hour = datetime.now(KST).hour
+    keywords = ['맥북 프로 16 M5 Pro', '갤럭시 S 자급제', '갤럭시북 프로']
+    if manual:
+        keywords.append('아이폰 자급제')
+    elif 11 <= hour < 17:
+        keywords = ['아이폰 자급제', '갤럭시 버즈 프로', '에어팟 맥스']
+    for keyword in keywords:
+        time.sleep(1)
+        try:
+            rows = fetch('search', keyword=keyword, limit=10)
+        except Unavailable as exc:
+            print(f'Brand search unavailable ({exc})')
+            return False
+        for key, product in verified(rows):
+            prices.setdefault(key, product)
+    return True
+
+
+def add_devices(fixed, prices, existing):
+    patterns = {
+        'galaxy-phone': r'^삼성(?:전자)?\s*갤럭시\s*S\d{2}.*자급제',
+        'galaxy-book': r'^삼성(?:전자)?\s*갤럭시\s*북\s*\d+',
+        'iphone': r'^Apple\s+(?:\d{4}\s+)?(?:아이폰|iPhone)\s*\d{2}.*자급제',
+    }
+    used = {m[1] for c in fixed.values() if (m := re.search(r'data-device="([a-z-]+)"', c))}
+    for key, row in prices.items():
+        if key[0] in existing or key[0] in fixed or row.get('position'):
+            continue
+        title = row['productName']
+        kind = next((k for k, pat in patterns.items() if k not in used and re.search(pat, title, re.I)), None)
+        if not kind or len(title) > 110 or not re.search(r'\d+\s*(?:GB|TB)', title, re.I):
+            continue
+        if re.search(r'케이스|보호|필름|파우치|거치|키스킨|충전|배터리|호환|중고|리퍼|공기계|해외|렌탈|가개통|약정|개통|박스만|모형|특가|최저가|할인|%|수수료|홍보|https?://', title):
+            continue
+        try:
+            picture = thumbnail(row.get('productImage'))
+        except (OSError, Unavailable, ValueError, Image.DecompressionBombError):
+            continue
+        card = daily_card(key, dict(row, categoryName='가전디지털'), picture)
+        card = card.replace('data-gold="1" data-daily="1"', f'data-gold="0" data-device="{kind}"')
+        fixed[key[0]] = card
+        used.add(kind)
+        print('Verified new device:', kind, key[0])
+
+
+def update_brands(source):
+    existing = get_cards(source)
+    prices = {}
+    brand_prices(prices, manual=True)
+    if not prices:
+        raise Unavailable('no verified brand results')
+    fixed = dict(existing)
+    add_devices(fixed, prices, existing)
+    changed = 0
+    for pid, card in existing.items():
+        row = prices.get(option(link(card)))
+        if row and 'data-gold="0"' in card and 'data-best=' not in card:
+            fixed[pid] = update_card(card, row, False)
+            changed += 1
+    body = ''.join('\n    ' + card for card in fixed.values())
+    start = source.index('    <!-- CARDS:BEGIN -->') + len('    <!-- CARDS:BEGIN -->')
+    result = metadata(source[:start] + body + '\n' + source[source.index(MARKER):], len(existing))
+    final = get_cards(result)
+    if (len(result.encode()) > 2_500_000 or STATIC_LINK.findall(source) != STATIC_LINK.findall(result)
+            or any(PRODUCT_LINK.search(final[pid])[1] != PRODUCT_LINK.search(c)[1] for pid, c in existing.items())
+            or any(os.environ[k] in result for k in ('COUPANG_ACCESS_KEY', 'COUPANG_SECRET_KEY'))):
+        raise ValueError('Brand catalog validation failed')
+    print(f'Exact matches: {changed}. Devices added: {len(final)-len(existing)}.')
+    return result
+
+
 def catalog_prices(cards, gold):
     # Goldbox has priority if a bestseller feed also contains the same option.
     prices = dict(gold)
@@ -243,12 +316,14 @@ def catalog_prices(cards, gold):
                     and rank < current.get('best', 11)):
                 # Position in this specific API list, never a site-wide sales ranking.
                 prices[key] = dict(product, best=rank, feed=category)
+    if not rate_limited:
+        rate_limited = not brand_prices(prices)
     # Reserve most of the shared hourly search budget for the account's other clients.
     day = datetime.now(KST).date().toordinal()
     pending = [c for c in cards.values() if option(link(c)) and option(link(c)) not in prices]
     pending.sort(key=lambda c: (STAMP.search(c)[1][:10], hashlib.sha256(
         (str(day) + link(c)).encode()).hexdigest()))
-    for card in pending[:0 if rate_limited else 2]:
+    for card in pending[:0 if rate_limited else 1]:
         keyword = html.unescape(re.search(r'<h3><button[^>]*>([^<]+)</button>', card)[1])
         time.sleep(.5)
         try:
@@ -290,6 +365,7 @@ def refreshed(source):
     if not gold:
         raise Unavailable('no verified Goldbox products')
     prices = catalog_prices(fixed, gold)
+    add_devices(fixed, prices, existing)
     matched = {option(link(c)) for c in fixed.values()} & prices.keys()
     selected = {k for k in gold if k in matched}
     # Only the marked daily section rotates. Existing product links stay byte-for-byte intact.
@@ -351,7 +427,8 @@ if __name__ == '__main__':
         raise SystemExit('Missing Actions secrets')
     path = Path('index.html')
     try:
-        updated = refreshed(path.read_text('utf-8'))
+        refresh = update_brands if os.getenv('BRANDS_ONLY') == 'true' else refreshed
+        updated = refresh(path.read_text('utf-8'))
     except Unavailable as exc:
         raise SystemExit(f'No publication. Previous snapshot retained ({exc}).') from None
     path.write_text(updated, encoding='utf-8', newline='\n')
