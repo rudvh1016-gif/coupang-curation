@@ -41,12 +41,14 @@ class Unavailable(Exception):
     """Never include the request headers or raw response in logs."""
 
 
-def request(host, path, maximum, headers=None):
-    # Direct TLS connection. Never forward credentials or follow redirects.
+def request(host, path, maximum, headers=None, photo_redirects=0):
+    # Only public photos can follow redirects, always through the photo host allowlist.
     conn = HTTPSConnection(host, timeout=12)
     try:
         conn.request('GET', path, headers=headers or {})
         response = conn.getresponse()
+        if photo_redirects and headers is None and response.status in (301, 302, 303, 307, 308):
+            return photo_bytes(response.getheader('Location'), photo_redirects - 1)
         if response.status != 200:
             raise Unavailable('HTTP ' + str(response.status))
         data = response.read(maximum + 1)
@@ -119,14 +121,21 @@ def verified(rows):
         yield key, dict(row, productPrice=int(price))
 
 
-def thumbnail(url):
+def photo_bytes(url, redirects=2):
     if not isinstance(url, str):
         raise Unavailable('missing photo')
     u = urlsplit(url)
-    if (u.scheme != 'https' or not re.fullmatch(r'[a-z0-9-]+\.coupangcdn\.com', u.netloc)
+    if (u.scheme not in ('https', 'http') or not (
+            re.fullmatch(r'[a-z0-9-]+\.coupangcdn\.com', u.netloc)
+            or u.netloc == 'ads-partners.coupang.com' and u.path.startswith('/image'))
             or not u.path.startswith('/') or u.fragment):
         raise Unavailable('unknown photo host')
-    raw = request(u.netloc, u.path + ('?' + u.query if u.query else ''), 6_000_000)
+    return request(u.netloc, u.path + ('?' + u.query if u.query else ''), 6_000_000,
+                   photo_redirects=redirects)
+
+
+def thumbnail(url):
+    raw = photo_bytes(url)
     with Image.open(io.BytesIO(raw), formats=['JPEG', 'PNG', 'WEBP']) as original:
         if max(original.size) > 5000 or min(original.size) < 120:
             raise Unavailable('unexpected photo dimensions')
@@ -223,9 +232,9 @@ def link(card):
 # Search on the runner only. Never substitute another option for an existing offer.
 def brand_prices(prices, manual=False):
     hour = datetime.now(KST).hour
-    keywords = ['맥북 프로 16 M5 Pro', '갤럭시 S 자급제', '갤럭시북 프로']
+    keywords = ['맥북 프로 16 M5 Pro', '갤럭시 S26 자급제', '삼성전자 갤럭시북6 프로']
     if manual:
-        keywords.append('아이폰 자급제')
+        keywords = ['갤럭시 S26 자급제', '아이폰 17 프로 자급제']
     elif 11 <= hour < 17:
         keywords = ['아이폰 자급제', '갤럭시 버즈 프로', '에어팟 맥스']
     for keyword in keywords:
@@ -258,7 +267,9 @@ def add_devices(fixed, prices, existing):
             continue
         try:
             picture = thumbnail(row.get('productImage'))
-        except (OSError, Unavailable, ValueError, Image.DecompressionBombError):
+        except (OSError, Unavailable, ValueError, Image.DecompressionBombError) as exc:
+            reason = str(exc) if isinstance(exc, Unavailable) else type(exc).__name__
+            print('Device thumbnail skipped:', kind, reason, urlsplit(row.get('productImage') or '').hostname)
             continue
         card = daily_card(key, dict(row, categoryName='가전디지털'), picture)
         description = {'iphone': '아이폰 자급제', 'galaxy-book': '갤럭시북', 'galaxy-phone': '갤럭시 자급제'}[kind]
@@ -275,10 +286,6 @@ def update_brands(source):
     brand_prices(prices, manual=True)
     if not prices:
         raise Unavailable('no verified brand results')
-    for row in prices.values():
-        title = row['productName']
-        if re.fullmatch(r'[가-힣a-zA-Z0-9 ()+.,_-]{1,100}', title):
-            print('Device candidate:', title)
     fixed = dict(existing)
     add_devices(fixed, prices, existing)
     changed = 0
