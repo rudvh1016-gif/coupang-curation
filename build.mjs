@@ -32,6 +32,64 @@ for (const [, id, attrs] of source.matchAll(/<article id="p(\d+)" class="card"([
     throw new Error('Invalid bestseller evidence');
   }
 }
+// Audit all active offers before publishing. Keep the review queue out of the public site.
+const references = JSON.parse(source.match(/<script type="application\/json" id="priceSources">([\s\S]*?)<\/script>/)[1]);
+const verified = new Map();
+const today = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+const ageDays = (end,start) => (Date.parse(end)-Date.parse(start))/86400000;
+const types = new Map([['출시가',0],['본체 출시가',0],['도서 정가',0],['권장가',30],['공식몰가',7],['30일 평균',1]]);
+for (const row of references) {
+  const {pid,title,key,price,label,checked,days,url} = row;
+  if (verified.has(pid) || !/^\d+$/.test(pid) || !title || !key || !row.source ||
+      !Number.isSafeInteger(price) || price<=0 || !types.has(label) || types.get(label)!==days ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(checked) || !Number.isInteger(ageDays(today,checked)) ||
+      ageDays(today,checked)<0 || new URL(url).protocol!=='https:') {
+    throw new Error('Invalid price reference for '+pid);
+  }
+  verified.set(pid,row);
+}
+const audit = {sourced:0, history:0, missing:0, expired:0, changed:0};
+const pending = [], catalog = source.matchAll(/<article id="p(\d+)" class="card"([^>]*)>([\s\S]*?)<\/article>/g);
+const decode = text => text.replaceAll('&quot;','"').replaceAll('&#x27;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&');
+for (const [,pid,attrs,body] of catalog) {
+  const attr = k=>attrs.match(new RegExp(' data-'+k+'="([^"]*)"'))?.[1];
+  const title=decode(body.match(/<img [^>]*alt="([^"]+)"/)[1]);
+  const offer=new URL(decode(body.match(/class="cta" (?:href|data-shop)="([^"]+)"/)[1]));
+  const key=offer.pathname.startsWith('/a/')?offer.pathname.slice(3):
+    ['pageKey','itemId','vendorItemId'].map(k=>offer.searchParams.get(k)).join(':');
+  const stamp=body.match(/<time datetime="([^"]+)"/)[1];
+  const prior=Number(attr('prior')), opening=Number(attr('opening'));
+  const history=(prior>0 && ageDays(stamp.slice(0,10),attr('prior-day'))===1) ||
+    (opening>0 && attr('opened')?.slice(0,10)===stamp.slice(0,10) && Date.parse(attr('opened'))<Date.parse(stamp));
+  const row=verified.get(pid);
+  let reason='';
+  if (row && (row.title!==title || row.key!==key || offer.origin!=='https://link.coupang.com')) {
+    audit.changed++;
+    reason='옵션 또는 상품명 변경';
+  } else if (row && row.days && ageDays(today,row.checked)>=row.days) {
+    audit.expired++;
+    reason='기준일 만료';
+  } else if (row && !(row.label==='30일 평균' && history)) {
+    audit.sourced++;
+    continue;
+  }
+  if (history) audit.history++;
+  else audit.missing++;
+  if (!history || reason || attr('gold')==='1' || attr('best')) {
+    const rank=attr('gold')==='1'?0:attr('best')?1:2;
+    pending.push({rank,line:[['골드박스','인기','일반'][rank],pid,title.replace(/[^\p{L}\p{N} .+-]/gu,' '),reason||'출시가 미등록',history?'가격 기록':'비교 불가'].join(' | ')});
+  }
+}
+if (audit.sourced+audit.history+audit.missing!==ids.size) throw new Error('Incomplete price audit');
+const report=['## 가격 근거 검수 · '+today,
+  '전체 '+ids.size+'개 · 출처 등록 '+audit.sourced+'개 · 동일 옵션 기록 '+audit.history+'개 · 비교 불가 '+audit.missing+'개',
+  '만료 '+audit.expired+'개 · 옵션 변경 '+audit.changed+'개','',
+  '구분 | 상품 ID | 상품 | 검수 사유 | 표시 기준','--- | --- | --- | --- | ---',
+  ...pending.sort((a,b)=>a.rank-b.rank).map(p=>p.line)].join('\n')+'\n';
+console.log(report.split('\n').slice(0,3).join('\n'));
+if (process.env.GITHUB_STEP_SUMMARY) await writeFile(process.env.GITHUB_STEP_SUMMARY,report,{flag:'a'});
+
+
 const graph = JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
 const list = graph['@graph'].find(node => node['@type'] === 'ItemList');
 if (list.numberOfItems !== ids.size || list.itemListElement.length !== ids.size ||
