@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
-<title>GAEO 개오 | 쿠팡 골드박스 선별 · 전체 상품 158개 비교</title>
+<title>GAEO 개오 | 쿠팡 골드박스 선별 · 가격 하락 비교</title>
 <link rel="icon" href="https://gaeo-7hu.pages.dev/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="https://gaeo-7hu.pages.dev/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="https://gaeo-7hu.pages.dev/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="https://gaeo-7hu.pages.dev/icon-192.png">
-<meta name="description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품 158개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta name="description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품을 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <link rel="canonical" href="./">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="개오 상품 추천">
-<meta property="og:title" content="GAEO 개오 | 쿠팡 골드박스 선별 · 전체 상품 158개 비교">
-<meta property="og:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품 158개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta property="og:title" content="GAEO 개오 | 쿠팡 골드박스 선별 · 가격 하락 비교">
+<meta property="og:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품을 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <meta property="og:url" content="./">
 <meta property="og:image" content="https://gaeo-7hu.pages.dev/og.png">
 <meta property="og:image:type" content="image/png">
@@ -24,8 +24,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="GAEO 쇼핑백 로고와 워드마크">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="GAEO 개오 | 쿠팡 골드박스 선별 · 전체 상품 158개 비교">
-<meta name="twitter:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품 158개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta name="twitter:title" content="GAEO 개오 | 쿠팡 골드박스 선별 · 가격 하락 비교">
+<meta name="twitter:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품을 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <meta name="twitter:image" content="https://gaeo-7hu.pages.dev/og.png">
 <meta name="twitter:image:alt" content="GAEO 쇼핑백 로고와 워드마크">
 <script type="application/json" id="priceSources">[
@@ -61,8 +61,8 @@
       "@type": "CollectionPage",
       "@id": "./",
       "url": "./",
-      "name": "GAEO 개오 | 쿠팡 골드박스 선별 · 전체 상품 158개 비교",
-      "description": "쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품 158개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.",
+      "name": "GAEO 개오 | 쿠팡 골드박스 선별 · 가격 하락 비교",
+      "description": "쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 여행, 보드게임, 차량용품, 반려용품을 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.",
       "inLanguage": "ko-KR",
       "isPartOf": {
         "@id": "./#website"
@@ -4404,6 +4404,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   // Compare the same KST calendar days only. Never label a previous price as a list price.
   const drops=()=>cards.filter(c=>c.saving && dateOf(c)===localDay()).sort((a,b)=>b.saving-a.saving||b.drop-a.drop);
   const zones=['apple','galaxy'];
+  const zoneLinks=['apple','galaxy','goldbox','popular'];
   const familyOf=c=>/^Apple\s/i.test(c.full)?'apple':/^삼성(?:전자)?\s*(?:20\d{2}\s+)?갤럭시/.test(c.full)?'galaxy':'';
   const decline=c=>dateOf(c)===localDay() && c.drop ? c.drop/c.reference:0;
   // Price evidence is tied to an exact offer. Never infer a discount from membership in a feed.
@@ -4932,7 +4933,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     const filter=JSON.stringify(snapshot());
     if (lastFilter) try {
       const path=new URL(location.href);
-      if (zones.includes(category)) path.searchParams.set('zone',category);
+      if (zoneLinks.includes(category)) path.searchParams.set('zone',category);
       else path.searchParams.delete('zone');
       if (path.href!==location.href) history.replaceState(null,'',path.href);
     } catch {}
@@ -5305,7 +5306,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     const canonical=document.querySelector('[rel=canonical]');
     const link=new URL(canonical.getAttribute('href')==='./'?location.href:canonical.href);
     link.search=link.hash='';
-    if (!list.length && zones.includes(category)) link.searchParams.set('zone',category);
+    if (!list.length && zoneLinks.includes(category)) link.searchParams.set('zone',category);
     if (list.length===1) link.hash='p'+list[0].pid;
     if (list.length>1) link.hash='compare='+list.map(c=>c.pid).join(',');
     const title=list.length?list.map(c=>c.name).join(' · '):document.title;
@@ -5396,7 +5397,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   updateBadges();
   restore();
   const arrival=new URLSearchParams(location.search).get('zone');
-  if (zones.includes(arrival)) {
+  if (zoneLinks.includes(arrival)) {
     loadState(['',arrival,'','','',false,true]);
     returnState=null;
   }

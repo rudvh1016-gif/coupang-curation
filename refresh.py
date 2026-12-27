@@ -359,7 +359,7 @@ def catalog_prices(cards, gold):
 
 def metadata(source, count_before):
     cards = get_cards(source)
-    for prefix in ('쿠팡 골드박스 선별 · 전체 상품 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
+    for prefix in ('전체 상품 <b>', '추천 상품 <small>'):
         source = source.replace(prefix + str(count_before) + '개', prefix + str(len(cards)) + '개')
     match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
     data = json.loads(match[1])
