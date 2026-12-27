@@ -21,7 +21,7 @@ from PIL import Image, ImageOps
 KST = timezone(timedelta(hours=9))
 API = 'api-gateway.coupang.com'
 BASE = '/v2/providers/affiliate_open_api/apis/openapi/v1/products/'
-CATEGORIES = (1016, 1012, 1013, 1015, 1010, 1011, 1024, 1029, 1014, 1001, 1002, 1017)
+CATEGORIES = (1016, 1012, 1013, 1015, 1010, 1011, 1024, 1029, 1014, 1001, 1002, 1017, 1020, 1018, 1025, 1026)
 TAXONOMY = {
     '로켓프레시': 'food', '식품': 'food', '가전디지털': 'digital', '가전/디지털': 'digital',
     '생활용품': 'living', '가구/홈인테리어': 'living', '홈인테리어': 'living', '주방용품': 'kitchen',
@@ -229,11 +229,8 @@ def catalog_prices(cards, gold):
 
 def metadata(source, count_before):
     cards = get_cards(source)
-    for prefix in ('디지털·리빙·뷰티·푸드 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
+    for prefix in ('디지털·리빙·여행 등 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
         source = source.replace(prefix + str(count_before) + '개', prefix + str(len(cards)) + '개')
-    latest = max(STAMP.search(c)[1] for c in cards.values())
-    source = re.sub(r'<span class="schedule">[^<]*</span>',
-                    f'<span class="schedule">최근 확인 {stamp_text(latest)} · 가격 변동 가능</span>', source)
     match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
     data = json.loads(match[1])
     item_list = next(node for node in data['@graph'] if node['@type'] == 'ItemList')
@@ -250,7 +247,7 @@ def metadata(source, count_before):
 def refreshed(source):
     existing = get_cards(source)
     fixed = {pid: card for pid, card in existing.items() if 'data-daily="1"' not in card}
-    if len(fixed) < 124 or source.count(MARKER) != 1 or len(existing) != source.count('class="card"'):
+    if len(fixed) < 148 or source.count(MARKER) != 1 or len(existing) != source.count('class="card"'):
         raise ValueError('Unexpected source catalog')
     gold = dict(verified(fetch('goldbox')))
     if not gold:

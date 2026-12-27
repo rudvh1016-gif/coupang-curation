@@ -2,9 +2,11 @@
 
 쿠팡에서 찾은 상품의 확인가와 옵션을 비교하고 관련 리뷰를 읽을 수 있는 정적 사이트입니다. 결제는 쿠팡에서 진행합니다.
 
+메인 사진은 가상의 성인 모델을 사용한 AI 연출 이미지입니다. 상품별 사진과 가격은 해당 상품 자료를 사용합니다. 한글 서체는 Pretendard Variable에서 필요한 글자를 추려 이름을 변경한 GAEO Sans입니다. 저작권 고지와 SIL Open Font License 전문을 HTML에 포함했습니다.
+
 ## 배포
 
-Cloudflare Pages에 이 저장소를 연결하고 브랜치 `main`, 프레임워크 `None`, 루트 기본값, 빌드 명령 `node build.mjs`, 출력 디렉터리 `dist`를 사용합니다. Cloudflare에 쿠팡 키를 입력할 필요가 없습니다. Cloudflare가 제공하는 `CF_PAGES_URL`을 사용해 대표 주소, 공유 이미지, 구조화 데이터, robots.txt와 sitemap.xml을 생성합니다. 이전 GitHub Pages 주소는 새 사이트로 자동 이동하지 않습니다.
+Cloudflare Pages에 이 저장소를 연결하고 브랜치 `main`, 프레임워크 `None`, 루트 기본값, 빌드 명령 `node build.mjs`, 출력 디렉터리 `dist`를 사용합니다. Cloudflare에는 정적 파일만 올립니다. D1 데이터베이스, KV, R2, Pages Functions와 쿠팡 키가 필요하지 않습니다. 찜과 비교 목록은 방문한 브라우저에서만 관리합니다. Cloudflare가 제공하는 `CF_PAGES_URL`을 사용해 대표 주소, 공유 이미지, 구조화 데이터, robots.txt와 sitemap.xml을 생성합니다. 이전 GitHub Pages 주소는 새 사이트로 자동 이동하지 않습니다.
 
 로컬에서는 `index.html`을 직접 열거나 `node build.mjs` 후 `python -m http.server 8080 --directory dist`로 확인합니다.
 
