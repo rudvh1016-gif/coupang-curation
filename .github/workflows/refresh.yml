@@ -1,0 +1,51 @@
+name: Daily Coupang catalog
+on:
+  schedule:
+    # 22:45 UTC = 07:45 the following day in Asia/Seoul.
+    - cron: '45 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: daily-storefront
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main' && github.repository == 'rudvh1016-gif/coupang-curation'
+    environment: catalog-refresh
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Install pinned thumbnail library
+        run: |
+          python3.12 -m venv "$RUNNER_TEMP/catalog"
+          echo 'pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca' |
+            "$RUNNER_TEMP/catalog/bin/pip" install --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r /dev/stdin
+      - name: Read verified products and update only the static catalog
+        env:
+          COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
+          COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
+        run: '"$RUNNER_TEMP/catalog/bin/python" -B refresh.py'
+      - name: Validate deployable output
+        run: |
+          node --check build.mjs
+          node build.mjs
+          node -e "const s=require('fs').readFileSync('dist/index.html','utf8');new (require('node:vm').Script)(s.split('<script>')[1].split('</script>')[0]);"
+          test "$(find dist -type f | wc -l)" -le 80
+          git diff --check -- index.html
+      - name: Publish snapshot without overwriting newer edits
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m "chore: 쿠팡 확인가와 골드박스 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git -c credential.helper= -c 'credential.helper=!gh auth git-credential' push origin HEAD:main

@@ -8,13 +8,13 @@
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <title>GAEO 개오 상품 추천 | 디지털·리빙·뷰티·푸드 124개 비교</title>
 <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D1D1F'/%3E%3Cpath d='M10 12.5h12l1.6 11H8.4l1.6-11Z' fill='none' stroke='%23fff' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M12.8 12.5v-1.4a3.2 3.2 0 0 1 6.4 0v1.4' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" rel="icon"/>
-<meta name="description" content="쿠팡에서 직접 추린 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta name="description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <link rel="canonical" href="./">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="개오 상품 추천">
 <meta property="og:title" content="GAEO 개오 상품 추천 | 디지털·리빙·뷰티·푸드 124개 비교">
-<meta property="og:description" content="쿠팡에서 직접 추린 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta property="og:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <meta property="og:url" content="./">
 <meta property="og:image" content="./og.png">
 <meta property="og:image:type" content="image/png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="GAEO 개오 상품 추천 · 골드박스와 인기 상품">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="GAEO 개오 상품 추천 | 디지털·리빙·뷰티·푸드 124개 비교">
-<meta name="twitter:description" content="쿠팡에서 직접 추린 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
+<meta name="twitter:description" content="쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.">
 <meta name="twitter:image" content="./og.png">
 <meta name="twitter:image:alt" content="GAEO 개오 상품 추천 · 골드박스와 인기 상품">
 <script type="application/ld+json">{
@@ -41,7 +41,7 @@
       "@id": "./",
       "url": "./",
       "name": "GAEO 개오 상품 추천 | 디지털·리빙·뷰티·푸드 124개 비교",
-      "description": "쿠팡에서 직접 추린 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.",
+      "description": "쿠팡 골드박스와 디지털, 리빙, 주방, 뷰티, 푸드, 육아, 반려용품 124개를 예산별로 찾고 확인가와 옵션, 관련 리뷰를 비교하세요.",
       "inLanguage": "ko-KR",
       "isPartOf": {
         "@id": "./#website"
@@ -1230,6 +1230,14 @@ dialog .notice {color:var(--sub)}
   nav button[aria-pressed=true]::after,.marketTabs button[aria-pressed=true]::after {animation:ink .22s cubic-bezier(.2,.7,.2,1)}
   @keyframes ink {from {transform:scaleX(.25);opacity:.35}}
 }
+/* Daily API names may be long. Full names remain available in the product sheet. */
+[data-daily] h3 button {
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  font-size:min(16px,1em);line-height:1.35;max-height:44px;overflow:hidden;overflow-wrap:anywhere;word-break:normal;
+}
+[data-daily] .point {overflow-wrap:anywhere}
+.entry h3,.entry .spec {overflow-wrap:anywhere}
+.trust p:first-child {flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1247,7 +1255,7 @@ dialog .notice {color:var(--sub)}
   </div>
   </div>
   <div class="wrap trust">
-    <p>직접 추린 <b>124개</b><span class="divider">·</span><span class="schedule">12/27 07:51 확인 · 가격 변동 가능</span></p>
+    <p>전체 상품 <b>124개</b><span class="divider">·</span><span class="schedule">최근 확인 12/27 07:51 · 가격 변동 가능</span></p>
     <p class="paid">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
   <nav class="wrap" aria-label="상품 카테고리">
@@ -1573,7 +1581,7 @@ dialog .notice {color:var(--sub)}
       <time datetime="2026-12-27T07:51:52+09:00">12/27 07:51 기준</time>
       <button type="button" class="cta" data-shop="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=9682171979&amp;itemId=23756832465&amp;vendorItemId=90781295338&amp;traceid=V0-113-cf60c26154a52b84&amp;pt=0&amp;slot=7" aria-label="브리타 막스트라 프로 필터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></button>
     </article>
-    <article id="p7164345502" class="card" data-pid="7164345502" data-cat="beauty" data-price="24730" data-first="2026-12-26" data-gold="1" data-moods="hot winter" data-ship="로켓배송" data-reviews="">
+    <article id="p7164345502" class="card" data-pid="7164345502" data-cat="beauty" data-price="24730" data-first="2026-12-26" data-gold="1" data-moods="winter" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="세타필 모이스춰라이징 로션 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="l" src="img/p31.jpg" width="1040" height="520" alt="세타필 모이스춰라이징 로션" loading="lazy" decoding="async"></span>
@@ -1660,7 +1668,7 @@ dialog .notice {color:var(--sub)}
       <time datetime="2026-12-26T20:44:07+09:00">12/26 20:44 기준</time>
       <button type="button" class="cta" data-shop="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=7474088867&amp;itemId=19508286455&amp;vendorItemId=87935409421&amp;traceid=V0-143-c041d229b7280c1c&amp;pt=0&amp;slot=1" aria-label="마리엔메이 아이크림 세트 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></button>
     </article>
-    <article id="p4947594003" class="card" data-pid="4947594003" data-cat="living" data-price="12900" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p4947594003" class="card" data-pid="4947594003" data-cat="living" data-price="12900" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="필립스 보풀제거기 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p34.jpg" width="1040" height="520" alt="필립스 보풀제거기" loading="lazy" decoding="async"></span>
@@ -2406,7 +2414,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=7298125487&amp;itemId=27774962882&amp;vendorItemId=94735366302&amp;traceid=V0-153-18e29e0ce2b36ab3&amp;requestid=20261224120858833293916265&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=3" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="LG 퓨리케어 360도 Hit 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
       <button class="review" data-action="review" aria-label="LG 퓨리케어 360도 Hit 다이슨 HJ10 리뷰"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>다이슨 HJ10 리뷰</button>
     </article>
-    <article id="p8114968257" class="card" data-pid="8114968257" data-cat="food" data-price="19410" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p8114968257" class="card" data-pid="8114968257" data-cat="food" data-price="19410" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="코카콜라 오리지널 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p31.jpg" width="1040" height="520" alt="코카콜라 오리지널" loading="lazy" decoding="async"></span>
@@ -2524,7 +2532,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9047595182&amp;itemId=26553283745&amp;vendorItemId=93527120726&amp;traceid=V0-153-cab2c1f50fb53d5e&amp;requestid=20261220120414446283192720&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=8" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="다이슨 V8 스틱청소기 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
 
     </article>
-    <article id="p7279527060" class="card" data-pid="7279527060" data-cat="food" data-price="5070" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p7279527060" class="card" data-pid="7279527060" data-cat="food" data-price="5070" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="[로켓프레시] 주일 완도 명품 미역줄기 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="l" src="img/p33.jpg" width="1040" height="520" alt="[로켓프레시] 주일 완도 명품 미역줄기" loading="lazy" decoding="async"></span>
@@ -2599,7 +2607,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8370745580&amp;itemId=24015372082&amp;vendorItemId=91206887335&amp;traceid=V0-153-5a45801677ce72ea&amp;clickBeacon=d855ab50-fcd6-11f1-9d78-b34f30d80cd3%7E3&amp;requestid=20261221093830756164732597&amp;token=31850C%7CMIXED&amp;pt=1&amp;slot=3" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="나비엔 온수매트 슬림 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
       <button class="review" data-action="review" aria-label="나비엔 온수매트 슬림 온열 매트 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>온열 매트 가이드</button>
     </article>
-    <article id="p8274982913" class="card" data-pid="8274982913" data-cat="food" data-price="13320" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p8274982913" class="card" data-pid="8274982913" data-cat="food" data-price="13320" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="[로켓프레시] 영주마실 못난이 사과 소과 23~30개입 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="l" src="img/p34.jpg" width="1040" height="520" alt="[로켓프레시] 영주마실 못난이 사과 소과 23~30개입" loading="lazy" decoding="async"></span>
@@ -2674,7 +2682,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=6784715012&amp;itemId=15967393537&amp;vendorItemId=5493101444&amp;traceid=V0-113-70e181a43b411328&amp;pt=0&amp;slot=9" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="쿠쿠 전자레인지 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
 
     </article>
-    <article id="p8157283424" class="card" data-pid="8157283424" data-cat="food" data-price="18880" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p8157283424" class="card" data-pid="8157283424" data-cat="food" data-price="18880" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="토레타 이온음료 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p35.jpg" width="1040" height="520" alt="토레타 이온음료" loading="lazy" decoding="async"></span>
@@ -2689,7 +2697,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;pageKey=8157283424&amp;itemId=19803778576&amp;vendorItemId=3028453394&amp;traceid=V0-143-f59321b52ca90de8&amp;pt=0&amp;slot=10" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="토레타 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
 
     </article>
-    <article id="p7800453299" class="card" data-pid="7800453299" data-cat="beauty" data-price="6000" data-first="2026-12-27" data-gold="1" data-moods="hot" data-ship="로켓배송" data-reviews="">
+    <article id="p7800453299" class="card" data-pid="7800453299" data-cat="beauty" data-price="6000" data-first="2026-12-27" data-gold="1" data-moods="" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="릴리바이레드 스키니 메스 브로우 펜슬 0.06g 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="l" src="img/p35.jpg" width="1040" height="520" alt="릴리바이레드 스키니 메스 브로우 펜슬 0.06g" loading="lazy" decoding="async"></span>
@@ -2749,7 +2757,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/a/jDtOf5NiN2" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="쿠쿠 에어프라이어 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
 
     </article>
-    <article id="p6109589176" class="card" data-pid="6109589176" data-cat="meal" data-price="17800" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송 · 무료배송" data-reviews="">
+    <article id="p6109589176" class="card" data-pid="6109589176" data-cat="meal" data-price="17800" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송 · 무료배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="생생포크 한돈 무항생제 1등급 칼집 삼겹살 구이용 (냉장) 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p41.jpg" width="1040" height="520" alt="생생포크 한돈 무항생제 1등급 칼집 삼겹살 구이용 (냉장)" loading="lazy" decoding="async"></span>
@@ -2884,7 +2892,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9794558505&amp;itemId=29326419621&amp;vendorItemId=93813640787&amp;traceid=V0-153-592ba1a5c49006bb&amp;requestid=20261223120559789289147545&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=10" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 갤럭시 탭 A9+ 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
 
     </article>
-    <article id="p8687771994" class="card" data-pid="8687771994" data-cat="living" data-price="26850" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p8687771994" class="card" data-pid="8687771994" data-cat="living" data-price="26850" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="허글리 8IN1 딥 클린 초고농축 캡슐 세탁세제 코튼캔디 향 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="l" src="img/p32.jpg" width="1040" height="520" alt="허글리 8IN1 딥 클린 초고농축 캡슐 세탁세제 코튼캔디 향" loading="lazy" decoding="async"></span>
@@ -2959,7 +2967,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=8561452848&amp;itemId=24793854244&amp;vendorItemId=91801649834&amp;traceid=V0-153-8e3df0f2f93939ec&amp;requestid=20261223120603587024443481&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=1" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="레노버 Idea Tab Pro 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
       <button class="review" data-action="review" aria-label="레노버 Idea Tab Pro 태블릿 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>태블릿 가이드</button>
     </article>
-    <article id="p8938973449" class="card" data-pid="8938973449" data-cat="living" data-price="18580" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p8938973449" class="card" data-pid="8938973449" data-cat="living" data-price="18580" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="다우니 실내건조 초고농축 섬유유연제 프레시 클린 본품 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p32.jpg" width="1040" height="520" alt="다우니 실내건조 초고농축 섬유유연제 프레시 클린 본품" loading="lazy" decoding="async"></span>
@@ -3004,7 +3012,7 @@ dialog .notice {color:var(--sub)}
       <a class="cta" href="https://link.coupang.com/re/AFFSDP?lptag=AF0461137&amp;subid=tistory&amp;pageKey=9643499600&amp;itemId=28817109392&amp;vendorItemId=90384798648&amp;traceid=V0-153-60b4d5470e26e081&amp;requestid=20261225120642412069992272&amp;token=31850C%7CMIXED&amp;pt=0&amp;slot=7" target="_blank" rel="sponsored nofollow noopener noreferrer" aria-label="삼성 M5 TV 모니터 쿠팡에서 보기 (새 창)">쿠팡에서 보기 <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-out"/></svg></a>
       <button class="review" data-action="review" aria-label="삼성 M5 TV 모니터 모니터 가이드"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-book"/></svg>모니터 가이드</button>
     </article>
-    <article id="p7196702728" class="card" data-pid="7196702728" data-cat="living" data-price="12260" data-first="2026-12-27" data-gold="1" data-moods="hot home" data-ship="로켓배송" data-reviews="">
+    <article id="p7196702728" class="card" data-pid="7196702728" data-cat="living" data-price="12260" data-first="2026-12-27" data-gold="1" data-moods="home" data-ship="로켓배송" data-reviews="">
       <div class="photo">
         <button class="show" data-action="detail" aria-label="펑크린 울트라겔 배수관 세정제 상세 보기" aria-haspopup="dialog">
           <span class="thumb"><img class="r" src="img/p33.jpg" width="1040" height="520" alt="펑크린 울트라겔 배수관 세정제" loading="lazy" decoding="async"></span>
@@ -3230,7 +3238,7 @@ dialog .notice {color:var(--sub)}
     const pieces=el.textContent.split(/(\([^()]*\)|\[[^\]]*\]|[\da-z]+(?:-[a-z\d]+)+|\d+(?:\.\d+)?\s*[x×*]\s*\d+\s*mm|\d+(?:\.\d+)?(?:~\d+)?(?:개입|코어|년형|인치|시간|개|종|등급|㎡|도|mm|inch|gb|tb|kg|cm|ml|g|l)|\d+\.\d+)/gi);
     if (pieces.length<2) return;
     el.replaceChildren(...pieces.map((piece,i)=>{
-      if (i%2===0) return piece;
+      if (i%2===0 || piece.length>18) return piece;
       const span=document.createElement('span');
       span.className='nobr';
       span.textContent=piece;
@@ -3352,6 +3360,7 @@ dialog .notice {color:var(--sub)}
   function pickCard(c) {
     const box=document.createElement('article');
     box.className='pick';
+    if (c.el.dataset.daily) box.dataset.daily='1';
     box.dataset.pid=c.pid;
     const show=c.el.querySelector('.show').cloneNode(false);
     show.append(photo(c));
@@ -3947,7 +3956,7 @@ dialog .notice {color:var(--sub)}
   function refreshTime() {
     const latest=cards.reduce((a,b)=>stampOf(a)>stampOf(b)?a:b);
     const age=Date.now()-Date.parse(stampOf(latest));
-    document.querySelector('.schedule').textContent=dateLabel(latest)+' 확인 · 가격 변동 가능';
+    document.querySelector('.schedule').textContent='최근 확인 '+dateLabel(latest)+' · 가격 변동 가능';
     for (const c of cards) {
       const time=c.el.querySelector('time');
       if (Date.now()-Date.parse(time.dateTime)>86400000 && !time.classList.contains('past')) {

@@ -1,0 +1,319 @@
+"""Refresh the static store from Coupang Partners. Only the CI runner calls the API."""
+from __future__ import annotations
+
+import base64
+import hashlib
+import hmac
+import html
+import io
+import json
+import os
+import re
+import time
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from http.client import HTTPSConnection, HTTPException
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urlsplit
+
+from PIL import Image, ImageOps
+
+KST = timezone(timedelta(hours=9))
+API = 'api-gateway.coupang.com'
+BASE = '/v2/providers/affiliate_open_api/apis/openapi/v1/products/'
+CATEGORIES = (1016, 1012, 1013, 1015, 1010, 1011, 1024, 1029, 1014, 1001, 1002, 1017)
+TAXONOMY = {
+    '로켓프레시': 'food', '식품': 'food', '가전디지털': 'digital', '가전/디지털': 'digital',
+    '생활용품': 'living', '가구/홈인테리어': 'living', '홈인테리어': 'living', '주방용품': 'kitchen',
+    '출산/유아': 'baby', '반려/애완용품': 'pet',
+    '뷰티': 'beauty', '유아동패션': 'baby', '출산/유아동': 'baby', '반려동물용품': 'pet',
+    '패션의류': 'fashion', '패션잡화': 'fashion', '패션의류/잡화': 'fashion',
+}
+CARDS = re.compile(r'<article id="p([0-9]+)" class="card"[^>]*>.*?</article>', re.S)
+PRODUCT_LINK = re.compile(r'class="cta" (?:href|data-shop)="([^"]+)"')
+STATIC_LINK = re.compile(r'<a\b[^>]*\bhref="([^"]+)"')
+STAMP = re.compile(r'<time datetime="([^"]+)">[^<]*</time>')
+MARKER = '    <!-- CARDS:END -->'
+LIMIT = 12
+
+
+class Unavailable(Exception):
+    """Never include the request headers or raw response in logs."""
+
+
+def request(host, path, maximum, headers=None):
+    # Direct TLS connection. Never forward credentials or follow redirects.
+    conn = HTTPSConnection(host, timeout=12)
+    try:
+        conn.request('GET', path, headers=headers or {})
+        response = conn.getresponse()
+        if response.status != 200:
+            raise Unavailable('HTTP ' + str(response.status))
+        data = response.read(maximum + 1)
+        if len(data) > maximum:
+            raise Unavailable('large response')
+        return data
+    except (OSError, HTTPException, ValueError) as e:
+        raise Unavailable(type(e).__name__) from None
+    finally:
+        conn.close()
+
+
+def fetch(endpoint, **params):
+    path = BASE + endpoint
+    query = urlencode(params)
+    now = datetime.now(timezone.utc)
+    date = now.strftime('%y%m%dT%H%M%SZ')
+    digest = hmac.new(os.environ['COUPANG_SECRET_KEY'].encode(),
+                      (date + 'GET' + path + query).encode(), hashlib.sha256).hexdigest()
+    authorization = ('CEA algorithm=HmacSHA256, access-key=' + os.environ['COUPANG_ACCESS_KEY']
+                     + ', signed-date=' + date + ', signature=' + digest)
+    raw = request(API, path + ('?' + query if query else ''), 2_000_000,
+                  {'Authorization': authorization, 'Accept': 'application/json'})
+    try:
+        payload = json.loads(raw)
+    except (ValueError, UnicodeError):
+        raise Unavailable('invalid JSON') from None
+    if not isinstance(payload, dict) or str(payload.get('rCode')) != '0':
+        raise Unavailable('API error')
+    rows = payload.get('data')
+    if endpoint == 'search' and isinstance(rows, dict):
+        rows = rows.get('productData')
+    if not isinstance(rows, list):
+        raise Unavailable('missing products')
+    stamp = now.astimezone(KST).isoformat(timespec='seconds')
+    return [dict(row, checked=stamp) for row in rows if isinstance(row, dict)]
+
+
+def option(url):
+    """The listing alone is ambiguous. Match the product, variant and seller offer."""
+    if not isinstance(url, str) or len(url) > 4000 or re.search(r'[\s\\<>"\x00-\x1f]', url):
+        return None
+    try:
+        u = urlsplit(url)
+        q = parse_qs(u.query, keep_blank_values=True, max_num_fields=48)
+    except ValueError:
+        return None
+    if (u.scheme != 'https' or u.netloc != 'link.coupang.com' or u.path != '/re/AFFSDP'
+            or u.fragment or q.get('lptag') != ['AF0461137']):
+        return None
+    keys = ('pageKey', 'itemId', 'vendorItemId')
+    if any(len(q.get(k, ())) != 1 or not re.fullmatch('[0-9]{1,20}', q[k][0]) for k in keys):
+        return None
+    return tuple(q[k][0] for k in keys)
+
+
+def verified(rows):
+    for row in rows:
+        key = option(row.get('productUrl'))
+        price = row.get('productPrice')
+        if not key or key[0] != str(row.get('productId')):
+            continue
+        if type(price) not in (int, float) or not 0 < price < 10**9 or int(price) != price:
+            continue
+        name = row.get('productName')
+        if not isinstance(name, str) or not name.strip() or len(name) > 280 or not name.isprintable():
+            continue
+        yield key, dict(row, productPrice=int(price))
+
+
+def thumbnail(url):
+    if not isinstance(url, str):
+        raise Unavailable('missing photo')
+    u = urlsplit(url)
+    if (u.scheme != 'https' or not re.fullmatch(r'[a-z0-9-]+\.coupangcdn\.com', u.netloc)
+            or not u.path.startswith('/') or u.fragment):
+        raise Unavailable('unknown photo host')
+    raw = request(u.netloc, u.path + ('?' + u.query if u.query else ''), 6_000_000)
+    with Image.open(io.BytesIO(raw), formats=['JPEG', 'PNG', 'WEBP']) as original:
+        if max(original.size) > 5000 or min(original.size) < 120:
+            raise Unavailable('unexpected photo dimensions')
+        photo = ImageOps.exif_transpose(original).convert('RGBA')
+        photo.thumbnail((360, 360), Image.Resampling.LANCZOS)
+        canvas = Image.new('RGB', (360, 360), 'white')
+        canvas.paste(photo, ((360-photo.width)//2, (360-photo.height)//2), photo)
+        output = io.BytesIO()
+        canvas.save(output, 'WEBP', quality=78)
+        if output.tell() > 45000:
+            raise Unavailable('oversize thumbnail')
+        return 'data:image/webp;base64,' + base64.b64encode(output.getvalue()).decode('ascii')
+
+
+def stamp_text(stamp):
+    return datetime.fromisoformat(stamp).astimezone(KST).strftime('%m/%d %H:%M')
+
+
+def update_card(card, row, gold):
+    card = re.sub(r'data-gold="[01]"', f'data-gold="{int(gold)}"', card, count=1)
+    if not row:
+        return card
+    price, stamp = row['productPrice'], row['checked']
+    card = re.sub(r'data-price="\d+"', f'data-price="{price}"', card, count=1)
+    card = re.sub(r'<strong>[\d,]+원</strong>', f'<strong>{price:,}원</strong>', card, count=1)
+    return STAMP.sub(f'<time datetime="{stamp}">{stamp_text(stamp)} 기준</time>', card, count=1)
+
+
+def icon(name):
+    return f'<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-{name}"/></svg>'
+
+
+def daily_card(key, row, picture):
+    pid, price, stamp = key[0], row['productPrice'], row['checked']
+    title = ' '.join(row['productName'].split())
+    name = re.sub(r'^\[로켓프레시\]\s*', '', title)
+    cat = TAXONOMY[row['categoryName']]
+    ship = '로켓배송' if row.get('isRocket') is True else ''
+    point = html.escape(' · '.join(filter(None, [row['categoryName'], ship])))
+    full, label, href = map(html.escape, [title, name, row['productUrl']])
+    return f'''<article id="p{pid}" class="card" data-pid="{pid}" data-cat="{cat}" data-price="{price}" data-first="{stamp[:10]}" data-gold="1" data-daily="1" data-moods="" data-ship="{ship}" data-reviews="">
+      <div class="photo">
+        <button class="show" data-action="detail" aria-label="{full} 상세 보기" aria-haspopup="dialog">
+          <span class="thumb"><img class="single" src="{picture}" width="360" height="360" alt="{full}" loading="lazy" decoding="async"></span>
+        </button>
+        <button class="save" data-action="save" aria-pressed="false" aria-label="{label} 찜">{icon('heart')}</button>
+        <button class="compare" data-action="compare" aria-pressed="false" aria-label="{label} 비교">{icon('compare')}비교</button>
+      </div>
+      <h3><button data-action="detail" aria-haspopup="dialog">{label}</button></h3>
+      <p class="point">{point}</p>
+      <p class="price"><strong>{price:,}원</strong> 확인가</p>
+      <time datetime="{stamp}">{stamp_text(stamp)} 기준</time>
+      <button type="button" class="cta" data-shop="{href}" aria-label="{label} 쿠팡에서 보기 (새 창)">쿠팡에서 보기 {icon('out')}</button>
+    </article>'''
+
+
+
+def get_cards(source):
+    return {m[1]: m[0] for m in CARDS.finditer(source)}
+
+
+def link(card):
+    return html.unescape(PRODUCT_LINK.search(card)[1])
+
+
+def catalog_prices(cards, gold):
+    # Goldbox has priority if a bestseller feed also contains the same option.
+    prices = dict(gold)
+    feed_count = 0
+    rate_limited = False
+    for category in CATEGORIES:
+        time.sleep(.45)
+        try:
+            rows = fetch('bestcategories/' + str(category), limit=100)
+        except Unavailable as exc:
+            print(f'Category {category} unavailable ({exc})')
+            if str(exc) in ('HTTP 401', 'HTTP 403', 'HTTP 429'):
+                rate_limited = True
+                break
+            continue
+        feed_count += 1
+        for key, product in verified(rows):
+            prices.setdefault(key, product)
+    # Reserve most of the shared hourly search budget for the account's other clients.
+    day = datetime.now(KST).date().toordinal()
+    pending = [c for c in cards.values() if option(link(c)) and option(link(c)) not in prices]
+    pending.sort(key=lambda c: (STAMP.search(c)[1][:10], hashlib.sha256(
+        (str(day) + link(c)).encode()).hexdigest()))
+    for card in pending[:0 if rate_limited else 2]:
+        keyword = html.unescape(re.search(r'<h3><button[^>]*>([^<]+)</button>', card)[1])
+        time.sleep(.5)
+        try:
+            rows = fetch('search', keyword=keyword, limit=10)
+        except Unavailable as exc:
+            print(f'Optional search unavailable ({exc})')
+            break
+        for key, product in verified(rows):
+            prices.setdefault(key, product)
+    print(f'Category feeds received: {feed_count}/{len(CATEGORIES)}')
+    return prices
+
+
+def metadata(source, count_before):
+    cards = get_cards(source)
+    for prefix in ('디지털·리빙·뷰티·푸드 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
+        source = source.replace(prefix + str(count_before) + '개', prefix + str(len(cards)) + '개')
+    latest = max(STAMP.search(c)[1] for c in cards.values())
+    source = re.sub(r'<span class="schedule">[^<]*</span>',
+                    f'<span class="schedule">최근 확인 {stamp_text(latest)} · 가격 변동 가능</span>', source)
+    match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
+    data = json.loads(match[1])
+    item_list = next(node for node in data['@graph'] if node['@type'] == 'ItemList')
+    item_list['numberOfItems'] = len(cards)
+    item_list['itemListElement'] = [
+        {'@type': 'ListItem', 'position': pos,
+         'name': html.unescape(re.search(r'<img [^>]*alt="([^"]+)"', c)[1]), 'url': './#p' + pid}
+        for pos, (pid, c) in enumerate(cards.items(), 1)
+    ]
+    encoded = json.dumps(data, ensure_ascii=False, indent=2).replace('<', r'\u003c')
+    return source[:match.start(1)] + encoded + source[match.end(1):]
+
+
+def refreshed(source):
+    existing = get_cards(source)
+    fixed = {pid: card for pid, card in existing.items() if 'data-daily="1"' not in card}
+    if len(fixed) < 124 or source.count(MARKER) != 1 or len(existing) != source.count('class="card"'):
+        raise ValueError('Unexpected source catalog')
+    gold = dict(verified(fetch('goldbox')))
+    if not gold:
+        raise Unavailable('no verified Goldbox products')
+    prices = catalog_prices(fixed, gold)
+    matched = {option(link(c)) for c in fixed.values()} & prices.keys()
+    selected = {k for k in gold if k in matched}
+    # Only the marked daily section rotates. Existing product links stay byte-for-byte intact.
+    daily = {}
+    categories = Counter()
+    failed = set()
+    for cap in (2, LIMIT):
+        for key, product in gold.items():
+            if len(daily) + len(selected) >= LIMIT:
+                break
+            pid = key[0]
+            category = TAXONOMY.get(product.get('categoryName'))
+            title = product['productName']
+            if not category or pid in fixed or pid in daily or key in failed or categories[category] >= cap:
+                continue
+            if re.search(r'최저가|특가|할인율|[0-9]+\s*%|성인용|19금|수수료|홍보문구|https?://', title):
+                continue
+            try:
+                picture = thumbnail(product.get('productImage'))
+            except (OSError, Unavailable, ValueError, Image.DecompressionBombError):
+                failed.add(key)
+                continue
+            # Keep yesterday's exact affiliate URL when the offer is still identical.
+            if pid in existing and option(link(existing[pid])) == key:
+                product = dict(product, productUrl=link(existing[pid]))
+            daily[pid] = daily_card(key, product, picture)
+            categories[category] += 1
+    if len(daily) + len(selected) < 2:
+        raise Unavailable('insufficient verified Goldbox cards')
+    saved = []
+    for card in fixed.values():
+        key = option(link(card))
+        saved.append(update_card(card, prices.get(key), key in selected))
+    start = source.index('    <!-- CARDS:BEGIN -->') + len('    <!-- CARDS:BEGIN -->')
+    end = source.index(MARKER)
+    body = ''.join('\n    ' + card for card in saved + list(daily.values()))
+    result = metadata(source[:start] + body + '\n' + source[end:], len(existing))
+    final = get_cards(result)
+    if len(final) != len(fixed) + len(daily) or len(result.encode()) > 2_500_000:
+        raise ValueError('Catalog size guard')
+    if any(PRODUCT_LINK.search(final[pid])[1] != PRODUCT_LINK.search(card)[1]
+           for pid, card in fixed.items()):
+        raise ValueError('Existing link changed')
+    if STATIC_LINK.findall(source) != STATIC_LINK.findall(result) or len(STATIC_LINK.findall(result)) > 100:
+        raise ValueError('Static link guard')
+    if any(os.environ[k] in result for k in ('COUPANG_ACCESS_KEY', 'COUPANG_SECRET_KEY')):
+        raise ValueError('Credential guard')
+    print(f'Verified catalog prices: {len(matched)}/{len(fixed)}. Unmatched timestamps preserved.')
+    print(f'Goldbox: {len(selected)} existing + {len(daily)} rotating. Total {len(final)} cards.')
+    return result
+
+
+if __name__ == '__main__':
+    if not all(os.getenv(k) for k in ('COUPANG_ACCESS_KEY', 'COUPANG_SECRET_KEY')):
+        raise SystemExit('Missing Actions secrets')
+    path = Path('index.html')
+    try:
+        updated = refreshed(path.read_text('utf-8'))
+    except Unavailable as exc:
+        raise SystemExit(f'No publication. Previous snapshot retained ({exc}).') from None
+    path.write_text(updated, encoding='utf-8', newline='\n')
