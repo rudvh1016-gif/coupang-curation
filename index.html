@@ -1703,6 +1703,27 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   #grid .card .point {margin-bottom:0}
   #grid .card .review {align-self:start}
 }
+#zoneNote {border:0}
+#zonePick {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;width:100%;text-align:left;padding:15px 16px;margin:0 0 8px;border-radius:15px;background:#eff7f0;color:#163e2d;font-variant-numeric:tabular-nums}
+#zoneModel {font-size:14px;font-weight:620;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+#zoneRate {grid-column:2;grid-row:1/3;font-size:clamp(21px,6vw,32px);letter-spacing:-.06em;white-space:nowrap;color:#12603b}
+#zoneSaving {font-size:clamp(15px,4.55vw,21px);letter-spacing:-.055em;word-break:keep-all}
+#zonePrices,#zoneTime {white-space:nowrap;font-size:12px;color:#3e614f;letter-spacing:-.035em}
+#zoneTime {justify-self:end}
+.difference {display:grid;font-size:12px;line-height:1.5;letter-spacing:-.035em;color:#146443;margin:0 0 4px}
+.difference b {font-weight:720}
+@media(max-width:380px) {
+  #zonePick {padding:12px;column-gap:3px}
+  #zonePrices,#zoneTime {font-size:11px}
+  #zoneRate {font-size:19px}
+}
+@media(min-width:700px) {
+  #zonePick {grid-template-columns:auto auto 1fr auto;gap:4px 20px;padding:18px 22px}
+  #zoneRate {grid-column:1}
+  #zoneModel,#zoneSaving {grid-column:2}
+  #zonePrices,#zoneTime {grid-column:4;justify-self:end;font-size:14px}
+  #zonePrices {grid-row:1}
+}
 </style>
 </head>
 <body>
@@ -1767,7 +1788,11 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     </div>
   </section>
   <section id="catalog" aria-labelledby="heading">
-    <p id="zoneNote" hidden>같은 옵션의 전일 대비 하락률 기준 <button type="button" aria-haspopup="dialog">선정 기준</button></p>
+    <p id="zoneNote" hidden>가격 비교 <button type="button" aria-haspopup="dialog">비교 기준</button></p>
+    <button id="zonePick" aria-haspopup="dialog" hidden>
+      <span id="zoneModel"></span><strong id="zoneRate"></strong>
+      <b id="zoneSaving"></b><span id="zonePrices"></span><small id="zoneTime"></small>
+    </button>
     <div id="criteria" aria-live="polite" hidden></div>
     <div class="toolbar">
     <div class="results">
@@ -4124,7 +4149,8 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
 <dialog id="reasons" aria-labelledby="whyTitle">
   <div class="bar"><h2 id="whyTitle">어떻게 골랐나요?</h2><button data-close aria-label="닫기"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#icon-close"/></svg></button></div>
   <h3>애플 존과 갤럭시 존</h3>
-  <p>같은 판매자의 같은 옵션으로 어제 마지막 확인가와 오늘 확인가를 비교해요. 하락률이 클수록 위에, 하락률이 같으면 내린 금액이 큰 순서로 보여 드려요. 15% 이상, 1,000원 이상 내리면 별표를 붙여요. 쿠팡에 표시되는 할인율과는 다를 수 있어요.</p>
+  <p>먼저 같은 판매 옵션이 어제보다 많이 내린 순으로 보여 드려요. 15% 이상이면서 1,000원 이상 내리면 별표를 붙여요.</p>
+  <p>그다음은 제조사가 발표한 국내 출시가보다 오늘 확인가가 낮은 상품을 차이 비율이 큰 순으로 보여 드려요. 출시가는 쿠팡의 이전 판매가와 달라요. 상품을 누르면 발표 출처와 기준 금액을 볼 수 있어요.</p>
   <p>매일 한국 시간 07:45, 12:45, 19:45에 조회해요. 조회되지 않은 옵션은 마지막 확인 시각과 가격을 유지해요.</p>
   <h3>골드박스</h3>
   <p>마지막으로 확인한 쿠팡 골드박스 상품에서 분야별로 하나씩 최대 3개를 골라요. 어제보다 5% 이상, 1,000원 이상 내린 상품을 먼저 보고, 미리 고른 상품과 목록에 올라온 순서를 반영해요.</p>
@@ -4346,7 +4372,26 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   const decline=c=>dateOf(c)===localDay() && c.drop ? c.drop/Number(c.el.dataset.prior):0;
   const steep=c=>decline(c)>=.15 && c.drop>=1000;
   const fallText=c=>'전일 대비 '+Math.floor(c.drop*100/Number(c.el.dataset.prior))+'% ↓';
+  // Korean launch prices for these specific models, never a retailer's original price.
+  // https://www.apple.com/kr/newsroom/2025/09/introducing-airpods-pro-3-the-ultimate-audio-experience/
+  // https://www.apple.com/kr/newsroom/2026/03/apple-introduces-airpods-max-2-powered-by-h2/
+  // https://news.samsung.com/kr/삼성전자-갤럭시-버즈4-시리즈-공개
+  const launches=[
+    ['9024163013','Apple 2025 에어팟 프로 3 USB-C 블루투스 이어폰',369000,'Apple 뉴스룸 · 2025년 9월'],
+    ['9439896192','Apple 2026 에어팟 맥스 2 노이즈 캔슬링 블루투스 헤드폰',849000,'Apple 뉴스룸 · 2026년 3월'],
+    ['9309807812','삼성전자 갤럭시 버즈4 프로',359000,'삼성전자 뉴스룸 · 2026년 2월']
+  ];
+  for (const [pid,title,base,source] of launches) {
+    const c=byId.get(pid);
+    if (!c || c.full!==title || !c.price || base<=c.price) continue;
+    c.base=base;
+    c.source=source;
+    c.gap=base-c.price;
+    c.percent=Math.floor(c.gap*1000/base)/10;
+  }
+  const currentGap=c=>c.base && dateOf(c)===localDay() ? c.gap/c.base : 0;
   const rankFalls=(a,b)=>decline(b)-decline(a) ||
+    (!decline(a)?currentGap(b)-currentGap(a):0) ||
     (decline(a)?b.drop-a.drop:0) || Number(b.pid==='9410700446')-Number(a.pid==='9410700446') ||
     stampOf(b).localeCompare(stampOf(a));
   const sets={
@@ -4381,6 +4426,23 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   }
   function updateBadges() {
     for (const c of cards) {
+      const priceLine=c.el.querySelector('.price');
+      priceLine.querySelector('.difference')?.remove();
+      if (c.base || decline(c)) {
+        const daily=!!decline(c);
+        const difference=document.createElement('span');
+        difference.className='difference';
+        const rate=document.createElement('b'), amount=document.createElement('span');
+        const percent=daily?Math.floor(c.drop*1000/Number(c.el.dataset.prior))/10:c.percent;
+        rate.textContent=(daily?'전일 대비 ':'출시가 대비 ')+(percent?percent+'%':'0.1% 미만')+' ↓';
+        amount.textContent=format(daily?c.drop:c.gap)+(daily?' 하락':' 낮음');
+        if (!daily && !currentGap(c)) {
+          rate.textContent='국내 출시가 '+format(c.base);
+          amount.textContent=dateLabel(c).slice(0,5)+' 확인가 기준';
+        }
+        difference.append(rate,amount);
+        priceLine.prepend(difference);
+      }
       let badge=c.el.querySelector('.origin');
       const text=c.drop && dateOf(c)===localDay()?'전일보다 '+format(c.drop)+' 하락':c.gold||c.best?reason(c):'';
       if (!text) { badge?.remove(); continue; }
@@ -4397,6 +4459,10 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     const block=document.createElement('div');
     block.className='evidence';
     const text=[];
+    if (c.base) {
+      text.push('국내 출시가 '+format(c.base)+' · '+c.source);
+      text.push(dateLabel(c)+' 확인가가 출시가보다 '+format(c.gap)+' 낮았어요.');
+    }
     if (c.gold) text.push(dateOf(c).slice(5).replace('-','/')+' 쿠팡 골드박스');
     else if (c.best) text.push(dateOf(c).slice(5).replace('-','/')+' 쿠팡 베스트 목록 상위 10');
     if (c.drop && detail) text.push(c.el.dataset.priorDay.slice(5).replace('-','/')+' 같은 옵션 '+format(+c.el.dataset.prior)+' 대비 '+format(c.drop)+' 하락');
@@ -4766,12 +4832,26 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
     pressed($('budget'),!!price.value || custom);
     const zone=zones.includes(category);
     $('zoneNote').hidden=!zone;
+    const highlight=$('zonePick');
+    const leader=zone && !sort.value && !recentFirst && sets[category].find(c=>!c.el.hidden && (decline(c) || currentGap(c)));
+    highlight.hidden=!leader;
     if (zone) {
-      const fallingNow=sets[category].some(c=>decline(c)>0);
-      $('zoneNote').firstChild.nodeValue=sort.value?'가격은 각 상품의 확인 시각 기준 ':
-        fallingNow?'같은 옵션의 전일 대비 하락률 기준 ':'전일 대비 하락이 확인된 상품이 없어요 ';
+      $('zoneNote').firstChild.nodeValue=leader?'가격 차이가 큰 상품':'상품별 확인 시각 기준 ';
+      if (leader) {
+        const daily=!!decline(leader);
+        const base=daily?Number(leader.el.dataset.prior):leader.base;
+        const gap=base-leader.price;
+        const pct=Math.floor(gap*1000/base)/10;
+        $('zoneModel').textContent=leader.name;
+        $('zoneSaving').textContent=(daily?'어제보다 ':'출시가보다 ')+format(gap)+(daily?' 하락':' 낮아요');
+        $('zoneRate').textContent=(pct?pct+'%':'0.1% 미만')+' ↓';
+        $('zoneRate').classList.toggle('marked',steep(leader));
+        $('zonePrices').textContent=(daily?'전일 ':'국내 출시가 ')+format(base)+' → '+format(leader.price);
+        $('zoneTime').textContent=dateLabel(leader)+' 확인';
+        highlight.onclick=()=>run(leader,'detail');
+      }
     }
-    sort.options[0].textContent=zone?'하락률순':'추천순';
+    sort.options[0].textContent=zone?'가격 차이순':'추천순';
     for (const b of $('budgets').querySelectorAll('[data-price-filter]')) pressed(b,!custom && b.dataset.priceFilter===price.value);
     $('clear').hidden=!q.value;
     pressed($('history'),theme.value==='recent');
@@ -4950,7 +5030,9 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
       spec.textContent=[...new Set([item?c.category:c.point,c.ship].filter(Boolean))].join(' · ');
       keepUnits(name);
       keepUnits(spec);
-      info.append(name,spec,c.el.querySelector('.price').cloneNode(true),c.el.querySelector('time').cloneNode(true));
+      const sheetPrice=c.el.querySelector('.price').cloneNode(true);
+      sheetPrice.querySelector('.difference')?.remove();
+      info.append(name,spec,sheetPrice,c.el.querySelector('time').cloneNode(true));
       info.append(evidence(c,!!item));
       if (list.length>1) {
         const meter=document.createElement('div');
