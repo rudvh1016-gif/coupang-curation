@@ -242,6 +242,8 @@ def brand_prices(prices, manual=False):
     keywords = ['맥북 프로 16 M5 Pro', '갤럭시 S26 자급제', '삼성전자 갤럭시북6 프로']
     if manual:
         keywords = ['갤럭시 S26 자급제', '아이폰 17 프로 자급제']
+    elif hour >= 17:
+        keywords = ['카누 바리스타 페블', '다이슨 에어랩 id', '갤럭시 S26 자급제']
     elif 11 <= hour < 17:
         keywords = ['아이폰 자급제', '갤럭시 버즈 프로', '에어팟 맥스']
     for keyword in keywords:
@@ -313,6 +315,22 @@ def update_brands(source):
     return result
 
 
+def refresh_slot(now):
+    # Include the previous evening when a scheduled job crosses midnight.
+    for hour in (19, 12, 7):
+        slot = now.replace(hour=hour, minute=45, second=0, microsecond=0)
+        if now >= slot:
+            return slot
+    return (now - timedelta(days=1)).replace(hour=19, minute=45, second=0, microsecond=0)
+
+
+def updated_in_slot(source, now):
+    # A brand-only update never changes a Goldbox timestamp.
+    times = [datetime.fromisoformat(STAMP.search(c)[1]) for c in get_cards(source).values()
+             if 'data-gold="1"' in c and 'data-position=' in c]
+    return sum(refresh_slot(now) <= t <= now for t in times) >= 2
+
+
 def catalog_prices(cards, gold):
     # Goldbox has priority if a bestseller feed also contains the same option.
     prices = dict(gold)
@@ -339,10 +357,12 @@ def catalog_prices(cards, gold):
     if not rate_limited:
         rate_limited = not brand_prices(prices)
     # Reserve most of the shared hourly search budget for the account's other clients.
-    day = datetime.now(KST).date().toordinal()
+    slot = refresh_slot(datetime.now(KST))
+    # Rotate tie breaks on every run, instead of repeating the same failed search all day.
+    seed = slot.isoformat()
     pending = [c for c in cards.values() if option(link(c)) and option(link(c)) not in prices]
     pending.sort(key=lambda c: (STAMP.search(c)[1][:10], hashlib.sha256(
-        (str(day) + link(c)).encode()).hexdigest()))
+        (seed + link(c)).encode()).hexdigest()))
     for card in pending[:0 if rate_limited else 1]:
         keyword = html.unescape(re.search(r'<h3><button[^>]*>([^<]+)</button>', card)[1])
         time.sleep(.5)
@@ -374,9 +394,24 @@ def metadata(source, count_before):
     return source[:match.start(1)] + encoded + source[match.end(1):]
 
 
-def refreshed(source):
+def gold_priority(pair, existing):
+    # Compare like-for-like offers before deciding which rotating products get a thumbnail.
+    key, row = pair
+    prev = existing.get(key[0])
+    if not prev or option(link(prev)) != key:
+        return (1, 0, row['position'])
+    checked = evidence(prev, row)
+    match = re.search(r'data-(?:prior|opening)="(\d+)"', checked)
+    base = int(match[1]) if match else 0
+    diff = base - row['productPrice']
+    if base and diff >= 1000 and diff * 100 >= 5 * base:
+        return (0, -diff / base, row['position'])
+    return (1, 0, row['position'])
+
+
+def refreshed(source, keep_catalog=False):
     existing = get_cards(source)
-    fixed = {pid: card for pid, card in existing.items() if 'data-daily="1"' not in card}
+    fixed = dict(existing) if keep_catalog else {pid: card for pid, card in existing.items() if 'data-daily="1"' not in card}
     if len(fixed) < 148 or source.count(MARKER) != 1 or len(existing) != source.count('class="card"'):
         raise ValueError('Unexpected source catalog')
     gold = {}
@@ -385,15 +420,17 @@ def refreshed(source):
     if not gold:
         raise Unavailable('no verified Goldbox products')
     prices = catalog_prices(fixed, gold)
-    add_devices(fixed, prices, existing)
+    if not keep_catalog:
+        add_devices(fixed, prices, existing)
     matched = {option(link(c)) for c in fixed.values()} & prices.keys()
     selected = {k for k in gold if k in matched}
     # Only the marked daily section rotates. Existing product links stay byte-for-byte intact.
     daily = {}
     categories = Counter(re.search(r'data-cat="([^"]+)"', fixed[k[0]])[1] for k in selected)
     failed = set()
-    for cap in (2, LIMIT):
-        for key, product in gold.items():
+    candidates = sorted(gold.items(), key=lambda pair: gold_priority(pair, existing))
+    for cap in (() if keep_catalog else (2, LIMIT)):
+        for key, product in candidates:
             if len(daily) + len(selected) >= LIMIT:
                 break
             pid = key[0]
@@ -447,8 +484,13 @@ if __name__ == '__main__':
         raise SystemExit('Missing Actions secrets')
     path = Path('index.html')
     try:
-        refresh = update_brands if os.getenv('BRANDS_ONLY') == 'true' else refreshed
-        updated = refresh(path.read_text('utf-8'))
+        source = path.read_text('utf-8')
+        if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and updated_in_slot(source, datetime.now(KST)):
+            raise SystemExit('This slot already has a published snapshot. No duplicate API calls.')
+        if os.getenv('BRANDS_ONLY') == 'true':
+            updated = update_brands(source)
+        else:
+            updated = refreshed(source, keep_catalog=os.getenv('KEEP_CATALOG') == 'true')
     except Unavailable as exc:
         raise SystemExit(f'No publication. Previous snapshot retained ({exc}).') from None
     path.write_text(updated, encoding='utf-8', newline='\n')

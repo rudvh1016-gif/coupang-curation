@@ -41,6 +41,7 @@ const types = new Map([['출시가',0],['본체 출시가',0],['도서 정가',0
 for (const row of references) {
   const {pid,title,key,price,label,checked,days,url} = row;
   if (verified.has(pid) || !/^\d+$/.test(pid) || !title || !key || !row.source ||
+      typeof row.feature!=='boolean' || (row.feature && ['공식몰가','30일 평균'].includes(label)) ||
       !Number.isSafeInteger(price) || price<=0 || !types.has(label) || types.get(label)!==days ||
       !/^\d{4}-\d{2}-\d{2}$/.test(checked) || !Number.isInteger(ageDays(today,checked)) ||
       ageDays(today,checked)<0 || new URL(url).protocol!=='https:') {

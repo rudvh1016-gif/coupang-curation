@@ -3,8 +3,14 @@ on:
   schedule:
     # Asia/Seoul 07:45, 12:45 and 19:45 (UTC+9).
     - cron: '45 3,10,22 * * *'
+    # Retry at 08:23, 13:23, 20:23 KST. A successful slot skips the API.
+    - cron: '23 4,11,23 * * *'
   workflow_dispatch:
     inputs:
+      keep_catalog:
+        description: Recheck existing offers without adding or rotating links
+        type: boolean
+        default: false
       brands_only:
         description: Refresh brand devices without rotating the Goldbox collection
         type: boolean
@@ -34,6 +40,7 @@ jobs:
             "$RUNNER_TEMP/catalog/bin/pip" install --only-binary=:all: --require-hashes --no-deps --no-cache-dir -r /dev/stdin
       - name: Read verified products and update only the static catalog
         env:
+          KEEP_CATALOG: ${{ inputs.keep_catalog && 'true' || 'false' }}
           BRANDS_ONLY: ${{ inputs.brands_only && 'true' || 'false' }}
           COUPANG_ACCESS_KEY: ${{ secrets.COUPANG_ACCESS_KEY }}
           COUPANG_SECRET_KEY: ${{ secrets.COUPANG_SECRET_KEY }}
