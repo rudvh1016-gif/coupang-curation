@@ -105,6 +105,8 @@ def option(url):
 
 def verified(rows):
     for row in rows:
+        if not isinstance(row, dict):
+            continue
         key = option(row.get('productUrl'))
         price = row.get('productPrice')
         if not key or key[0] != str(row.get('productId')):
@@ -143,7 +145,35 @@ def stamp_text(stamp):
     return datetime.fromisoformat(stamp).astimezone(KST).strftime('%m/%d %H:%M')
 
 
+def evidence(card, row, previous=None):
+    """Only carry a baseline across identical listing, item and seller option IDs."""
+    prev = previous or card
+    card = re.sub(r' data-(?:best|feed|position)="[^"]*"', '', card, count=3)
+    if not row:
+        return card
+    card = re.sub(r' data-(?:prior|prior-day)="[^"]*"', '', card, count=2)
+    attrs = []
+    if row.get('best'):
+        attrs.extend([('best', row['best']), ('feed', row['feed'])])
+    if row.get('position'):
+        attrs.append(('position', row['position']))
+    key = option(link(card))
+    day = datetime.fromisoformat(row['checked']).astimezone(KST).date()
+    if key and key == option(link(prev)) and key == option(row['productUrl']):
+        old = datetime.fromisoformat(STAMP.search(prev)[1]).astimezone(KST).date()
+        amount = int(re.search(r'data-price="(\d+)"', prev)[1])
+        if old == day:
+            prior = re.search(r'data-prior="(\d+)" data-prior-day="([0-9-]+)"', prev)
+            if prior:
+                amount, old = int(prior[1]), datetime.fromisoformat(prior[2]).date()
+        if (day - old).days == 1 and amount > 0:
+            attrs.extend([('prior', amount), ('prior-day', old.isoformat())])
+    extra = ''.join(f' data-{k}="{html.escape(str(v))}"' for k, v in attrs)
+    return card.replace('class="card"', 'class="card"' + extra, 1)
+
+
 def update_card(card, row, gold):
+    card = evidence(card, row)
     card = re.sub(r'data-gold="[01]"', f'data-gold="{int(gold)}"', card, count=1)
     if not row:
         return card
@@ -207,7 +237,12 @@ def catalog_prices(cards, gold):
             continue
         feed_count += 1
         for key, product in verified(rows):
-            prices.setdefault(key, product)
+            current = prices.setdefault(key, product)
+            rank = product.get('rank')
+            if (key not in gold and type(rank) is int and 1 <= rank <= 10
+                    and rank < current.get('best', 11)):
+                # Position in this specific API list, never a site-wide sales ranking.
+                prices[key] = dict(product, best=rank, feed=category)
     # Reserve most of the shared hourly search budget for the account's other clients.
     day = datetime.now(KST).date().toordinal()
     pending = [c for c in cards.values() if option(link(c)) and option(link(c)) not in prices]
@@ -229,7 +264,7 @@ def catalog_prices(cards, gold):
 
 def metadata(source, count_before):
     cards = get_cards(source)
-    for prefix in ('디지털·리빙·여행 등 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
+    for prefix in ('쿠팡 골드박스 선별 · 전체 상품 ', '반려용품 ', '전체 상품 <b>', '추천 상품 <small>'):
         source = source.replace(prefix + str(count_before) + '개', prefix + str(len(cards)) + '개')
     match = re.search(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)
     data = json.loads(match[1])
@@ -249,7 +284,9 @@ def refreshed(source):
     fixed = {pid: card for pid, card in existing.items() if 'data-daily="1"' not in card}
     if len(fixed) < 148 or source.count(MARKER) != 1 or len(existing) != source.count('class="card"'):
         raise ValueError('Unexpected source catalog')
-    gold = dict(verified(fetch('goldbox')))
+    gold = {}
+    for position, (key, row) in enumerate(verified(fetch('goldbox')), 1):
+        gold.setdefault(key, dict(row, position=position))
     if not gold:
         raise Unavailable('no verified Goldbox products')
     prices = catalog_prices(fixed, gold)
@@ -257,7 +294,7 @@ def refreshed(source):
     selected = {k for k in gold if k in matched}
     # Only the marked daily section rotates. Existing product links stay byte-for-byte intact.
     daily = {}
-    categories = Counter()
+    categories = Counter(re.search(r'data-cat="([^"]+)"', fixed[k[0]])[1] for k in selected)
     failed = set()
     for cap in (2, LIMIT):
         for key, product in gold.items():
@@ -278,7 +315,8 @@ def refreshed(source):
             # Keep yesterday's exact affiliate URL when the offer is still identical.
             if pid in existing and option(link(existing[pid])) == key:
                 product = dict(product, productUrl=link(existing[pid]))
-            daily[pid] = daily_card(key, product, picture)
+            card = daily_card(key, product, picture)
+            daily[pid] = evidence(card, product, existing.get(pid))
             categories[category] += 1
     if len(daily) + len(selected) < 2:
         raise Unavailable('insufficient verified Goldbox cards')
@@ -293,6 +331,9 @@ def refreshed(source):
     final = get_cards(result)
     if len(final) != len(fixed) + len(daily) or len(result.encode()) > 2_500_000:
         raise ValueError('Catalog size guard')
+    if not all(option(link(c)) and 'data-position="' in c
+               for c in final.values() if 'data-gold="1"' in c):
+        raise ValueError('Unverified Goldbox card')
     if any(PRODUCT_LINK.search(final[pid])[1] != PRODUCT_LINK.search(card)[1]
            for pid, card in fixed.items()):
         raise ValueError('Existing link changed')
