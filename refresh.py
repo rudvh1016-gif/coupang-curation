@@ -63,6 +63,8 @@ def request(host, path, maximum, headers=None, photo_redirects=0):
 
 def fetch(endpoint, **params):
     path = BASE + endpoint
+    # GAEO 채널 아이디(2026-12-28 등록). 새로 발급되는 제휴 링크에 subid=kyholgaeo 가 붙는다.
+    params.setdefault('subId', 'kyholgaeo')
     query = urlencode(params)
     now = datetime.now(timezone.utc)
     date = now.strftime('%y%m%dT%H%M%SZ')
@@ -238,14 +240,19 @@ def link(card):
 
 # Search on the runner only. Never substitute another option for an existing offer.
 def brand_prices(prices, manual=False):
-    hour = datetime.now(KST).hour
-    keywords = ['맥북 프로 16 M5 Pro', '갤럭시 S26 자급제', '삼성전자 갤럭시북6 프로']
+    # 6회 슬롯마다 다른 브랜드·기기 검색 3개(검색 API 최대 3회). 슬롯 기준으로 고른다.
+    slot_hour = refresh_slot(datetime.now(KST)).hour
+    schedules = {
+        2: ['맥북 프로 16 M5 Pro', '갤럭시 S26 자급제', '삼성전자 갤럭시북6 프로'],
+        6: ['아이폰 자급제', '갤럭시 버즈 프로', '에어팟 맥스'],
+        10: ['카누 바리스타 페블', '다이슨 에어랩 id', '갤럭시 S26 자급제'],
+        14: ['아이폰 자급제', '갤럭시 S26 자급제', '삼성전자 갤럭시북6 프로'],
+        18: ['커피믹스', '간식', '다이슨 에어랩 id'],
+        22: ['맥북 프로 16 M5 Pro', '에어팟 맥스', '갤럭시 버즈 프로'],
+    }
+    keywords = schedules.get(slot_hour, schedules[2])
     if manual:
         keywords = ['갤럭시 S26 자급제', '아이폰 17 프로 자급제']
-    elif hour >= 17:
-        keywords = ['카누 바리스타 페블', '다이슨 에어랩 id', '갤럭시 S26 자급제']
-    elif 11 <= hour < 17:
-        keywords = ['아이폰 자급제', '갤럭시 버즈 프로', '에어팟 맥스']
     for keyword in keywords:
         time.sleep(1)
         try:
@@ -316,12 +323,12 @@ def update_brands(source):
 
 
 def refresh_slot(now):
-    # Include the previous evening when a scheduled job crosses midnight.
-    for hour in (19, 12, 7):
+    # 2026-12-30: 하루 6회 (KST 02:45 · 06:45 · 10:45 · 14:45 · 18:45 · 22:45). 네 시간 간격.
+    for hour in (22, 18, 14, 10, 6, 2):
         slot = now.replace(hour=hour, minute=45, second=0, microsecond=0)
         if now >= slot:
             return slot
-    return (now - timedelta(days=1)).replace(hour=19, minute=45, second=0, microsecond=0)
+    return (now - timedelta(days=1)).replace(hour=22, minute=45, second=0, microsecond=0)
 
 
 def updated_in_slot(source, now):
@@ -453,6 +460,35 @@ def refreshed(source, keep_catalog=False):
             categories[category] += 1
     if len(daily) + len(selected) < 2:
         raise Unavailable('insufficient verified Goldbox cards')
+    if not keep_catalog:
+        # 인기 식품: 로켓프레시·식품 베스트(1012) 상위 10위 중 카탈로그에 없는 상품을 매 회차 새로 받는다.
+        # 이 데일리 카드들은 다음 회차에 다시 만들어지므로 식품 매대가 최신 베스트로 갱신된다.
+        food_feed = [(k, p) for k, p in prices.items()
+                     if p.get('best') and str(p.get('feed')) == '1012' and 1 <= p['best'] <= 10
+                     and k[0] not in fixed and k[0] not in daily and k not in failed]
+        food_feed.sort(key=lambda pair: pair[1]['best'])
+        food_added = 0
+        for key, product in food_feed:
+            if food_added >= 4:
+                break
+            pid = key[0]
+            title = product['productName']
+            if re.search(r'최저가|특가|할인율|[0-9]+\s*%|성인용|19금|수수료|홍보문구|https?://', title):
+                continue
+            try:
+                picture = thumbnail(product.get('productImage'))
+            except (OSError, Unavailable, ValueError, Image.DecompressionBombError):
+                failed.add(key)
+                continue
+            if pid in existing and option(link(existing[pid])) == key:
+                product = dict(product, productUrl=link(existing[pid]))
+            product = dict(product, categoryName=product['categoryName'] if product.get('categoryName') in TAXONOMY else '식품')
+            card = daily_card(key, product, picture)
+            card = card.replace('data-gold="1" data-daily="1"', 'data-gold="0" data-daily="1"')
+            daily[pid] = evidence(card, product, existing.get(pid))
+            food_added += 1
+        if food_added:
+            print(f'Food bests added to daily rotation: {food_added}')
     saved = []
     for card in fixed.values():
         key = option(link(card))
@@ -486,7 +522,10 @@ if __name__ == '__main__':
     try:
         source = path.read_text('utf-8')
         if os.getenv('GITHUB_EVENT_NAME') == 'schedule' and updated_in_slot(source, datetime.now(KST)):
-            raise SystemExit('This slot already has a published snapshot. No duplicate API calls.')
+            # 같은 슬롯(또는 38분 뒤 재시도)이 이미 발행됐으면 API 를 부르지 않고 깔끔하게 건너뛴다.
+            # 2026-12-30 이전에는 exit 1 로 끝나 GitHub Actions 가 빨간 실패 메일을 보냈다.
+            print('This slot already has a published snapshot. No duplicate API calls.')
+            raise SystemExit(0)
         if os.getenv('BRANDS_ONLY') == 'true':
             updated = update_brands(source)
         else:
