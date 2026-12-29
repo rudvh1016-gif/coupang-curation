@@ -6701,7 +6701,7 @@ nav.wrap button[data-category=apple],nav.wrap button[data-category=galaxy] {disp
   }
   for (const button of $('collections').children) {
     const {cover,shelf}=button.dataset;
-    const product=byId.get(cover);
+    const product=byId.get(cover) || (sets[shelf]&&sets[shelf][0]);
     if (!product || !cats.has(shelf)) { button.hidden=true; continue; }
     const art=document.createElement('span');
     art.className='cover';
